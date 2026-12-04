@@ -1,0 +1,70 @@
+import e from "react";
+import { cn as t } from "../lib/cn.js";
+import { Typography as n } from "./Typography.js";
+import { jsx as r, jsxs as i } from "react/jsx-runtime";
+// src/components/Badge.tsx
+var a = {
+	xs: {
+		container: "h-4.5 px-1.5 gap-1",
+		dot: "size-1",
+		typography: "10"
+	},
+	sm: {
+		container: "h-5 px-2 gap-1",
+		dot: "size-1.5",
+		typography: "11"
+	},
+	md: {
+		container: "h-6 px-2.5 gap-1.5",
+		dot: "size-1.5",
+		typography: "12"
+	},
+	lg: {
+		container: "h-7 px-3 gap-1.5",
+		dot: "size-2",
+		typography: "13"
+	}
+}, o = "glass-sm bg-[color-mix(in_srgb,var(--aure-badge-color)_var(--aure-badge-mix),var(--aure-mix-base))]! text-[color-mix(in_srgb,var(--aure-badge-color)_var(--aure-badge-text-mix),var(--aure-badge-text-base))]", s = {
+	default: `${o} [--aure-badge-color:var(--primary)]`,
+	secondary: "glass-sm bg-(--aure-badge-secondary)! text-(--aure-badge-secondary-fg)",
+	destructive: "glass-sm bg-[color-mix(in_srgb,var(--destructive)_var(--aure-badge-mix),var(--aure-mix-base))]! text-[color-mix(in_srgb,var(--destructive)_56%,black)] dark:text-[color-mix(in_srgb,var(--destructive)_var(--aure-badge-text-mix),var(--aure-badge-text-base))]",
+	warning: "glass-sm bg-[color-mix(in_srgb,var(--warning)_var(--aure-badge-mix),var(--aure-mix-base))]! text-[color-mix(in_srgb,var(--warning)_50%,black)] dark:text-[color-mix(in_srgb,var(--warning)_var(--aure-badge-text-mix),var(--aure-badge-text-base))]",
+	success: "glass-sm bg-[color-mix(in_srgb,var(--success)_var(--aure-badge-mix),var(--aure-mix-base))]! text-[color-mix(in_srgb,var(--success)_52%,black)] dark:text-[color-mix(in_srgb,var(--success)_var(--aure-badge-text-mix),var(--aure-badge-text-base))]",
+	ghost: "bg-(--aure-badge-ghost) text-(--aure-badge-ghost-fg)",
+	cherry: `${o} [--aure-badge-color:var(--accent-cherry)]`,
+	tangerine: `${o} [--aure-badge-color:var(--accent-tangerine)]`,
+	lime: `${o} [--aure-badge-color:var(--accent-lime)]`,
+	ocean: `${o} [--aure-badge-color:var(--accent-ocean)]`,
+	orchid: `${o} [--aure-badge-color:var(--accent-orchid)]`,
+	golden: `${o} [--aure-badge-color:var(--accent-golden)]`
+}, c = {
+	default: "bg-primary",
+	secondary: "bg-(--aure-badge-dot-muted)",
+	ghost: "bg-(--aure-badge-dot-muted)",
+	destructive: "bg-destructive",
+	warning: "bg-warning",
+	success: "bg-success",
+	cherry: "bg-cherry",
+	tangerine: "bg-tangerine",
+	lime: "bg-lime-accent",
+	ocean: "bg-ocean",
+	orchid: "bg-orchid",
+	golden: "bg-golden"
+}, l = e.forwardRef(({ className: e, variant: o = "default", size: l = "md", withDot: u = !1, children: d, ...f }, p) => {
+	let m = a[l];
+	return /* @__PURE__ */ i("div", {
+		ref: p,
+		className: t("inline-flex items-center justify-center rounded-full select-none transition-colors", m.container, s[o], e),
+		...f,
+		children: [u && /* @__PURE__ */ r("span", { className: t("rounded-full shrink-0", m.dot, c[o]) }), /* @__PURE__ */ r(n, {
+			variant: m.typography,
+			weight: "medium",
+			className: "leading-none tracking-wide whitespace-nowrap",
+			children: d
+		})]
+	});
+});
+l.displayName = "Badge";
+export { l as Badge, l as default };
+
+//# sourceMappingURL=Badge.js.map

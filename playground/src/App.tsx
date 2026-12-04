@@ -20,11 +20,18 @@ import {
 } from "lucide-react";
 import {
     UIProvider,
+    Accordion,
+    AccordionItem,
+    AccordionTrigger,
+    AccordionPanel,
     Badge,
     Button,
     Checkbox,
     CircularProgressBar,
     ClickToCopy,
+    Collapsible,
+    CollapsibleTrigger,
+    CollapsiblePanel,
     ColorPicker,
     ConfirmDialog,
     Dropdown,
@@ -273,14 +280,19 @@ export default function App() {
                                         variant="ghost"
                                         className="px-2.5 gap-2"
                                         aria-label="Select accent color"
+                                        leftIcon={
+                                            <span
+                                                className="size-3.5 rounded-full ring-1 ring-border/50 shrink-0"
+                                                style={{
+                                                    backgroundColor:
+                                                        activeAccent[uiStyle][themeKey],
+                                                }}
+                                            />
+                                        }
+                                        rightIcon={
+                                            <Palette className="size-3.5 text-muted-foreground sm:hidden" />
+                                        }
                                     >
-                                        <span
-                                            className="size-3.5 rounded-full ring-1 ring-border/50 shrink-0"
-                                            style={{
-                                                backgroundColor:
-                                                    activeAccent[uiStyle][themeKey],
-                                            }}
-                                        />
                                         <Typography
                                             variant="xs"
                                             weight="medium"
@@ -288,7 +300,6 @@ export default function App() {
                                         >
                                             {activeAccent.label}
                                         </Typography>
-                                        <Palette className="size-3.5 text-muted-foreground sm:hidden" />
                                     </Button>
                                 )}
                             >
@@ -631,6 +642,16 @@ export default function App() {
                                                 ]}
                                             />
 
+                                            <Dropdown
+                                                value={dropdownVal}
+                                                disabled
+                                                options={[
+                                                    { label: "React 19", value: "react" },
+                                                    { label: "Next.js App Router", value: "nextjs" },
+                                                    { label: "Vite + TypeScript", value: "vite" },
+                                                ]}
+                                            />
+
                                             <Popup
                                                 align="start"
                                                 trigger={(props) => (
@@ -761,7 +782,9 @@ export default function App() {
                             >
                                 <SubGroup label={`Linear Progress — ${progressVal}%`}>
                                     <div className="flex flex-col gap-3">
+                                        <ProgressBar value={progressVal} size="sm" showThumb={false} />
                                         <ProgressBar value={progressVal} />
+                                        <ProgressBar value={progressVal} size="lg" />
                                         <div className="flex flex-wrap gap-2">
                                             <Button
                                                 size="xs"
@@ -998,6 +1021,77 @@ export default function App() {
                                             >
                                                 Promise
                                             </Button>
+                                        </div>
+                                    </SubGroup>
+                                </div>
+                            </Section>
+                        )}
+
+                        {/* Accordion & Collapsible */}
+                        {show("controls") && (
+                            <Section
+                                title="Accordion & Collapsible"
+                                description="Animated expand/collapse sections built on Base UI Accordion and Collapsible."
+                            >
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <SubGroup label="Accordion">
+                                        <Accordion defaultValue={["item-1"]}>
+                                            <AccordionItem value="item-1">
+                                                <AccordionTrigger>
+                                                    <Typography variant="sm" weight="medium">
+                                                        Glass & Solid Modes
+                                                    </Typography>
+                                                </AccordionTrigger>
+                                                <AccordionPanel>
+                                                    <Typography variant="xs" className="text-muted-foreground">
+                                                        Switches cleanly via data-style=&quot;solid&quot; with zero JS theme state.
+                                                    </Typography>
+                                                </AccordionPanel>
+                                            </AccordionItem>
+                                            <AccordionItem value="item-2">
+                                                <AccordionTrigger>
+                                                    <Typography variant="sm" weight="medium">
+                                                        Smooth Height Animation
+                                                    </Typography>
+                                                </AccordionTrigger>
+                                                <AccordionPanel>
+                                                    <Typography variant="xs" className="text-muted-foreground">
+                                                        Uses Base UI --accordion-panel-height and data-starting-style / data-ending-style.
+                                                    </Typography>
+                                                </AccordionPanel>
+                                            </AccordionItem>
+                                            <AccordionItem value="item-3" disabled>
+                                                <AccordionTrigger>
+                                                    <Typography variant="sm" weight="medium">
+                                                        Disabled Item
+                                                    </Typography>
+                                                </AccordionTrigger>
+                                                <AccordionPanel>
+                                                    <Typography variant="xs" className="text-muted-foreground">
+                                                        This item cannot be toggled.
+                                                    </Typography>
+                                                </AccordionPanel>
+                                            </AccordionItem>
+                                        </Accordion>
+                                    </SubGroup>
+
+                                    <SubGroup label="Collapsible">
+                                        <div className="rounded-3xl glass p-4">
+                                            <Collapsible defaultOpen>
+                                                <CollapsibleTrigger>
+                                                    <Typography variant="sm" weight="medium">
+                                                        Chapter 1: Getting Started
+                                                    </Typography>
+                                                </CollapsibleTrigger>
+                                                <CollapsiblePanel>
+                                                    <div className="pt-3 flex flex-col gap-2">
+                                                        <Typography variant="xs" className="text-muted-foreground">
+                                                            Standalone collapsible for custom cards or chapter lists.
+                                                        </Typography>
+                                                        <ProgressBar value={65} size="sm" showThumb={false} />
+                                                    </div>
+                                                </CollapsiblePanel>
+                                            </Collapsible>
                                         </div>
                                     </SubGroup>
                                 </div>

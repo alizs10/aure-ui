@@ -78,11 +78,13 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | Import Path | Exports |
 | --- | --- |
 | `@aure/ui` | All components, `UIProvider`, `useUIContext`, `toast`, `useToasts`, `addToast`, `exitToast`, `cn`, tokens, and all TypeScript types |
+| `@aure/ui/accordion` | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionPanel`, `AccordionProps`, `AccordionItemProps`, `AccordionTriggerProps`, `AccordionPanelProps` |
 | `@aure/ui/badge` | `Badge`, `BadgeProps`, `BadgeSize`, `BadgeVariant` |
 | `@aure/ui/button` | `Button`, `ButtonProps`, `ButtonSize`, `ButtonVariant`, `LinkButtonProps`, `NativeButtonProps` |
 | `@aure/ui/checkbox` | `Checkbox`, `CheckboxProps`, `CheckboxSize` |
 | `@aure/ui/circular-progress-bar` | `CircularProgressBar`, `CircularProgressBarProps`, `CircularProgressSegment` |
 | `@aure/ui/click-to-copy` | `ClickToCopy`, `ClickToCopyProps` |
+| `@aure/ui/collapsible` | `Collapsible`, `CollapsibleTrigger`, `CollapsiblePanel`, `CollapsibleProps`, `CollapsibleTriggerProps`, `CollapsiblePanelProps` |
 | `@aure/ui/color-picker` | `ColorPicker`, `ColorPickerProps`, `ColorOption` |
 | `@aure/ui/dialog` | `ConfirmDialog`, `ConfirmDialogProps` |
 | `@aure/ui/dropdown` | `Dropdown`, `DropdownProps`, `DropdownOption` |
@@ -90,7 +92,7 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/label-input` | `LabelInput`, `LabelInputProps` |
 | `@aure/ui/modal` | `Modal`, `ModalWrapper`, `ModalHeader`, `ModalProps`, `ModalSize`, `ModalHeaderProps` |
 | `@aure/ui/popup` | `Popup`, `PopupProps` |
-| `@aure/ui/progress-bar` | `ProgressBar`, `ProgressBarProps` |
+| `@aure/ui/progress-bar` | `ProgressBar`, `ProgressBarProps`, `ProgressBarSize` |
 | `@aure/ui/provider` | `UIProvider`, `useUIContext`, `UIProviderProps`, `UIProviderValue`, `UILinkComponent`, `UILinkProps` |
 | `@aure/ui/skeleton` | `Skeleton`, `SkeletonProps` |
 | `@aure/ui/slider` | `Slider`, `SliderProps` |
@@ -327,6 +329,7 @@ Generic select menu built on `@base-ui/react/select` (`modal={false}`), using `B
   - `align?: "start" | "center" | "end"` (default `"end"`)
   - `sideOffset?: number` (default `4`)
   - `title?: string`
+  - `disabled?: boolean` (default `false`)
 
 ---
 
@@ -405,6 +408,7 @@ Linear progress bar (`0`–`100` clamped) with an optional floating glass percen
 
 - **Props (`ProgressBarProps`)**:
   - `value: number` (required)
+  - `size?: ProgressBarSize` (`"sm" | "md" | "lg"`, default `"md"`)
   - `fillClassName?: string` (default `"bg-(--aure-progress-fill)"`)
   - `fillStyle?: CSSProperties`
   - `showThumb?: boolean` (default `true`)
@@ -444,6 +448,29 @@ Glass loading placeholder with horizontal shimmer animation.
 - **Props (`SkeletonProps`, extends `HTMLAttributes<HTMLDivElement>`)**:
   - `duration?: number` (default `1.5` seconds)
   - Pass sizing via `className`, e.g., `<Skeleton className="h-4 w-2/3" />`.
+
+---
+
+### `Accordion` (`@aure/ui/accordion`)
+
+Animated multi-item disclosure built on `@base-ui/react/accordion` with `glass` item surfaces and rotating `ChevronDownIcon` triggers.
+
+- **Exports**: `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionPanel`
+- **`AccordionProps<T = string>`**: `value?: T[]`, `defaultValue?: T[]`, `onValueChange?: (value: T[]) => void`, `multiple?: boolean` (default `false`), `disabled?: boolean`, `keepMounted?: boolean`, `hiddenUntilFound?: boolean`, `className?`, `children`
+- **`AccordionItemProps<T = string>`**: `value: T` (required), `disabled?: boolean`, `className?`, `children`
+- **`AccordionTriggerProps`**: `children`, `hideIcon?: boolean`, `icon?: ReactNode`, `className?`
+- **`AccordionPanelProps`**: `children`, `keepMounted?: boolean`, `hiddenUntilFound?: boolean`, `className?`
+
+---
+
+### `Collapsible` (`@aure/ui/collapsible`)
+
+Standalone animated expand/collapse primitive built on `@base-ui/react/collapsible`.
+
+- **Exports**: `Collapsible`, `CollapsibleTrigger`, `CollapsiblePanel`
+- **`CollapsibleProps`**: `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `disabled?: boolean`, `className?`, `children`
+- **`CollapsibleTriggerProps`**: `children`, `hideIcon?: boolean`, `icon?: ReactNode`, `className?`
+- **`CollapsiblePanelProps`**: `children`, `keepMounted?: boolean`, `hiddenUntilFound?: boolean`, `className?`
 
 ---
 

@@ -82,13 +82,15 @@ export function ClickToCopy({
             onClick={handleCopy}
             title="Click to copy"
             className={cn("group px-3", className)}
+            rightIcon={
+                copied ? (
+                    <CopyCheckIcon className="size-3.5 text-success shrink-0 transition-transform duration-150 scale-110" />
+                ) : (
+                    <CopyIcon className="size-3.5 text-muted-foreground group-hover:text-primary shrink-0 transition-colors duration-150" />
+                )
+            }
         >
             <Typography variant="xxs">{label ?? text}</Typography>
-            {copied ? (
-                <CopyCheckIcon className="size-3.5 text-success shrink-0 transition-transform duration-150 scale-110" />
-            ) : (
-                <CopyIcon className="size-3.5 text-muted-foreground group-hover:text-primary shrink-0 transition-colors duration-150" />
-            )}
         </Button>
     );
 }

@@ -27,6 +27,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./accordion": {
+      "types": "./dist/components/Accordion.d.ts",
+      "import": "./dist/components/Accordion.js"
+    },
     "./badge": {
       "types": "./dist/components/Badge.d.ts",
       "import": "./dist/components/Badge.js"
@@ -46,6 +50,10 @@
     "./click-to-copy": {
       "types": "./dist/components/ClickToCopy.d.ts",
       "import": "./dist/components/ClickToCopy.js"
+    },
+    "./collapsible": {
+      "types": "./dist/components/Collapsible.d.ts",
+      "import": "./dist/components/Collapsible.js"
     },
     "./color-picker": {
       "types": "./dist/components/ColorPicker.d.ts",

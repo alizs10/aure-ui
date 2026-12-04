@@ -40,6 +40,16 @@ export {
 
 // UI Components
 export {
+    Accordion,
+    AccordionItem,
+    AccordionTrigger,
+    AccordionPanel,
+    type AccordionProps,
+    type AccordionItemProps,
+    type AccordionTriggerProps,
+    type AccordionPanelProps,
+} from "./components/Accordion";
+export {
     Badge,
     type BadgeProps,
     type BadgeSize,
@@ -67,6 +77,14 @@ export {
     ClickToCopy,
     type ClickToCopyProps,
 } from "./components/ClickToCopy";
+export {
+    Collapsible,
+    CollapsibleTrigger,
+    CollapsiblePanel,
+    type CollapsibleProps,
+    type CollapsibleTriggerProps,
+    type CollapsiblePanelProps,
+} from "./components/Collapsible";
 export {
     ColorPicker,
     type ColorPickerProps,
@@ -101,6 +119,7 @@ export { Popup, type PopupProps } from "./components/Popup";
 export {
     ProgressBar,
     type ProgressBarProps,
+    type ProgressBarSize,
 } from "./components/ProgressBar";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";

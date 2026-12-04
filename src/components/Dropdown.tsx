@@ -26,6 +26,7 @@ export interface DropdownProps<T extends string | number> {
     align?: "start" | "center" | "end";
     sideOffset?: number;
     title?: string;
+    disabled?: boolean;
 }
 
 export function Dropdown<T extends string | number>({
@@ -42,6 +43,7 @@ export function Dropdown<T extends string | number>({
     align = "end",
     sideOffset = 4,
     title,
+    disabled = false,
 }: DropdownProps<T>) {
     const selectedOption = options.find(
         (opt) => String(opt.value) === String(value)
@@ -53,6 +55,7 @@ export function Dropdown<T extends string | number>({
         <Select.Root<T>
             modal={false}
             value={value}
+            disabled={disabled}
             onValueChange={(newValue) => {
                 if (newValue === null) return;
 
@@ -71,6 +74,7 @@ export function Dropdown<T extends string | number>({
                         title={title ?? (hideLabel ? displayLabel : undefined)}
                         variant={triggerVariant}
                         size={hideLabel ? "icon-sm" : "sm"}
+                        disabled={disabled}
                         className={cn("active:scale-100!", triggerClassName)}
                         rightIcon={
                             !icon ? (

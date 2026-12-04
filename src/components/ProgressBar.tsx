@@ -1,28 +1,80 @@
 import type { CSSProperties } from "react";
 import { cn } from "../lib/cn";
-import { Typography } from "./Typography";
+import { Typography, type TypographyVariant } from "./Typography";
+
+export type ProgressBarSize = "sm" | "md" | "lg";
 
 export interface ProgressBarProps {
     value: number;
+    size?: ProgressBarSize;
     fillClassName?: string;
     fillStyle?: CSSProperties;
     showThumb?: boolean;
     className?: string;
 }
 
+const sizeConfig: Record<
+    ProgressBarSize,
+    {
+        containerWithThumb: string;
+        containerNoThumb: string;
+        track: string;
+        thumb: string;
+        halfThumbPx: number;
+        labelVariant: TypographyVariant;
+    }
+> = {
+    sm: {
+        containerWithThumb: "h-5",
+        containerNoThumb: "h-1.5",
+        track: "h-1.5 rounded-full",
+        thumb: "h-5 w-9",
+        halfThumbPx: 18,
+        labelVariant: "10",
+    },
+    md: {
+        containerWithThumb: "h-8",
+        containerNoThumb: "h-4",
+        track: "h-4 rounded-3xl",
+        thumb: "h-8 w-12",
+        halfThumbPx: 24,
+        labelVariant: "12",
+    },
+    lg: {
+        containerWithThumb: "h-9",
+        containerNoThumb: "h-5",
+        track: "h-5 rounded-3xl",
+        thumb: "h-9 w-14",
+        halfThumbPx: 28,
+        labelVariant: "12",
+    },
+};
+
 export function ProgressBar({
     value,
+    size = "md",
     fillClassName = "bg-(--aure-progress-fill)",
     fillStyle,
     showThumb = true,
     className,
 }: ProgressBarProps) {
     const percent = Math.max(0, Math.min(100, value));
-    const halfThumbPx = 24; // half of w-12 (48px)
+    const config = sizeConfig[size];
 
     return (
-        <div className={cn("relative w-full h-8 flex items-center", className)}>
-            <div className="absolute inset-x-0 h-4 rounded-3xl glass bg-(--aure-inset-background)! overflow-hidden">
+        <div
+            className={cn(
+                "relative w-full flex items-center",
+                showThumb ? config.containerWithThumb : config.containerNoThumb,
+                className
+            )}
+        >
+            <div
+                className={cn(
+                    "absolute inset-x-0 glass bg-(--aure-inset-background)! overflow-hidden",
+                    config.track
+                )}
+            >
                 <div
                     className={cn(
                         "absolute inset-y-0 left-0 rounded-full transition-[width] duration-1000 ease-linear",
@@ -36,12 +88,17 @@ export function ProgressBar({
                 <div
                     className="absolute top-1/2 -translate-y-1/2 pointer-events-none z-10 transition-[left] duration-1000 ease-linear"
                     style={{
-                        left: `clamp(${halfThumbPx}px, ${percent}%, calc(100% - ${halfThumbPx}px))`,
+                        left: `clamp(${config.halfThumbPx}px, ${percent}%, calc(100% - ${config.halfThumbPx}px))`,
                     }}
                 >
-                    <div className="h-8 w-12 rounded-full glass bg-(--aure-thumb-background)! flex-center -translate-x-1/2">
+                    <div
+                        className={cn(
+                            "rounded-full glass bg-(--aure-thumb-background)! flex-center -translate-x-1/2",
+                            config.thumb
+                        )}
+                    >
                         <Typography
-                            variant="12"
+                            variant={config.labelVariant}
                             weight="medium"
                             className="text-foreground tabular-nums"
                         >

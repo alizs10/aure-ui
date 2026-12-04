@@ -27,7 +27,7 @@ export function Skeleton({
             }
             {...props}
         >
-            <div className="absolute inset-0 -translate-x-full animate-[skeleton-shimmer_var(--skeleton-duration)_ease-in-out_infinite] bg-linear-to-r from-transparent via-(--aure-skeleton-shimmer) to-transparent" />
+            <div className="absolute inset-px rounded-[inherit] -translate-x-full animate-[skeleton-shimmer_var(--skeleton-duration)_ease-in-out_infinite] bg-linear-to-r from-transparent via-(--aure-skeleton-shimmer) to-transparent" />
         </div>
     );
 }

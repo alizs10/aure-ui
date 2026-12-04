@@ -1,0 +1,25 @@
+"use client";
+import { Popover as e } from "@base-ui/react/popover";
+import { cn as t } from "../lib/cn.js";
+import { jsx as n, jsxs as r } from "react/jsx-runtime";
+// src/components/Popup.tsx
+function i({ trigger: i, children: a, open: o, side: s = "bottom", align: c = "end", sideOffset: l = 4, className: u, onOpenChange: d }) {
+	return /* @__PURE__ */ r(e.Root, {
+		open: o,
+		onOpenChange: d,
+		children: [/* @__PURE__ */ n(e.Trigger, { render: i }), /* @__PURE__ */ n(e.Portal, { children: /* @__PURE__ */ n(e.Positioner, {
+			side: s,
+			align: c,
+			sideOffset: l,
+			className: "z-9999",
+			style: { zIndex: 9999 },
+			children: /* @__PURE__ */ n(e.Popup, {
+				className: t("rounded-3xl glass bg-(--aure-overlay-background)!", "data-starting-style:opacity-0 data-starting-style:scale-95", "data-open:opacity-100 data-open:scale-100 border-none", "transition-[opacity,transform] duration-150 origin-(--transform-origin)", u),
+				children: a
+			})
+		}) })]
+	});
+}
+export { i as Popup, i as default };
+
+//# sourceMappingURL=Popup.js.map
