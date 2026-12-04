@@ -1,0 +1,92 @@
+"use client";
+
+import { forwardRef, type ReactNode } from "react";
+import { Switch } from "@base-ui/react/switch";
+import { cn } from "../lib/cn";
+
+export type ToggleSize = "sm" | "md" | "lg";
+
+export interface ToggleProps {
+    checked?: boolean;
+    defaultChecked?: boolean;
+    onCheckedChange?: (checked: boolean) => void;
+    disabled?: boolean;
+    size?: ToggleSize;
+    leftLabel?: ReactNode;
+    rightLabel?: ReactNode;
+    className?: string;
+}
+
+const sizeClasses: Record<ToggleSize, { track: string; thumb: string }> = {
+    sm: {
+        track: "w-10 min-w-10 h-6",
+        thumb: "size-4",
+    },
+    md: {
+        track: "w-12 min-w-12 h-7",
+        thumb: "size-5",
+    },
+    lg: {
+        track: "w-14 min-w-14 h-8",
+        thumb: "size-6",
+    },
+};
+
+export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
+    (
+        {
+            checked,
+            defaultChecked = false,
+            onCheckedChange,
+            disabled,
+            size = "md",
+            leftLabel,
+            rightLabel,
+            className,
+        },
+        ref
+    ) => {
+        const styles = sizeClasses[size];
+
+        return (
+            <div
+                className={cn(
+                    "inline-flex justify-between items-center gap-3",
+                    disabled && "opacity-50"
+                )}
+            >
+                {leftLabel}
+
+                <Switch.Root
+                    ref={ref}
+                    checked={checked}
+                    defaultChecked={defaultChecked}
+                    onCheckedChange={onCheckedChange}
+                    disabled={disabled}
+                    className={cn(
+                        "glass-sm relative rounded-full transition-colors duration-200 cursor-pointer",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
+                        "data-checked:bg-(--aure-toggle-checked)!",
+                        styles.track,
+                        className
+                    )}
+                >
+                    <Switch.Thumb
+                        className={cn(
+                            "absolute top-1/2 left-1 -translate-y-1/2 rounded-full bg-(--aure-toggle-thumb) data-checked:bg-primary shadow-sm transition-transform duration-200",
+                            styles.thumb,
+                            size === "sm" && "data-checked:translate-x-4",
+                            size === "md" && "data-checked:translate-x-5",
+                            size === "lg" && "data-checked:translate-x-6"
+                        )}
+                    />
+                </Switch.Root>
+
+                {rightLabel}
+            </div>
+        );
+    }
+);
+
+Toggle.displayName = "Toggle";
+export default Toggle;

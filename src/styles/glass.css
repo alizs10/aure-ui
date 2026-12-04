@@ -1,0 +1,110 @@
+/* ==========================================
+   Glass Style Tokens (Default)
+   - Translucent blur + full perimeter glass rim with corner sweeps
+   ========================================== */
+
+:root {
+    --glass-blur: 12px;
+    --glass-blur-sm: 8px;
+    --glass-backdrop-filter: blur(var(--glass-blur, 12px));
+    --glass-backdrop-filter-sm: blur(var(--glass-blur-sm, 8px));
+
+    /* Translucent neutral crystal glass tuned for neutral gray light background */
+    --glass-background: rgba(0, 0, 0, 0.06);
+    --glass-background-sm: rgba(0, 0, 0, 0.08);
+
+    /* Surface & component semantic tokens (Glass Light) */
+    --aure-mix-base: transparent;
+    --aure-ghost-mix-base: transparent;
+    --aure-inset-background: var(--glass-background);
+    --aure-overlay-background: color-mix(in srgb, var(--background) 75%, transparent);
+    --aure-tooltip-background: color-mix(in srgb, var(--background) 80%, transparent);
+    --aure-thumb-background: color-mix(in srgb, var(--background) 60%, transparent);
+
+    --aure-btn-primary-hover: color-mix(in srgb, var(--primary) 30%, transparent);
+    --aure-btn-primary-active: color-mix(in srgb, var(--primary) 30%, transparent);
+    --aure-btn-primary-active-hover: color-mix(in srgb, var(--primary) 45%, transparent);
+    --aure-btn-success-hover: color-mix(in srgb, var(--success) 30%, transparent);
+    --aure-btn-success-active: color-mix(in srgb, var(--success) 30%, transparent);
+    --aure-btn-success-active-hover: color-mix(in srgb, var(--success) 45%, transparent);
+    --aure-btn-destructive-hover: color-mix(in srgb, var(--destructive) 30%, transparent);
+    --aure-btn-destructive-active: color-mix(in srgb, var(--destructive) 30%, transparent);
+    --aure-btn-destructive-active-hover: color-mix(in srgb, var(--destructive) 45%, transparent);
+    --aure-btn-warning-hover: color-mix(in srgb, var(--warning) 30%, transparent);
+    --aure-btn-warning-active: color-mix(in srgb, var(--warning) 30%, transparent);
+    --aure-btn-warning-active-hover: color-mix(in srgb, var(--warning) 45%, transparent);
+    --aure-btn-muted: color-mix(in srgb, var(--muted) 75%, transparent);
+    --aure-btn-muted-hover: var(--muted);
+    --aure-btn-ghost-hover: color-mix(in srgb, var(--muted) 60%, transparent);
+    --aure-btn-ghost-destructive-hover: color-mix(in srgb, var(--destructive) 20%, transparent);
+    --aure-btn-ghost-warning-hover: color-mix(in srgb, var(--warning) 20%, transparent);
+    --aure-btn-ghost-success-hover: color-mix(in srgb, var(--success) 20%, transparent);
+
+    --aure-badge-mix: 14%;
+    --aure-badge-text-base: #000000;
+    --aure-badge-text-mix: 70%;
+    --aure-badge-secondary: color-mix(in srgb, var(--foreground) 5%, transparent);
+    --aure-badge-secondary-fg: color-mix(in srgb, var(--foreground) 75%, transparent);
+    --aure-badge-ghost: color-mix(in srgb, var(--foreground) 6%, transparent);
+    --aure-badge-ghost-fg: color-mix(in srgb, var(--foreground) 80%, transparent);
+    --aure-badge-dot-muted: color-mix(in srgb, var(--foreground) 50%, transparent);
+
+    --aure-toggle-checked: color-mix(in srgb, var(--primary) 26%, transparent);
+    --aure-toggle-thumb: color-mix(in srgb, var(--foreground) 55%, transparent);
+    --aure-progress-fill: color-mix(in srgb, var(--primary) 40%, transparent);
+    --aure-slider-fill: color-mix(in srgb, var(--primary) 30%, transparent);
+    --aure-slider-tick: color-mix(in srgb, var(--foreground) 25%, transparent);
+    --aure-slider-thumb-border: color-mix(in srgb, var(--border) 60%, transparent);
+    --aure-skeleton-shimmer: #ffffff;
+    --aure-circular-track: color-mix(in srgb, var(--secondary-foreground) 30%, transparent);
+    --aure-modal-backdrop: color-mix(in srgb, var(--background) 30%, transparent);
+    --aure-modal-backdrop-filter: blur(4px);
+}
+
+.dark {
+    /* Subtle frosted lift for sleek contrast in dark theme */
+    --glass-background: rgba(255, 255, 255, 0.08);
+    --glass-background-sm: rgba(255, 255, 255, 0.08);
+
+    /* Surface & component semantic tokens (Glass Dark) */
+    --aure-overlay-background: color-mix(in srgb, var(--background) 70%, transparent);
+    --aure-tooltip-background: color-mix(in srgb, var(--background) 75%, transparent);
+    --aure-thumb-background: color-mix(in srgb, var(--background) 55%, transparent);
+
+    --aure-btn-primary-hover: color-mix(in srgb, var(--primary) 30%, transparent);
+    --aure-btn-primary-active: color-mix(in srgb, var(--primary) 30%, transparent);
+    --aure-btn-primary-active-hover: color-mix(in srgb, var(--primary) 45%, transparent);
+    --aure-btn-success-hover: color-mix(in srgb, var(--success) 30%, transparent);
+    --aure-btn-success-active: color-mix(in srgb, var(--success) 30%, transparent);
+    --aure-btn-success-active-hover: color-mix(in srgb, var(--success) 45%, transparent);
+    --aure-btn-destructive-hover: color-mix(in srgb, var(--destructive) 30%, transparent);
+    --aure-btn-destructive-active: color-mix(in srgb, var(--destructive) 30%, transparent);
+    --aure-btn-destructive-active-hover: color-mix(in srgb, var(--destructive) 45%, transparent);
+    --aure-btn-warning-hover: color-mix(in srgb, var(--warning) 30%, transparent);
+    --aure-btn-warning-active: color-mix(in srgb, var(--warning) 30%, transparent);
+    --aure-btn-warning-active-hover: color-mix(in srgb, var(--warning) 45%, transparent);
+    --aure-btn-muted: color-mix(in srgb, var(--secondary) 80%, transparent);
+    --aure-btn-muted-hover: var(--secondary);
+    --aure-btn-ghost-hover: color-mix(in srgb, var(--secondary) 80%, transparent);
+    --aure-btn-ghost-destructive-hover: color-mix(in srgb, var(--destructive) 20%, transparent);
+    --aure-btn-ghost-warning-hover: color-mix(in srgb, var(--warning) 20%, transparent);
+    --aure-btn-ghost-success-hover: color-mix(in srgb, var(--success) 20%, transparent);
+
+    --aure-badge-mix: 18%;
+    --aure-badge-text-base: #ffffff;
+    --aure-badge-text-mix: 78%;
+    --aure-badge-secondary: rgba(255, 255, 255, 0.08);
+    --aure-badge-secondary-fg: color-mix(in srgb, var(--foreground) 75%, transparent);
+    --aure-badge-ghost: rgba(255, 255, 255, 0.08);
+    --aure-badge-ghost-fg: color-mix(in srgb, var(--foreground) 80%, transparent);
+    --aure-badge-dot-muted: color-mix(in srgb, var(--foreground) 50%, transparent);
+
+    --aure-toggle-checked: color-mix(in srgb, var(--primary) 32%, transparent);
+    --aure-toggle-thumb: color-mix(in srgb, var(--foreground) 60%, transparent);
+    --aure-progress-fill: color-mix(in srgb, var(--primary) 40%, transparent);
+    --aure-slider-fill: color-mix(in srgb, var(--primary) 30%, transparent);
+    --aure-slider-tick: color-mix(in srgb, var(--foreground) 25%, transparent);
+    --aure-slider-thumb-border: color-mix(in srgb, var(--border) 60%, transparent);
+    --aure-skeleton-shimmer: rgba(255, 255, 255, 0.1);
+    --aure-modal-backdrop: color-mix(in srgb, var(--background) 30%, transparent);
+}

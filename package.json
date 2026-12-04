@@ -1,0 +1,159 @@
+{
+  "name": "@aure/ui",
+  "version": "0.1.0",
+  "description": "Glass UI component library for React, Next.js, and TypeScript (Tailwind CSS v4 + Base UI).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alizs10/aure-ui.git"
+  },
+  "homepage": "https://github.com/alizs10/aure-ui#readme",
+  "bugs": {
+    "url": "https://github.com/alizs10/aure-ui/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./badge": {
+      "types": "./dist/components/Badge.d.ts",
+      "import": "./dist/components/Badge.js"
+    },
+    "./button": {
+      "types": "./dist/components/Button.d.ts",
+      "import": "./dist/components/Button.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/Checkbox.d.ts",
+      "import": "./dist/components/Checkbox.js"
+    },
+    "./circular-progress-bar": {
+      "types": "./dist/components/CircularProgressBar.d.ts",
+      "import": "./dist/components/CircularProgressBar.js"
+    },
+    "./click-to-copy": {
+      "types": "./dist/components/ClickToCopy.d.ts",
+      "import": "./dist/components/ClickToCopy.js"
+    },
+    "./color-picker": {
+      "types": "./dist/components/ColorPicker.d.ts",
+      "import": "./dist/components/ColorPicker.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/Dialog.d.ts",
+      "import": "./dist/components/Dialog.js"
+    },
+    "./dropdown": {
+      "types": "./dist/components/Dropdown.d.ts",
+      "import": "./dist/components/Dropdown.js"
+    },
+    "./item-tooltip": {
+      "types": "./dist/components/ItemTooltip.d.ts",
+      "import": "./dist/components/ItemTooltip.js"
+    },
+    "./label-input": {
+      "types": "./dist/components/LabelInput.d.ts",
+      "import": "./dist/components/LabelInput.js"
+    },
+    "./modal": {
+      "types": "./dist/components/modal/index.d.ts",
+      "import": "./dist/components/modal/index.js"
+    },
+    "./popup": {
+      "types": "./dist/components/Popup.d.ts",
+      "import": "./dist/components/Popup.js"
+    },
+    "./progress-bar": {
+      "types": "./dist/components/ProgressBar.d.ts",
+      "import": "./dist/components/ProgressBar.js"
+    },
+    "./provider": {
+      "types": "./dist/provider/UIProvider.d.ts",
+      "import": "./dist/provider/UIProvider.js"
+    },
+    "./skeleton": {
+      "types": "./dist/components/Skeleton.d.ts",
+      "import": "./dist/components/Skeleton.js"
+    },
+    "./slider": {
+      "types": "./dist/components/Slider.d.ts",
+      "import": "./dist/components/Slider.js"
+    },
+    "./text-area": {
+      "types": "./dist/components/TextArea.d.ts",
+      "import": "./dist/components/TextArea.js"
+    },
+    "./text-input": {
+      "types": "./dist/components/TextInput.d.ts",
+      "import": "./dist/components/TextInput.js"
+    },
+    "./toast": {
+      "types": "./dist/toast/toastStore.d.ts",
+      "import": "./dist/toast/toastStore.js"
+    },
+    "./toaster": {
+      "types": "./dist/components/Toaster.d.ts",
+      "import": "./dist/components/Toaster.js"
+    },
+    "./toggle": {
+      "types": "./dist/components/Toggle.d.ts",
+      "import": "./dist/components/Toggle.js"
+    },
+    "./typography": {
+      "types": "./dist/components/Typography.d.ts",
+      "import": "./dist/components/Typography.js"
+    },
+    "./cn": {
+      "types": "./dist/lib/cn.d.ts",
+      "import": "./dist/lib/cn.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./glass.css": "./dist/glass.css",
+    "./solid.css": "./dist/solid.css"
+  },
+  "scripts": {
+    "dev": "vite --config playground/vite.config.ts",
+    "build": "bun run clean && vite build && tsc -p tsconfig.build.json && bun run copy:css",
+    "copy:css": "bun scripts/build-css.mjs",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --config playground/vite.config.ts"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.6.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.52.0",
+    "tailwind-merge": "^3.6.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tailwindcss": "^4.3.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.3"
+  }
+}

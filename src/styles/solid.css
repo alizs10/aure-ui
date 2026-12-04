@@ -1,0 +1,165 @@
+/* ==========================================
+   Solid Style Tokens
+   - Opaque solid backgrounds with zero opacity and zero backdrop blur
+   ========================================== */
+
+:root[data-style="solid"],
+[data-style="solid"] {
+    --card: hsl(0 0% 77%);
+    --popover: hsl(0 0% 81%);
+
+    --primary: var(--app-primary-solid);
+    --primary-foreground: var(--app-primary-foreground);
+    --ring: var(--app-primary-solid);
+
+    --accent-default: hsl(var(--accent-default-solid-light));
+    --accent-cherry: hsl(var(--accent-cherry-solid-light));
+    --accent-tangerine: hsl(var(--accent-tangerine-solid-light));
+    --accent-lime: hsl(var(--accent-lime-solid-light));
+    --accent-ocean: hsl(var(--accent-ocean-solid-light));
+    --accent-orchid: hsl(var(--accent-orchid-solid-light));
+    --accent-golden: hsl(var(--accent-golden-solid-light));
+
+    --glass-blur: 0px;
+    --glass-blur-sm: 0px;
+    --glass-backdrop-filter: none;
+    --glass-backdrop-filter-sm: none;
+
+    --glass-background: hsl(0 0% 77%);
+    --glass-background-sm: hsl(0 0% 73%);
+
+    --aure-mix-base: var(--glass-background-sm);
+    --aure-ghost-mix-base: var(--card);
+    --aure-inset-background: var(--glass-background-sm);
+    --aure-overlay-background: var(--popover);
+    --aure-tooltip-background: var(--popover);
+    --aure-thumb-background: hsl(0 0% 79%);
+
+    --aure-btn-primary-hover: color-mix(in srgb, var(--primary) 28%, var(--glass-background-sm));
+    --aure-btn-primary-active: color-mix(in srgb, var(--primary) 28%, var(--glass-background-sm));
+    --aure-btn-primary-active-hover: color-mix(in srgb, var(--primary) 42%, var(--glass-background-sm));
+    --aure-btn-success-hover: color-mix(in srgb, var(--success) 28%, var(--glass-background-sm));
+    --aure-btn-success-active: color-mix(in srgb, var(--success) 28%, var(--glass-background-sm));
+    --aure-btn-success-active-hover: color-mix(in srgb, var(--success) 42%, var(--glass-background-sm));
+    --aure-btn-destructive-hover: color-mix(in srgb, var(--destructive) 28%, var(--glass-background-sm));
+    --aure-btn-destructive-active: color-mix(in srgb, var(--destructive) 28%, var(--glass-background-sm));
+    --aure-btn-destructive-active-hover: color-mix(in srgb, var(--destructive) 42%, var(--glass-background-sm));
+    --aure-btn-warning-hover: color-mix(in srgb, var(--warning) 28%, var(--glass-background-sm));
+    --aure-btn-warning-active: color-mix(in srgb, var(--warning) 28%, var(--glass-background-sm));
+    --aure-btn-warning-active-hover: color-mix(in srgb, var(--warning) 42%, var(--glass-background-sm));
+    --aure-btn-muted: var(--muted);
+    --aure-btn-muted-hover: hsl(0 0% 65%);
+    --aure-btn-ghost-hover: hsl(0 0% 70%);
+    --aure-btn-ghost-destructive-hover: color-mix(in srgb, var(--destructive) 20%, var(--card));
+    --aure-btn-ghost-warning-hover: color-mix(in srgb, var(--warning) 20%, var(--card));
+    --aure-btn-ghost-success-hover: color-mix(in srgb, var(--success) 20%, var(--card));
+
+    --aure-badge-mix: 14%;
+    --aure-badge-text-base: #000000;
+    --aure-badge-text-mix: 64%;
+    --aure-badge-secondary: hsl(0 0% 73%);
+    --aure-badge-secondary-fg: color-mix(in srgb, var(--foreground) 80%, var(--card));
+    --aure-badge-ghost: var(--muted);
+    --aure-badge-ghost-fg: color-mix(in srgb, var(--foreground) 82%, var(--card));
+    --aure-badge-dot-muted: var(--muted-foreground);
+
+    --aure-toggle-checked: color-mix(in srgb, var(--primary) 28%, var(--card));
+    --aure-toggle-thumb: color-mix(in srgb, var(--foreground) 55%, var(--card));
+    --aure-progress-fill: color-mix(in srgb, var(--primary) 55%, var(--card));
+    --aure-slider-fill: color-mix(in srgb, var(--primary) 50%, var(--card));
+    --aure-slider-tick: color-mix(in srgb, var(--foreground) 26%, transparent);
+    --aure-slider-thumb-border: var(--border);
+    --aure-skeleton-shimmer: hsl(0 0% 88%);
+    --aure-circular-track: color-mix(in srgb, var(--secondary-foreground) 26%, var(--card));
+    --aure-modal-backdrop: rgba(0, 0, 0, 0.45);
+    --aure-modal-backdrop-filter: none;
+}
+
+.dark[data-style="solid"],
+[data-style="solid"] .dark {
+    --card: hsl(0 0% 11.5%);
+    --popover: hsl(0 0% 13.5%);
+
+    --primary: var(--app-primary-solid-dark);
+    --primary-foreground: var(--app-primary-foreground-dark);
+    --ring: var(--app-primary-solid-dark);
+
+    --accent-default: hsl(var(--accent-default-solid-dark));
+    --accent-cherry: hsl(var(--accent-cherry-solid-dark));
+    --accent-tangerine: hsl(var(--accent-tangerine-solid-dark));
+    --accent-lime: hsl(var(--accent-lime-solid-dark));
+    --accent-ocean: hsl(var(--accent-ocean-solid-dark));
+    --accent-orchid: hsl(var(--accent-orchid-solid-dark));
+    --accent-golden: hsl(var(--accent-golden-solid-dark));
+
+    --glass-background: hsl(0 0% 11.5%);
+    --glass-background-sm: hsl(0 0% 16%);
+
+    --aure-mix-base: var(--glass-background-sm);
+    --aure-ghost-mix-base: var(--card);
+    --aure-inset-background: hsl(0 0% 16%);
+    --aure-overlay-background: var(--popover);
+    --aure-tooltip-background: hsl(0 0% 14.5%);
+    --aure-thumb-background: hsl(0 0% 19%);
+
+    --aure-btn-primary-hover: color-mix(in srgb, var(--primary) 26%, var(--glass-background-sm));
+    --aure-btn-primary-active: color-mix(in srgb, var(--primary) 26%, var(--glass-background-sm));
+    --aure-btn-primary-active-hover: color-mix(in srgb, var(--primary) 38%, var(--glass-background-sm));
+    --aure-btn-success-hover: color-mix(in srgb, var(--success) 26%, var(--glass-background-sm));
+    --aure-btn-success-active: color-mix(in srgb, var(--success) 26%, var(--glass-background-sm));
+    --aure-btn-success-active-hover: color-mix(in srgb, var(--success) 38%, var(--glass-background-sm));
+    --aure-btn-destructive-hover: color-mix(in srgb, var(--destructive) 26%, var(--glass-background-sm));
+    --aure-btn-destructive-active: color-mix(in srgb, var(--destructive) 26%, var(--glass-background-sm));
+    --aure-btn-destructive-active-hover: color-mix(in srgb, var(--destructive) 38%, var(--glass-background-sm));
+    --aure-btn-warning-hover: color-mix(in srgb, var(--warning) 26%, var(--glass-background-sm));
+    --aure-btn-warning-active: color-mix(in srgb, var(--warning) 26%, var(--glass-background-sm));
+    --aure-btn-warning-active-hover: color-mix(in srgb, var(--warning) 38%, var(--glass-background-sm));
+    --aure-btn-muted: var(--muted);
+    --aure-btn-muted-hover: hsl(0 0% 20%);
+    --aure-btn-ghost-hover: var(--secondary);
+    --aure-btn-ghost-destructive-hover: color-mix(in srgb, var(--destructive) 20%, var(--card));
+    --aure-btn-ghost-warning-hover: color-mix(in srgb, var(--warning) 20%, var(--card));
+    --aure-btn-ghost-success-hover: color-mix(in srgb, var(--success) 20%, var(--card));
+
+    --aure-badge-mix: 18%;
+    --aure-badge-text-base: #ffffff;
+    --aure-badge-text-mix: 75%;
+    --aure-badge-secondary: var(--secondary);
+    --aure-badge-secondary-fg: color-mix(in srgb, var(--foreground) 80%, var(--card));
+    --aure-badge-ghost: var(--muted);
+    --aure-badge-ghost-fg: color-mix(in srgb, var(--foreground) 84%, var(--card));
+    --aure-badge-dot-muted: var(--muted-foreground);
+
+    --aure-toggle-checked: color-mix(in srgb, var(--primary) 34%, var(--card));
+    --aure-toggle-thumb: color-mix(in srgb, var(--foreground) 55%, var(--card));
+    --aure-progress-fill: color-mix(in srgb, var(--primary) 65%, var(--card));
+    --aure-slider-fill: color-mix(in srgb, var(--primary) 60%, var(--card));
+    --aure-slider-tick: color-mix(in srgb, var(--foreground) 26%, transparent);
+    --aure-slider-thumb-border: var(--border);
+    --aure-skeleton-shimmer: hsl(0 0% 22%);
+    --aure-circular-track: color-mix(in srgb, var(--secondary-foreground) 24%, var(--card));
+    --aure-modal-backdrop: rgba(0, 0, 0, 0.55);
+    --aure-modal-backdrop-filter: none;
+}
+
+[data-style="solid"] [data-accent] {
+    --primary: var(--app-primary-solid);
+    --primary-foreground: var(--app-primary-foreground);
+    --ring: var(--app-primary-solid);
+}
+
+[data-style="solid"] .dark [data-accent],
+.dark [data-style="solid"] [data-accent] {
+    --primary: var(--app-primary-solid-dark);
+    --primary-foreground: var(--app-primary-foreground-dark);
+    --ring: var(--app-primary-solid-dark);
+}
+
+[data-style="solid"] .app_gradient {
+    background: var(--background);
+}
+
+[data-style="solid"] .app_shadow,
+[data-style="solid"] .app_shadow_sm {
+    box-shadow: var(--glass-shadow);
+}

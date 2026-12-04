@@ -1,0 +1,670 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-cherry: var(--accent-cherry);
+    --color-tangerine: var(--accent-tangerine);
+    --color-lime-accent: var(--accent-lime);
+    --color-ocean: var(--accent-ocean);
+    --color-orchid: var(--accent-orchid);
+    --color-golden: var(--accent-golden);
+
+    --animate-skeleton-shimmer: skeleton-shimmer 1.5s ease-in-out infinite;
+
+    @keyframes skeleton-shimmer {
+        100% {
+            transform: translateX(200%);
+        }
+    }
+}
+
+/* ==========================================
+   Aure Accent Colors (Single Source of Truth)
+   - Light / Dark variants tuned for readability on Glass and Solid surfaces
+   ========================================== */
+:root {
+    --accent-default-light: 248 78% 52%;
+    --accent-default-dark: 244 88% 74%;
+    --accent-default-solid-light: 248 80% 48.5%;
+    --accent-default-solid-dark: 244 90% 77%;
+    --accent-default-foreground-light: 0 0% 100%;
+    --accent-default-foreground-dark: 0 0% 6%;
+
+    --accent-cherry-light: 354 80% 35%;
+    --accent-cherry-dark: 0 84% 68%;
+    --accent-cherry-solid-light: 354 82% 32%;
+    --accent-cherry-solid-dark: 0 86% 72%;
+    --accent-cherry-foreground-light: 0 0% 100%;
+    --accent-cherry-foreground-dark: 0 0% 6%;
+
+    --accent-tangerine-light: 20 90% 29%;
+    --accent-tangerine-dark: 24 94% 61%;
+    --accent-tangerine-solid-light: 20 92% 26.5%;
+    --accent-tangerine-solid-dark: 24 95% 65%;
+    --accent-tangerine-foreground-light: 0 0% 100%;
+    --accent-tangerine-foreground-dark: 0 0% 6%;
+
+    --accent-lime-light: 98 78% 20%;
+    --accent-lime-dark: 84 78% 46%;
+    --accent-lime-solid-light: 98 80% 18%;
+    --accent-lime-solid-dark: 84 78% 50%;
+    --accent-lime-foreground-light: 0 0% 100%;
+    --accent-lime-foreground-dark: 0 0% 6%;
+
+    --accent-ocean-light: 217 90% 36.5%;
+    --accent-ocean-dark: 215 92% 66%;
+    --accent-ocean-solid-light: 217 92% 33.5%;
+    --accent-ocean-solid-dark: 215 94% 70%;
+    --accent-ocean-foreground-light: 0 0% 100%;
+    --accent-ocean-foreground-dark: 0 0% 6%;
+
+    --accent-orchid-light: 315 80% 32.5%;
+    --accent-orchid-dark: 315 84% 66%;
+    --accent-orchid-solid-light: 315 82% 30%;
+    --accent-orchid-solid-dark: 315 86% 70%;
+    --accent-orchid-foreground-light: 0 0% 100%;
+    --accent-orchid-foreground-dark: 0 0% 6%;
+
+    --accent-golden-light: 38 92% 22.5%;
+    --accent-golden-dark: 43 96% 52%;
+    --accent-golden-solid-light: 38 94% 20.5%;
+    --accent-golden-solid-dark: 43 96% 56%;
+    --accent-golden-foreground-light: 0 0% 100%;
+    --accent-golden-foreground-dark: 0 0% 6%;
+
+    /* Default primary fallback even when data-accent is not set */
+    --app-primary: hsl(var(--accent-default-light));
+    --app-primary-dark: hsl(var(--accent-default-dark));
+    --app-primary-solid: hsl(var(--accent-default-solid-light));
+    --app-primary-solid-dark: hsl(var(--accent-default-solid-dark));
+    --app-primary-foreground: hsl(var(--accent-default-foreground-light));
+    --app-primary-foreground-dark: hsl(var(--accent-default-foreground-dark));
+}
+
+[data-accent="default"] {
+    --app-primary: hsl(var(--accent-default-light));
+    --app-primary-dark: hsl(var(--accent-default-dark));
+    --app-primary-solid: hsl(var(--accent-default-solid-light));
+    --app-primary-solid-dark: hsl(var(--accent-default-solid-dark));
+    --app-primary-foreground: hsl(var(--accent-default-foreground-light));
+    --app-primary-foreground-dark: hsl(var(--accent-default-foreground-dark));
+}
+[data-accent="cherry"] {
+    --app-primary: hsl(var(--accent-cherry-light));
+    --app-primary-dark: hsl(var(--accent-cherry-dark));
+    --app-primary-solid: hsl(var(--accent-cherry-solid-light));
+    --app-primary-solid-dark: hsl(var(--accent-cherry-solid-dark));
+    --app-primary-foreground: hsl(var(--accent-cherry-foreground-light));
+    --app-primary-foreground-dark: hsl(var(--accent-cherry-foreground-dark));
+}
+[data-accent="tangerine"] {
+    --app-primary: hsl(var(--accent-tangerine-light));
+    --app-primary-dark: hsl(var(--accent-tangerine-dark));
+    --app-primary-solid: hsl(var(--accent-tangerine-solid-light));
+    --app-primary-solid-dark: hsl(var(--accent-tangerine-solid-dark));
+    --app-primary-foreground: hsl(var(--accent-tangerine-foreground-light));
+    --app-primary-foreground-dark: hsl(var(--accent-tangerine-foreground-dark));
+}
+[data-accent="lime"] {
+    --app-primary: hsl(var(--accent-lime-light));
+    --app-primary-dark: hsl(var(--accent-lime-dark));
+    --app-primary-solid: hsl(var(--accent-lime-solid-light));
+    --app-primary-solid-dark: hsl(var(--accent-lime-solid-dark));
+    --app-primary-foreground: hsl(var(--accent-lime-foreground-light));
+    --app-primary-foreground-dark: hsl(var(--accent-lime-foreground-dark));
+}
+[data-accent="ocean"] {
+    --app-primary: hsl(var(--accent-ocean-light));
+    --app-primary-dark: hsl(var(--accent-ocean-dark));
+    --app-primary-solid: hsl(var(--accent-ocean-solid-light));
+    --app-primary-solid-dark: hsl(var(--accent-ocean-solid-dark));
+    --app-primary-foreground: hsl(var(--accent-ocean-foreground-light));
+    --app-primary-foreground-dark: hsl(var(--accent-ocean-foreground-dark));
+}
+[data-accent="orchid"] {
+    --app-primary: hsl(var(--accent-orchid-light));
+    --app-primary-dark: hsl(var(--accent-orchid-dark));
+    --app-primary-solid: hsl(var(--accent-orchid-solid-light));
+    --app-primary-solid-dark: hsl(var(--accent-orchid-solid-dark));
+    --app-primary-foreground: hsl(var(--accent-orchid-foreground-light));
+    --app-primary-foreground-dark: hsl(var(--accent-orchid-foreground-dark));
+}
+[data-accent="golden"] {
+    --app-primary: hsl(var(--accent-golden-light));
+    --app-primary-dark: hsl(var(--accent-golden-dark));
+    --app-primary-solid: hsl(var(--accent-golden-solid-light));
+    --app-primary-solid-dark: hsl(var(--accent-golden-solid-dark));
+    --app-primary-foreground: hsl(var(--accent-golden-foreground-light));
+    --app-primary-foreground-dark: hsl(var(--accent-golden-foreground-dark));
+}
+
+:root {
+    /* Background: Neutral gray canvas for crisp white glass rim contrast */
+    --background: hsl(0 0% 83%);
+    --foreground: hsl(0 0% 4%);
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(0 0% 4%);
+    --popover: hsl(0 0% 100%);
+    --popover-foreground: hsl(0 0% 4%);
+    --primary: var(--app-primary);
+    --primary-foreground: var(--app-primary-foreground);
+    --secondary: hsl(0 0% 90%);
+    --secondary-foreground: hsl(0 0% 10%);
+    --muted: hsl(0 0% 71%);
+    --muted-foreground: hsl(0 0% 27%);
+    --accent: hsl(0 0% 96%);
+    --accent-foreground: hsl(0 0% 10%);
+    --destructive: hsl(346.8 77.2% 49.8%);
+    --destructive-foreground: hsl(0 0% 100%);
+    --success: hsl(142 72% 40%);
+    --success-foreground: hsl(0 0% 100%);
+    --warning: hsl(37 92% 44%);
+    --warning-foreground: hsl(0 0% 100%);
+    --border: hsl(0 0% 64%);
+    --input: hsl(0 0% 90%);
+    --ring: var(--app-primary);
+    --sidebar-background: hsl(0 0% 98%);
+    --sidebar-foreground: hsl(0 0% 4%);
+
+    --accent-default: hsl(var(--accent-default-light));
+    --accent-cherry: hsl(var(--accent-cherry-light));
+    --accent-tangerine: hsl(var(--accent-tangerine-light));
+    --accent-lime: hsl(var(--accent-lime-light));
+    --accent-ocean: hsl(var(--accent-ocean-light));
+    --accent-orchid: hsl(var(--accent-orchid-light));
+    --accent-golden: hsl(var(--accent-golden-light));
+
+    /* Shared glass rim border & shadow style (used by both Glass and Solid) */
+    --glass-border: rgba(255, 255, 255, 0.42);
+    --glass-corner-tr: rgba(255, 255, 255, 1);
+    --glass-corner-bl: rgba(255, 255, 255, 0.85);
+    --glass-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(15, 23, 42, 0.05);
+    --glass-shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.05);
+
+    /* Button optical spacing & concentric geometry tokens */
+    --aure-button-radius: 9999px;
+
+    --aure-button-height-xs: 1.5rem;
+    --aure-button-height-sm: 2rem;
+    --aure-button-height-md: 2.5rem;
+    --aure-button-height-lg: 3rem;
+
+    --aure-button-block-padding-xs: 2px;
+    --aure-button-block-padding: 4px;
+
+    --aure-button-gap-xs: 0.25rem;     /* 4px */
+    --aure-button-gap-sm: 0.375rem;    /* 6px */
+    --aure-button-gap-md: 0.5rem;      /* 8px */
+    --aure-button-gap-lg: 0.625rem;    /* 10px */
+
+    --aure-button-edge-xs: 0.625rem;
+    --aure-button-edge-sm: 0.875rem;
+    --aure-button-edge-md: 1.25rem;
+    --aure-button-edge-lg: 1.75rem;
+
+    --aure-button-icon-edge-xs: 0.375rem;
+    --aure-button-icon-edge-sm: 0.625rem;
+    --aure-button-icon-edge-md: 0.875rem;
+    --aure-button-icon-edge-lg: 1.25rem;
+
+    --aure-button-icon-container-xs: 1.125rem;
+    --aure-button-icon-container-sm: 1.5rem;
+    --aure-button-icon-container-md: 2rem;
+    --aure-button-icon-container-lg: 2.5rem;
+
+    --aure-button-icon-inset-xs: 0.1875rem;
+    --aure-button-icon-inset-sm: 0.25rem;
+    --aure-button-icon-inset-md: 0.375rem;
+    --aure-button-icon-inset-lg: 0.5rem;
+
+    --aure-button-icon-size-xs: 0.75rem;
+    --aure-button-icon-size-sm: 1rem;
+    --aure-button-icon-size-md: 1.25rem;
+    --aure-button-icon-size-lg: 1.5rem;
+}
+
+[data-accent] {
+    --primary: var(--app-primary);
+    --primary-foreground: var(--app-primary-foreground);
+    --ring: var(--app-primary);
+}
+
+.dark {
+    /* Background: Neutral dark charcoal */
+    --background: hsl(0 0% 4.5%);
+    --foreground: hsl(0 0% 98%);
+    --card: hsl(0 0% 4.5%);
+    --card-foreground: hsl(0 0% 98%);
+    --popover: hsl(0 0% 4.5%);
+    --popover-foreground: hsl(0 0% 98%);
+    --primary: var(--app-primary-dark);
+    --primary-foreground: var(--app-primary-foreground-dark);
+    --secondary: hsl(0 0% 16%);
+    --secondary-foreground: hsl(0 0% 98%);
+    --muted: hsl(0 0% 10%);
+    --muted-foreground: hsl(0 0% 65%);
+    --accent: hsl(0 0% 16%);
+    --accent-foreground: hsl(0 0% 98%);
+    --destructive: hsl(349.7 89.2% 60.2%);
+    --destructive-foreground: hsl(0 0% 100%);
+    --success: hsl(84 81% 44%);
+    --success-foreground: hsl(0 0% 100%);
+    --warning: hsl(42 91% 50%);
+    --warning-foreground: hsl(0 0% 100%);
+    --border: hsl(0 0% 24%);
+    --input: hsl(0 0% 16%);
+    --ring: var(--app-primary-dark);
+    --sidebar-background: hsl(0 0% 10%);
+    --sidebar-foreground: hsl(0 0% 98%);
+
+    --accent-default: hsl(var(--accent-default-dark));
+    --accent-cherry: hsl(var(--accent-cherry-dark));
+    --accent-tangerine: hsl(var(--accent-tangerine-dark));
+    --accent-lime: hsl(var(--accent-lime-dark));
+    --accent-ocean: hsl(var(--accent-ocean-dark));
+    --accent-orchid: hsl(var(--accent-orchid-dark));
+    --accent-golden: hsl(var(--accent-golden-dark));
+
+    /* Shared glass rim border & shadow style (Dark theme) */
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-corner-tr: rgba(255, 255, 255, 0.42);
+    --glass-corner-bl: rgba(255, 255, 255, 0.26);
+    --glass-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.35);
+    --glass-shadow-sm: 0 4px 12px -2px rgba(0, 0, 0, 0.25);
+}
+
+.dark [data-accent],
+[data-accent].dark {
+    --primary: var(--app-primary-dark);
+    --primary-foreground: var(--app-primary-foreground-dark);
+    --ring: var(--app-primary-dark);
+}
+
+/* ========================================================
+   Standard Surface
+   ======================================================== */
+@utility glass {
+    background-color: var(--glass-background);
+    -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)));
+    backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)));
+    box-shadow: var(--glass-shadow);
+
+    &:where(:not(.fixed, .absolute, .sticky)) {
+        position: relative;
+    }
+
+    /* Full wrap-around 1px rim with balanced corner sweeps */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background:
+            radial-gradient(ellipse 66% 40% at 100% 0%, var(--glass-corner-tr) 0%, transparent 100%),
+            radial-gradient(ellipse 66% 40% at 0% 100%, var(--glass-corner-bl) 0%, transparent 100%),
+            var(--glass-border);
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+}
+
+/* ========================================================
+   Small Surface Components
+   ======================================================== */
+@utility glass-sm {
+    background-color: var(--glass-background-sm);
+    -webkit-backdrop-filter: var(--glass-backdrop-filter-sm, blur(var(--glass-blur-sm, 8px)));
+    backdrop-filter: var(--glass-backdrop-filter-sm, blur(var(--glass-blur-sm, 8px)));
+    box-shadow: var(--glass-shadow-sm);
+
+    &:where(:not(.fixed, .absolute, .sticky)) {
+        position: relative;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background:
+            radial-gradient(ellipse 70% 44% at 100% 0%, var(--glass-corner-tr) 0%, transparent 100%),
+            radial-gradient(ellipse 70% 44% at 0% 100%, var(--glass-corner-bl) 0%, transparent 100%),
+            var(--glass-border);
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+}
+
+@utility flex-center {
+    @apply flex justify-center items-center;
+}
+
+@utility flex-center-between {
+    @apply flex justify-between items-center;
+}
+
+@utility flex-row-center {
+    @apply flex flex-row items-center;
+}
+
+@utility dir-ltr {
+    direction: ltr;
+}
+
+@utility dir-rtl {
+    direction: rtl;
+}
+
+@utility app-blur {
+    -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)));
+    backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)));
+}
+
+.scrollbar-hide,
+.scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+
+.app_gradient {
+    @apply bg-linear-to-b from-background/30 to-background/60;
+}
+
+/* App Shadows & Helpers from Aure */
+.app_shadow {
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 1), inset 0 0 20px rgba(255, 255, 255, 1);
+}
+.dark .app_shadow {
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 0 20px rgba(255, 255, 255, 0.16);
+}
+
+.app_shadow_sm {
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 1), inset 0 0 5px rgba(255, 255, 255, 1);
+}
+.dark .app_shadow_sm {
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 0 5px rgba(255, 255, 255, 0.16);
+}
+
+/* Responsive typography tokens */
+.responsive-text {
+    font-size: var(--size-base);
+}
+
+@media (min-width: 640px) {
+    .responsive-text {
+        font-size: var(--size-sm, var(--size-base));
+    }
+}
+
+@media (min-width: 768px) {
+    .responsive-text {
+        font-size: var(--size-md, var(--size-sm, var(--size-base)));
+    }
+}
+
+@media (min-width: 1024px) {
+    .responsive-text {
+        font-size: var(--size-lg, var(--size-md, var(--size-sm, var(--size-base))));
+    }
+}
+
+@media (min-width: 1280px) {
+    .responsive-text {
+        font-size: var(--size-xl, var(--size-lg, var(--size-md, var(--size-sm, var(--size-base)))));
+    }
+}
+
+@media (min-width: 1536px) {
+    .responsive-text {
+        font-size: var(--size-2xl, var(--size-xl, var(--size-lg, var(--size-md, var(--size-sm, var(--size-base))))));
+    }
+}
+
+/* Pure CSS Checkbox Icon Transition */
+@keyframes aure-checkbox-slide-in {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.aure-checkbox-icon {
+    animation: aure-checkbox-slide-in 0.14s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aure-checkbox-icon {
+        animation: none;
+    }
+
+    .aure-button {
+        transition: none;
+    }
+
+    .aure-button:active {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   Button Optical Spacing & Concentric Geometry
+   ========================================== */
+@layer components {
+    .aure-button {
+        --button-height: var(--aure-button-height-sm);
+        --button-block-padding: var(--aure-button-block-padding);
+        --button-gap: var(--aure-button-gap-sm);
+        --edge: var(--aure-button-edge-sm);
+        --edge-start: var(--edge);
+        --edge-end: var(--edge);
+        --edge-icon: var(--aure-button-icon-edge-sm);
+        --edge-icon-start: var(--edge-icon);
+        --edge-icon-end: var(--edge-icon);
+        --button-icon-container-size: var(--aure-button-icon-container-sm);
+        --button-icon-inset: var(--aure-button-icon-inset-sm);
+        --button-icon-size: var(--aure-button-icon-size-sm);
+        --edge-concentric: calc((var(--button-height) - var(--button-icon-container-size)) / 2);
+        --edge-concentric-start: var(--edge-concentric);
+        --edge-concentric-end: var(--edge-concentric);
+
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--button-gap);
+        min-height: var(--button-height);
+        padding-block: var(--button-block-padding);
+        padding-inline: 0;
+        border-radius: var(--aure-button-radius);
+        box-sizing: border-box;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    /* Optical edge compensation via logical properties (RTL/LTR agnostic) */
+    .aure-button:not(.aure-button--icon) > :first-child {
+        margin-inline-start: var(--edge-start);
+    }
+
+    .aure-button:not(.aure-button--icon) > :last-child {
+        margin-inline-end: var(--edge-end);
+    }
+
+    .aure-button:not(.aure-button--icon) > .aure-button__icon:first-child {
+        margin-inline-start: var(--edge-icon-start);
+    }
+
+    .aure-button:not(.aure-button--icon) > .aure-button__icon:last-child {
+        margin-inline-end: var(--edge-icon-end);
+    }
+
+    .aure-button:not(.aure-button--icon) > .aure-button__icon-container:first-child,
+    .aure-button:not(.aure-button--icon) > .aure-button__icon:first-child:has(> .aure-button__icon-container) {
+        margin-inline-start: var(--edge-concentric-start);
+    }
+
+    .aure-button:not(.aure-button--icon) > .aure-button__icon-container:last-child,
+    .aure-button:not(.aure-button--icon) > .aure-button__icon:last-child:has(> .aure-button__icon-container) {
+        margin-inline-end: var(--edge-concentric-end);
+    }
+
+    .aure-button__content {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--button-gap);
+        min-width: 0;
+    }
+
+    .aure-button__label {
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
+    }
+
+    .aure-button__icon {
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 auto;
+    }
+
+    /* Concentric circular icon container */
+    .aure-button__icon-container {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: var(--button-icon-container-size);
+        height: var(--button-icon-container-size);
+        padding: var(--button-icon-inset);
+        box-sizing: border-box;
+        border-radius: 50%;
+    }
+
+    .aure-button__icon-container > svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        flex: 0 0 auto;
+    }
+
+    .aure-button--xs {
+        --button-height: var(--aure-button-height-xs);
+        --button-block-padding: var(--aure-button-block-padding-xs);
+        --button-gap: var(--aure-button-gap-xs);
+        --edge: var(--aure-button-edge-xs);
+        --edge-icon: var(--aure-button-icon-edge-xs);
+        --button-icon-container-size: var(--aure-button-icon-container-xs);
+        --button-icon-inset: var(--aure-button-icon-inset-xs);
+        --button-icon-size: var(--aure-button-icon-size-xs);
+        font-size: 0.75rem;
+        line-height: 1rem;
+    }
+
+    .aure-button--sm {
+        --button-height: var(--aure-button-height-sm);
+        --button-block-padding: var(--aure-button-block-padding);
+        --button-gap: var(--aure-button-gap-sm);
+        --edge: var(--aure-button-edge-sm);
+        --edge-icon: var(--aure-button-icon-edge-sm);
+        --button-icon-container-size: var(--aure-button-icon-container-sm);
+        --button-icon-inset: var(--aure-button-icon-inset-sm);
+        --button-icon-size: var(--aure-button-icon-size-sm);
+        font-size: 0.75rem;
+        line-height: 1rem;
+    }
+
+    .aure-button--md {
+        --button-height: var(--aure-button-height-md);
+        --button-block-padding: var(--aure-button-block-padding);
+        --button-gap: var(--aure-button-gap-md);
+        --edge: var(--aure-button-edge-md);
+        --edge-icon: var(--aure-button-icon-edge-md);
+        --button-icon-container-size: var(--aure-button-icon-container-md);
+        --button-icon-inset: var(--aure-button-icon-inset-md);
+        --button-icon-size: var(--aure-button-icon-size-md);
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+    }
+
+    .aure-button--lg {
+        --button-height: var(--aure-button-height-lg);
+        --button-block-padding: var(--aure-button-block-padding);
+        --button-gap: var(--aure-button-gap-lg);
+        --edge: var(--aure-button-edge-lg);
+        --edge-icon: var(--aure-button-icon-edge-lg);
+        --button-icon-container-size: var(--aure-button-icon-container-lg);
+        --button-icon-inset: var(--aure-button-icon-inset-lg);
+        --button-icon-size: var(--aure-button-icon-size-lg);
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    /* Concentric icon-only buttons */
+    .aure-button--icon {
+        display: inline-grid;
+        place-items: center;
+        padding: 0;
+        width: var(--button-height);
+        height: var(--button-height);
+        aspect-ratio: 1 / 1;
+    }
+
+    /* Prevent double spacing when consumer overrides inline padding via utility classes */
+    .aure-button--custom-padding-start {
+        --edge-start: 0px;
+        --edge-icon-start: 0px;
+        --edge-concentric-start: 0px;
+    }
+
+    .aure-button--custom-padding-end {
+        --edge-end: 0px;
+        --edge-icon-end: 0px;
+        --edge-concentric-end: 0px;
+    }
+}
