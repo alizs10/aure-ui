@@ -17,6 +17,10 @@ import {
     ArrowRight,
     Download,
     AlertTriangle,
+    CheckCircle2,
+    XCircle,
+    Inbox,
+    RefreshCw,
 } from "lucide-react";
 import {
     UIProvider,
@@ -41,6 +45,7 @@ import {
     ModalHeader,
     Popup,
     ProgressBar,
+    Result,
     Skeleton,
     Slider,
     TextArea,
@@ -65,6 +70,7 @@ type Category =
     | "inputs"
     | "controls"
     | "feedback"
+    | "result"
     | "overlays";
 
 const CATEGORIES: { id: Category; label: string }[] = [
@@ -74,6 +80,7 @@ const CATEGORIES: { id: Category; label: string }[] = [
     { id: "inputs", label: "Inputs & Pickers" },
     { id: "controls", label: "Controls" },
     { id: "feedback", label: "Progress & Skeleton" },
+    { id: "result", label: "Result" },
     { id: "overlays", label: "Overlays & Toasts" },
 ];
 
@@ -929,6 +936,67 @@ export default function App() {
                                         <Skeleton className="h-9 w-full" />
                                     </div>
                                 </SubGroup>
+                            </Section>
+                        )}
+
+                        {/* Result */}
+                        {show("result") && (
+                            <Section
+                                title="Result"
+                                description="Status & empty-state card with optional icon, title, description, actions, and Skeleton loading state."
+                                className="lg:col-span-2"
+                            >
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    <Result loading />
+
+                                    <Result
+                                        variant="success"
+                                        icon={<CheckCircle2 />}
+                                        title="Verification Complete"
+                                        description="Your account and workspace settings are up to date."
+                                    >
+                                        <Button size="xs" variant="success">
+                                            Continue
+                                        </Button>
+                                    </Result>
+
+                                    <Result
+                                        variant="error"
+                                        icon={<XCircle />}
+                                        title="Failed to Fetch Data"
+                                        description="We couldn't reach the server. Please check your connection and try again."
+                                    >
+                                        <Button
+                                            size="xs"
+                                            variant="destructive"
+                                            leftIcon={<RefreshCw className="size-3.5" />}
+                                        >
+                                            Retry
+                                        </Button>
+                                    </Result>
+
+                                    <Result
+                                        variant="warning"
+                                        icon={<AlertTriangle />}
+                                        title="Rate Limit Approaching"
+                                        description="You have used 90% of your monthly API quota."
+                                    />
+
+                                    <Result
+                                        icon={<Inbox />}
+                                        title="No Items Found"
+                                        description="Try adjusting your filters or create a new item to get started."
+                                    >
+                                        <Button size="xs" leftIcon={<Plus className="size-3.5" />}>
+                                            New Item
+                                        </Button>
+                                    </Result>
+
+                                    <Result
+                                        title="Title Only"
+                                        description="Icon, title, and description are all optional."
+                                    />
+                                </div>
                             </Section>
                         )}
 

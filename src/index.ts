@@ -121,6 +121,11 @@ export {
     type ProgressBarProps,
     type ProgressBarSize,
 } from "./components/ProgressBar";
+export {
+    Result,
+    type ResultProps,
+    type ResultVariant,
+} from "./components/Result";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
 export { TextArea, type TextAreaProps } from "./components/TextArea";

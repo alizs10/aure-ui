@@ -91,6 +91,10 @@
       "types": "./dist/provider/UIProvider.d.ts",
       "import": "./dist/provider/UIProvider.js"
     },
+    "./result": {
+      "types": "./dist/components/Result.d.ts",
+      "import": "./dist/components/Result.js"
+    },
     "./skeleton": {
       "types": "./dist/components/Skeleton.d.ts",
       "import": "./dist/components/Skeleton.js"

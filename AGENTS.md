@@ -94,6 +94,7 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/popup` | `Popup`, `PopupProps` |
 | `@aure/ui/progress-bar` | `ProgressBar`, `ProgressBarProps`, `ProgressBarSize` |
 | `@aure/ui/provider` | `UIProvider`, `useUIContext`, `UIProviderProps`, `UIProviderValue`, `UILinkComponent`, `UILinkProps` |
+| `@aure/ui/result` | `Result`, `ResultProps`, `ResultVariant` |
 | `@aure/ui/skeleton` | `Skeleton`, `SkeletonProps` |
 | `@aure/ui/slider` | `Slider`, `SliderProps` |
 | `@aure/ui/text-area` | `TextArea`, `TextAreaProps` |
@@ -438,6 +439,20 @@ SVG ring supporting single-value or multi-segment arcs, solid or dashed empty tr
   - `trackStrokeWidth?: number`
   - `children?: ReactNode` — Centered inside the ring.
   - `className?: string`
+
+---
+
+### `Result` (`@aure/ui/result`)
+
+Glass/Solid status and empty-state card with optional `icon`, `title`, `description`, action `children`, and a `Skeleton`-based loading state.
+
+- **Props (`ResultProps`, extends `Omit<HTMLAttributes<HTMLDivElement>, "title">`)**:
+  - `variant?: ResultVariant` (`"default" | "success" | "error" | "warning"`, default `"default"`) — Tints the circular icon container.
+  - `icon?: ReactNode`
+  - `title?: ReactNode`
+  - `description?: ReactNode`
+  - `loading?: boolean` (default `false`) — Renders a `Skeleton` loading state with `role="status"` and `aria-busy="true"`.
+  - `children?: ReactNode` — Optional action buttons or extra content rendered below the description.
 
 ---
 
