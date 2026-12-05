@@ -27,23 +27,23 @@ export interface BadgeProps extends HTMLAttributes<HTMLDivElement> {
 
 const SIZE_CONFIG = {
     xs: {
-        container: "h-4.5 px-1.5 gap-1",
-        dot: "size-1",
+        container: "h-[18px] px-[6px] gap-[4px]",
+        dot: "size-[4px]",
         typography: "10" as const,
     },
     sm: {
-        container: "h-5 px-2 gap-1",
-        dot: "size-1.5",
+        container: "h-[20px] px-[8px] gap-[4px]",
+        dot: "size-[6px]",
         typography: "11" as const,
     },
     md: {
-        container: "h-6 px-2.5 gap-1.5",
-        dot: "size-1.5",
+        container: "h-[24px] px-[10px] gap-[6px]",
+        dot: "size-[6px]",
         typography: "12" as const,
     },
     lg: {
-        container: "h-7 px-3 gap-1.5",
-        dot: "size-2",
+        container: "h-[28px] px-[12px] gap-[6px]",
+        dot: "size-[8px]",
         typography: "13" as const,
     },
 } as const;

@@ -5,23 +5,23 @@ import { jsx as r, jsxs as i } from "react/jsx-runtime";
 // src/components/Badge.tsx
 var a = {
 	xs: {
-		container: "h-4.5 px-1.5 gap-1",
-		dot: "size-1",
+		container: "h-[18px] px-[6px] gap-[4px]",
+		dot: "size-[4px]",
 		typography: "10"
 	},
 	sm: {
-		container: "h-5 px-2 gap-1",
-		dot: "size-1.5",
+		container: "h-[20px] px-[8px] gap-[4px]",
+		dot: "size-[6px]",
 		typography: "11"
 	},
 	md: {
-		container: "h-6 px-2.5 gap-1.5",
-		dot: "size-1.5",
+		container: "h-[24px] px-[10px] gap-[6px]",
+		dot: "size-[6px]",
 		typography: "12"
 	},
 	lg: {
-		container: "h-7 px-3 gap-1.5",
-		dot: "size-2",
+		container: "h-[28px] px-[12px] gap-[6px]",
+		dot: "size-[8px]",
 		typography: "13"
 	}
 }, o = "glass-sm bg-[color-mix(in_srgb,var(--aure-badge-color)_var(--aure-badge-mix),var(--aure-mix-base))]! text-[color-mix(in_srgb,var(--aure-badge-color)_var(--aure-badge-text-mix),var(--aure-badge-text-base))]", s = {
