@@ -62,6 +62,7 @@ import {
     type UIStyle,
     type ColorOption,
 } from "../../src";
+import { translations, type Lang } from "./i18n";
 
 type Category =
     | "all"
@@ -73,15 +74,15 @@ type Category =
     | "result"
     | "overlays";
 
-const CATEGORIES: { id: Category; label: string }[] = [
-    { id: "all", label: "All" },
-    { id: "typography", label: "Typography" },
-    { id: "actions", label: "Buttons & Badges" },
-    { id: "inputs", label: "Inputs & Pickers" },
-    { id: "controls", label: "Controls" },
-    { id: "feedback", label: "Progress & Skeleton" },
-    { id: "result", label: "Result" },
-    { id: "overlays", label: "Overlays & Toasts" },
+const CATEGORY_IDS: Category[] = [
+    "all",
+    "typography",
+    "actions",
+    "inputs",
+    "controls",
+    "feedback",
+    "result",
+    "overlays",
 ];
 
 function Section({
@@ -137,11 +138,14 @@ function SubGroup({
 
 export default function App() {
     // Playground preview state (not part of @aure/ui)
+    const [lang, setLang] = useState<Lang>("en");
     const [dark, setDark] = useState(false);
     const [uiStyle, setUiStyle] = useState<UIStyle>("glass");
     const [accent, setAccent] = useState<Accent>("default");
     const [blurKey, setBlurKey] = useState<BlurSize>("md");
     const [category, setCategory] = useState<Category>("all");
+
+    const t = translations[lang];
 
     // Interactive component states
     const [loadingBtn, setLoadingBtn] = useState(false);
@@ -162,6 +166,11 @@ export default function App() {
     const [modalOpen, setModalOpen] = useState(false);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [confirmTextInput, setConfirmTextInput] = useState("");
+
+    useEffect(() => {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+    }, [lang]);
 
     useEffect(() => {
         document.documentElement.classList.toggle("dark", dark);
@@ -241,13 +250,42 @@ export default function App() {
                         </div>
 
                         <nav
-                            aria-label="Preview controls"
+                            aria-label={t.header.previewControls}
                             className="flex items-center gap-1.5 shrink-0"
                         >
+                            {/* Language switcher (EN / فا) */}
+                            <div
+                                role="group"
+                                aria-label={t.header.language}
+                                className="rounded-3xl glass-sm p-0.5 flex items-center gap-0.5"
+                            >
+                                {(
+                                    [
+                                        { id: "en", label: "EN" },
+                                        { id: "fa", label: "فا" },
+                                    ] as const
+                                ).map((opt) => (
+                                    <Button
+                                        key={opt.id}
+                                        size="xs"
+                                        variant={
+                                            lang === opt.id
+                                                ? "primary-active"
+                                                : "ghost"
+                                        }
+                                        onClick={() => setLang(opt.id)}
+                                        aria-pressed={lang === opt.id}
+                                        className="h-7 px-2.5"
+                                    >
+                                        {opt.label}
+                                    </Button>
+                                ))}
+                            </div>
+
                             {/* Surface style switcher (Glass vs Solid) */}
                             <div
                                 role="group"
-                                aria-label="Surface style"
+                                aria-label={t.header.surfaceStyle}
                                 className="rounded-3xl glass-sm p-0.5 flex items-center gap-0.5"
                             >
                                 {styleOptions.map((opt) => (
@@ -271,7 +309,7 @@ export default function App() {
                                         }
                                     >
                                         <span className="hidden sm:inline">
-                                            {opt.label}
+                                            {t.styles[opt.id]}
                                         </span>
                                     </Button>
                                 ))}
@@ -286,7 +324,7 @@ export default function App() {
                                         size="sm"
                                         variant="ghost"
                                         className="px-2.5 gap-2"
-                                        aria-label="Select accent color"
+                                        aria-label={t.header.selectAccent}
                                         leftIcon={
                                             <span
                                                 className="size-3.5 rounded-full ring-1 ring-border/50 shrink-0"
@@ -313,7 +351,7 @@ export default function App() {
                                 <div className="p-4 w-64 flex flex-col gap-2.5">
                                     <div className="flex items-center justify-between">
                                         <Typography variant="xs" weight="semibold">
-                                            Accent Color
+                                            {t.header.accentColor}
                                         </Typography>
                                         <Typography
                                             variant="xxs"
@@ -338,10 +376,10 @@ export default function App() {
                                     triggerVariant="ghost"
                                     triggerClassName="px-2.5"
                                     labelVariant="xs"
-                                    title="Glass blur intensity"
+                                    title={t.header.blurTitle}
                                     icon={<Droplets className="size-3.5 text-muted-foreground" />}
                                     options={blurOptions.map((b) => ({
-                                        label: `Blur: ${b.label}`,
+                                        label: `${t.header.blurPrefix}: ${b.label}`,
                                         value: b.key,
                                     }))}
                                 />
@@ -353,10 +391,10 @@ export default function App() {
                                 variant="ghost"
                                 onClick={() => setDark((d) => !d)}
                                 aria-label={
-                                    dark ? "Switch to light mode" : "Switch to dark mode"
+                                    dark ? t.header.switchToLight : t.header.switchToDark
                                 }
                                 title={
-                                    dark ? "Switch to light mode" : "Switch to dark mode"
+                                    dark ? t.header.switchToLight : t.header.switchToDark
                                 }
                             >
                                 {dark ? (
@@ -370,17 +408,17 @@ export default function App() {
 
                     {/* Category Filter Bar */}
                     <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide py-0.5">
-                        {CATEGORIES.map((cat) => (
+                        {CATEGORY_IDS.map((catId) => (
                             <Button
-                                key={cat.id}
+                                key={catId}
                                 size="xs"
                                 variant={
-                                    category === cat.id ? "primary-active" : "ghost"
+                                    category === catId ? "primary-active" : "ghost"
                                 }
-                                onClick={() => setCategory(cat.id)}
+                                onClick={() => setCategory(catId)}
                                 className="px-3 h-7 shrink-0"
                             >
-                                {cat.label}
+                                {t.categories[catId]}
                             </Button>
                         ))}
                     </div>
@@ -390,35 +428,35 @@ export default function App() {
                         {/* Typography */}
                         {show("typography") && (
                             <Section
-                                title="Typography"
-                                description="Responsive scale aliases & custom dash syntax ('12-16-24'), inheriting host project font."
+                                title={t.typography.title}
+                                description={t.typography.description}
                                 className="lg:col-span-2"
                             >
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                                     <div className="flex flex-col gap-2">
                                         <Typography variant="2xl" weight="bold">
-                                            Heading 2XL
+                                            {t.typography.h2xl}
                                         </Typography>
                                         <Typography variant="xl" weight="semibold">
-                                            Heading XL
+                                            {t.typography.hxl}
                                         </Typography>
                                         <Typography variant="lg" weight="medium">
-                                            Section Title (LG)
+                                            {t.typography.lg}
                                         </Typography>
                                         <Typography variant="md">
-                                            Body text (MD) scales across breakpoints.
+                                            {t.typography.md}
                                         </Typography>
                                         <Typography
                                             variant="sm"
                                             className="text-muted-foreground"
                                         >
-                                            Secondary copy (SM)
+                                            {t.typography.sm}
                                         </Typography>
                                         <Typography
                                             variant="xs"
                                             className="text-muted-foreground"
                                         >
-                                            Caption / helper (XS) · Micro label (XXS)
+                                            {t.typography.xs}
                                         </Typography>
                                     </div>
 
@@ -428,12 +466,12 @@ export default function App() {
                                             weight="semibold"
                                             className="uppercase tracking-wider text-muted-foreground"
                                         >
-                                            Dynamic Scale Prop
+                                            {t.typography.dynamicTitle}
                                         </Typography>
                                         <Typography
                                             variant="14-18-24"
                                             weight="semibold"
-                                            className="text-primary"
+                                            className="text-primary dir-ltr"
                                         >
                                             variant="14-18-24"
                                         </Typography>
@@ -441,9 +479,11 @@ export default function App() {
                                             variant="xs"
                                             className="text-muted-foreground"
                                         >
-                                            Maps hyphen-separated pixel values directly to{" "}
-                                            <code>--size-base</code>, <code>--size-sm</code>, and{" "}
-                                            <code>--size-md</code>.
+                                            {t.typography.dynamicDescPrefix}
+                                            <code>--size-base</code>, <code>--size-sm</code>
+                                            {t.typography.dynamicDescAnd}
+                                            <code>--size-md</code>
+                                            {t.typography.dynamicDescEnd}
                                         </Typography>
                                     </div>
                                 </div>
@@ -453,74 +493,74 @@ export default function App() {
                         {/* Buttons & Badges */}
                         {show("actions") && (
                             <Section
-                                title="Button & Badge"
-                                description="Glass surfaces, semantic & accent tints, sizes, loading state, and link adapter."
+                                title={t.actions.title}
+                                description={t.actions.description}
                                 className="lg:col-span-2"
                             >
-                                <SubGroup label="Button Variants">
+                                <SubGroup label={t.actions.variants}>
                                     <div className="flex flex-wrap gap-2 items-center">
-                                        <Button variant="primary">Primary</Button>
-                                        <Button variant="primary-active">Primary Active</Button>
-                                        <Button variant="muted">Muted</Button>
-                                        <Button variant="ghost">Ghost</Button>
-                                        <Button variant="success">Success</Button>
-                                        <Button variant="success-active">Success Active</Button>
-                                        <Button variant="warning">Warning</Button>
-                                        <Button variant="warning-active">Warning Active</Button>
-                                        <Button variant="destructive">Destructive</Button>
-                                        <Button variant="destructive-active">Destructive Active</Button>
-                                        <Button variant="ghost-destructive">Ghost Destructive</Button>
-                                        <Button variant="ghost-warning">Ghost Warning</Button>
-                                        <Button variant="ghost-success">Ghost Success</Button>
+                                        <Button variant="primary">{t.actions.primary}</Button>
+                                        <Button variant="primary-active">{t.actions.primaryActive}</Button>
+                                        <Button variant="muted">{t.actions.muted}</Button>
+                                        <Button variant="ghost">{t.actions.ghost}</Button>
+                                        <Button variant="success">{t.actions.success}</Button>
+                                        <Button variant="success-active">{t.actions.successActive}</Button>
+                                        <Button variant="warning">{t.actions.warning}</Button>
+                                        <Button variant="warning-active">{t.actions.warningActive}</Button>
+                                        <Button variant="destructive">{t.actions.destructive}</Button>
+                                        <Button variant="destructive-active">{t.actions.destructiveActive}</Button>
+                                        <Button variant="ghost-destructive">{t.actions.ghostDestructive}</Button>
+                                        <Button variant="ghost-warning">{t.actions.ghostWarning}</Button>
+                                        <Button variant="ghost-success">{t.actions.ghostSuccess}</Button>
                                     </div>
                                 </SubGroup>
 
-                                <SubGroup label="Buttons with Icons">
+                                <SubGroup label={t.actions.withIcons}>
                                     <div className="flex flex-wrap gap-2 items-center">
                                         <Button leftIcon={<Plus className="size-4" />}>
-                                            Create New
+                                            {t.actions.createNew}
                                         </Button>
                                         <Button
                                             variant="primary-active"
-                                            rightIcon={<ArrowRight className="size-4" />}
+                                            rightIcon={<ArrowRight className="size-4 rtl:rotate-180" />}
                                         >
-                                            Continue
+                                            {t.actions.continue}
                                         </Button>
                                         <Button
                                             variant="success"
                                             leftIcon={<Check className="size-4" />}
                                         >
-                                            Save Changes
+                                            {t.actions.saveChanges}
                                         </Button>
                                         <Button
                                             variant="warning"
                                             leftIcon={<AlertTriangle className="size-4" />}
                                         >
-                                            Review
+                                            {t.actions.review}
                                         </Button>
                                         <Button
                                             variant="destructive"
                                             leftIcon={<Trash2 className="size-4" />}
                                         >
-                                            Delete
+                                            {t.actions.delete}
                                         </Button>
                                         <Button
                                             variant="muted"
                                             leftIcon={<Download className="size-4" />}
                                         >
-                                            Export
+                                            {t.actions.export}
                                         </Button>
                                         <Button
                                             variant="ghost"
                                             leftIcon={<Bell className="size-4" />}
-                                            rightIcon={<ArrowRight className="size-3.5" />}
+                                            rightIcon={<ArrowRight className="size-3.5 rtl:rotate-180" />}
                                         >
-                                            Notifications
+                                            {t.actions.notifications}
                                         </Button>
                                     </div>
                                 </SubGroup>
 
-                                <SubGroup label="Sizes, States & Links">
+                                <SubGroup label={t.actions.sizesStates}>
                                     <div className="flex flex-wrap gap-2 items-center">
                                         <Button size="xs">XS</Button>
                                         <Button size="sm">SM</Button>
@@ -545,34 +585,34 @@ export default function App() {
                                                 setTimeout(() => setLoadingBtn(false), 1200);
                                             }}
                                         >
-                                            Trigger Loading
+                                            {t.actions.triggerLoading}
                                         </Button>
-                                        <Button disabled>Disabled</Button>
+                                        <Button disabled>{t.actions.disabled}</Button>
                                         <Button
                                             href="https://example.com"
                                             target="_blank"
                                             rel="noreferrer"
                                             rightIcon={<ExternalLink className="size-3.5" />}
                                         >
-                                            Link
+                                            {t.actions.link}
                                         </Button>
                                     </div>
                                 </SubGroup>
 
-                                <SubGroup label="Badges">
+                                <SubGroup label={t.actions.badges}>
                                     <div className="flex flex-wrap gap-2 items-center">
-                                        <Badge withDot variant="default">Default</Badge>
-                                        <Badge withDot variant="secondary">Secondary</Badge>
-                                        <Badge withDot variant="success">Success</Badge>
-                                        <Badge withDot variant="warning">Warning</Badge>
-                                        <Badge withDot variant="destructive">Destructive</Badge>
-                                        <Badge variant="ghost">Ghost</Badge>
-                                        <Badge withDot variant="cherry">Cherry</Badge>
-                                        <Badge withDot variant="tangerine">Tangerine</Badge>
-                                        <Badge withDot variant="lime">Lime</Badge>
-                                        <Badge withDot variant="ocean">Ocean</Badge>
-                                        <Badge withDot variant="orchid">Orchid</Badge>
-                                        <Badge withDot variant="golden">Golden</Badge>
+                                        <Badge withDot variant="default">{t.actions.defaultBadge}</Badge>
+                                        <Badge withDot variant="secondary">{t.actions.secondaryBadge}</Badge>
+                                        <Badge withDot variant="success">{t.actions.success}</Badge>
+                                        <Badge withDot variant="warning">{t.actions.warning}</Badge>
+                                        <Badge withDot variant="destructive">{t.actions.destructive}</Badge>
+                                        <Badge variant="ghost">{t.actions.ghost}</Badge>
+                                        <Badge withDot variant="cherry">{t.actions.cherry}</Badge>
+                                        <Badge withDot variant="tangerine">{t.actions.tangerine}</Badge>
+                                        <Badge withDot variant="lime">{t.actions.lime}</Badge>
+                                        <Badge withDot variant="ocean">{t.actions.ocean}</Badge>
+                                        <Badge withDot variant="orchid">{t.actions.orchid}</Badge>
+                                        <Badge withDot variant="golden">{t.actions.golden}</Badge>
                                     </div>
                                     <div className="flex flex-wrap gap-2 items-center pt-1">
                                         <Badge size="xs" withDot>XS</Badge>
@@ -587,17 +627,17 @@ export default function App() {
                         {/* Inputs & Pickers */}
                         {show("inputs") && (
                             <Section
-                                title="Inputs, Combobox & Pickers"
-                                description="Base UI Field validation, autocomplete LabelInput, Select Dropdown, and Popover."
+                                title={t.inputs.title}
+                                description={t.inputs.description}
                                 className="lg:col-span-2"
                             >
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="flex flex-col gap-1.5">
                                         <Typography as="label" variant="xs" weight="medium">
-                                            TextInput
+                                            {t.inputs.textInput}
                                         </Typography>
                                         <TextInput
-                                            placeholder="Type something..."
+                                            placeholder={t.inputs.textPlaceholder}
                                             value={textVal}
                                             onChange={(e) => setTextVal(e.target.value)}
                                         />
@@ -605,38 +645,31 @@ export default function App() {
 
                                     <div className="flex flex-col gap-1.5">
                                         <Typography as="label" variant="xs" weight="medium">
-                                            TextInput (Error state)
+                                            {t.inputs.textInputError}
                                         </Typography>
                                         <TextInput
-                                            placeholder="Email"
+                                            placeholder={t.inputs.emailPlaceholder}
                                             value="not-an-email"
                                             onChange={() => {}}
-                                            error="Please enter a valid email address"
+                                            error={t.inputs.emailError}
                                         />
                                     </div>
 
                                     <div className="flex flex-col gap-1.5">
                                         <Typography as="label" variant="xs" weight="medium">
-                                            LabelInput (Combobox)
+                                            {t.inputs.labelInput}
                                         </Typography>
                                         <LabelInput
-                                            placeholder="Pick or type a tag..."
+                                            placeholder={t.inputs.labelPlaceholder}
                                             value={labelVal}
                                             onChange={setLabelVal}
-                                            options={[
-                                                "Design",
-                                                "Engineering",
-                                                "Next.js",
-                                                "React",
-                                                "TypeScript",
-                                                "Glass UI",
-                                            ]}
+                                            options={[...t.inputs.labelOptions]}
                                         />
                                     </div>
 
                                     <div className="flex flex-col gap-1.5">
                                         <Typography variant="xs" weight="medium">
-                                            Dropdown & Popup
+                                            {t.inputs.dropdownAndPopup}
                                         </Typography>
                                         <div className="flex flex-wrap items-center gap-2.5">
                                             <Dropdown
@@ -669,19 +702,19 @@ export default function App() {
                                                             <SlidersHorizontal className="size-4" />
                                                         }
                                                     >
-                                                        Open Popup
+                                                        {t.inputs.openPopup}
                                                     </Button>
                                                 )}
                                             >
                                                 <div className="p-4 w-56 flex flex-col gap-1.5">
                                                     <Typography variant="sm" weight="semibold">
-                                                        Glass Popup
+                                                        {t.inputs.popupTitle}
                                                     </Typography>
                                                     <Typography
                                                         variant="xs"
                                                         className="text-muted-foreground"
                                                     >
-                                                        Positioned via Base UI Popover with z-9999.
+                                                        {t.inputs.popupDesc}
                                                     </Typography>
                                                 </div>
                                             </Popup>
@@ -691,11 +724,11 @@ export default function App() {
 
                                 <div className="flex flex-col gap-1.5">
                                     <Typography as="label" variant="xs" weight="medium">
-                                        TextArea
+                                        {t.inputs.textArea}
                                     </Typography>
                                     <TextArea
                                         rows={3}
-                                        placeholder="Write a longer note..."
+                                        placeholder={t.inputs.areaPlaceholder}
                                         value={areaVal}
                                         onChange={(e) => setAreaVal(e.target.value)}
                                     />
@@ -706,10 +739,10 @@ export default function App() {
                         {/* Controls */}
                         {show("controls") && (
                             <Section
-                                title="Toggle, Checkbox & Slider"
-                                description="Pure-CSS animated Checkbox, Base UI Switch, and stepped Slider."
+                                title={t.controls.title}
+                                description={t.controls.description}
                             >
-                                <SubGroup label="Toggle (Switch)">
+                                <SubGroup label={t.controls.toggle}>
                                     <div className="flex flex-wrap items-center gap-5">
                                         <Toggle
                                             size="sm"
@@ -738,14 +771,14 @@ export default function App() {
                                                     variant="xs"
                                                     className="text-muted-foreground"
                                                 >
-                                                    Disabled
+                                                    {t.controls.disabled}
                                                 </Typography>
                                             }
                                         />
                                     </div>
                                 </SubGroup>
 
-                                <SubGroup label="Checkbox">
+                                <SubGroup label={t.controls.checkbox}>
                                     <div className="flex items-center gap-3">
                                         <Checkbox
                                             size="sm"
@@ -768,7 +801,7 @@ export default function App() {
                                     </div>
                                 </SubGroup>
 
-                                <SubGroup label={`Slider — ${sliderVal}%`}>
+                                <SubGroup label={`${t.controls.slider} — ${sliderVal}%`}>
                                     <Slider
                                         value={sliderVal}
                                         onChange={setSliderVal}
@@ -784,10 +817,10 @@ export default function App() {
                         {/* Progress & Skeleton */}
                         {show("feedback") && (
                             <Section
-                                title="Progress & Skeleton"
-                                description="Linear thumb progress, circular & multi-segment rings, and shimmer skeletons."
+                                title={t.feedback.title}
+                                description={t.feedback.description}
                             >
-                                <SubGroup label={`Linear Progress — ${progressVal}%`}>
+                                <SubGroup label={`${t.feedback.linearProgress} — ${progressVal}%`}>
                                     <div className="flex flex-col gap-3">
                                         <ProgressBar value={progressVal} size="sm" showThumb={false} />
                                         <ProgressBar value={progressVal} />
@@ -829,7 +862,7 @@ export default function App() {
                                     </div>
                                 </SubGroup>
 
-                                <SubGroup label="Circular Progress">
+                                <SubGroup label={t.feedback.circularProgress}>
                                     <div className="flex flex-wrap items-center gap-6">
                                         <CircularProgressBar
                                             value={progressVal}
@@ -854,17 +887,17 @@ export default function App() {
                                                 {
                                                     value: segFocus,
                                                     color: "var(--accent-cherry)",
-                                                    label: "Focus",
+                                                    label: t.feedback.focus,
                                                 },
                                                 {
                                                     value: segReview,
                                                     color: "var(--accent-ocean)",
-                                                    label: "Review",
+                                                    label: t.feedback.review,
                                                 },
                                                 {
                                                     value: segBreak,
                                                     color: "var(--accent-lime)",
-                                                    label: "Break",
+                                                    label: t.feedback.break,
                                                 },
                                             ]}
                                         >
@@ -876,7 +909,7 @@ export default function App() {
                                         <div className="flex flex-col gap-2.5 flex-1 min-w-52">
                                             <div className="flex flex-col gap-1">
                                                 <Typography variant="xxs" className="text-muted-foreground tabular-nums">
-                                                    Focus: {segFocus}
+                                                    {t.feedback.focus}: {segFocus}
                                                 </Typography>
                                                 <Slider
                                                     value={segFocus}
@@ -889,7 +922,7 @@ export default function App() {
                                             </div>
                                             <div className="flex flex-col gap-1">
                                                 <Typography variant="xxs" className="text-muted-foreground tabular-nums">
-                                                    Review: {segReview}
+                                                    {t.feedback.review}: {segReview}
                                                 </Typography>
                                                 <Slider
                                                     value={segReview}
@@ -902,7 +935,7 @@ export default function App() {
                                             </div>
                                             <div className="flex flex-col gap-1">
                                                 <Typography variant="xxs" className="text-muted-foreground tabular-nums">
-                                                    Break: {segBreak}
+                                                    {t.feedback.break}: {segBreak}
                                                 </Typography>
                                                 <Slider
                                                     value={segBreak}
@@ -915,7 +948,7 @@ export default function App() {
                                             </div>
                                             <div className="flex flex-col gap-1">
                                                 <Typography variant="xxs" className="text-muted-foreground tabular-nums">
-                                                    Gap: {segGap}°
+                                                    {t.feedback.gap}: {segGap}°
                                                 </Typography>
                                                 <Slider
                                                     value={segGap}
@@ -930,7 +963,7 @@ export default function App() {
                                     </div>
                                 </SubGroup>
 
-                                <SubGroup label="Skeleton">
+                                <SubGroup label={t.feedback.skeleton}>
                                     <div className="flex flex-col gap-2">
                                         <Skeleton className="h-4 w-2/3" />
                                         <Skeleton className="h-9 w-full" />
@@ -942,8 +975,8 @@ export default function App() {
                         {/* Result */}
                         {show("result") && (
                             <Section
-                                title="Result"
-                                description="Status & empty-state card with optional icon, title, description, actions, and Skeleton loading state."
+                                title={t.result.title}
+                                description={t.result.description}
                                 className="lg:col-span-2"
                             >
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -952,49 +985,49 @@ export default function App() {
                                     <Result
                                         variant="success"
                                         icon={<CheckCircle2 />}
-                                        title="Verification Complete"
-                                        description="Your account and workspace settings are up to date."
+                                        title={t.result.successTitle}
+                                        description={t.result.successDesc}
                                     >
                                         <Button size="xs" variant="success">
-                                            Continue
+                                            {t.result.continue}
                                         </Button>
                                     </Result>
 
                                     <Result
                                         variant="error"
                                         icon={<XCircle />}
-                                        title="Failed to Fetch Data"
-                                        description="We couldn't reach the server. Please check your connection and try again."
+                                        title={t.result.errorTitle}
+                                        description={t.result.errorDesc}
                                     >
                                         <Button
                                             size="xs"
                                             variant="destructive"
                                             leftIcon={<RefreshCw className="size-3.5" />}
                                         >
-                                            Retry
+                                            {t.result.retry}
                                         </Button>
                                     </Result>
 
                                     <Result
                                         variant="warning"
                                         icon={<AlertTriangle />}
-                                        title="Rate Limit Approaching"
-                                        description="You have used 90% of your monthly API quota."
+                                        title={t.result.warningTitle}
+                                        description={t.result.warningDesc}
                                     />
 
                                     <Result
                                         icon={<Inbox />}
-                                        title="No Items Found"
-                                        description="Try adjusting your filters or create a new item to get started."
+                                        title={t.result.emptyTitle}
+                                        description={t.result.emptyDesc}
                                     >
                                         <Button size="xs" leftIcon={<Plus className="size-3.5" />}>
-                                            New Item
+                                            {t.result.newItem}
                                         </Button>
                                     </Result>
 
                                     <Result
-                                        title="Title Only"
-                                        description="Icon, title, and description are all optional."
+                                        title={t.result.titleOnly}
+                                        description={t.result.titleOnlyDesc}
                                     />
                                 </div>
                             </Section>
@@ -1003,70 +1036,70 @@ export default function App() {
                         {/* Overlays & Toasts */}
                         {show("overlays") && (
                             <Section
-                                title="Overlays, Tooltip, ClickToCopy & Toaster"
-                                description="Base UI dialogs, tooltip trigger merging, clipboard helper, and zero-Zustand toast stack."
+                                title={t.overlays.title}
+                                description={t.overlays.description}
                                 className="lg:col-span-2"
                             >
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                    <SubGroup label="Dialogs, Tooltip & Clipboard">
+                                    <SubGroup label={t.overlays.dialogsGroup}>
                                         <div className="flex flex-wrap items-center gap-2">
                                             <Button onClick={() => setModalOpen(true)}>
-                                                Open Modal
+                                                {t.overlays.openModal}
                                             </Button>
                                             <Button
                                                 variant="destructive"
                                                 onClick={() => setConfirmOpen(true)}
                                             >
-                                                Confirm Dialog
+                                                {t.overlays.confirmDialog}
                                             </Button>
                                             <ItemTooltip
-                                                title="Glass Tooltip"
-                                                subtitle="Preserves trigger onClick handlers"
+                                                title={t.overlays.tooltipTitle}
+                                                subtitle={t.overlays.tooltipSubtitle}
                                             >
                                                 <Button
                                                     variant="muted"
                                                     leftIcon={<Info className="size-4" />}
                                                 >
-                                                    Hover Me
+                                                    {t.overlays.hoverMe}
                                                 </Button>
                                             </ItemTooltip>
                                             <ClickToCopy text="bun add @aure/ui" />
                                         </div>
                                     </SubGroup>
 
-                                    <SubGroup label="Toast Queue">
+                                    <SubGroup label={t.overlays.toastQueue}>
                                         <div className="flex flex-wrap items-center gap-2">
                                             <Button
                                                 size="xs"
                                                 variant="success"
                                                 onClick={() =>
-                                                    toast.success("Saved successfully!")
+                                                    toast.success(t.overlays.toastSuccessMsg)
                                                 }
                                             >
-                                                Success
+                                                {t.actions.success}
                                             </Button>
                                             <Button
                                                 size="xs"
                                                 variant="destructive"
                                                 onClick={() =>
-                                                    toast.error("Something went wrong")
+                                                    toast.error(t.overlays.toastErrorMsg)
                                                 }
                                             >
-                                                Error
+                                                {t.actions.destructive}
                                             </Button>
                                             <Button
                                                 size="xs"
                                                 variant="warning"
                                                 onClick={() =>
-                                                    toast.warning("Check your settings")
+                                                    toast.warning(t.overlays.toastWarningMsg)
                                                 }
                                             >
-                                                Warning
+                                                {t.actions.warning}
                                             </Button>
                                             <Button
                                                 size="xs"
                                                 onClick={() =>
-                                                    toast.info("Zero-Zustand toast stack")
+                                                    toast.info(t.overlays.toastInfoMsg)
                                                 }
                                             >
                                                 Info
@@ -1080,14 +1113,14 @@ export default function App() {
                                                             setTimeout(res, 1400)
                                                         ),
                                                         {
-                                                            loading: "Deploying package...",
-                                                            success: "Package published!",
-                                                            error: "Failed",
+                                                            loading: t.overlays.promiseLoading,
+                                                            success: t.overlays.promiseSuccess,
+                                                            error: t.overlays.promiseError,
                                                         }
                                                     )
                                                 }
                                             >
-                                                Promise
+                                                {t.overlays.promise}
                                             </Button>
                                         </div>
                                     </SubGroup>
@@ -1098,63 +1131,63 @@ export default function App() {
                         {/* Accordion & Collapsible */}
                         {show("controls") && (
                             <Section
-                                title="Accordion & Collapsible"
-                                description="Animated expand/collapse sections built on Base UI Accordion and Collapsible."
+                                title={t.disclosure.title}
+                                description={t.disclosure.description}
                             >
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <SubGroup label="Accordion">
+                                    <SubGroup label={t.disclosure.accordion}>
                                         <Accordion defaultValue={["item-1"]}>
                                             <AccordionItem value="item-1">
                                                 <AccordionTrigger>
                                                     <Typography variant="sm" weight="medium">
-                                                        Glass & Solid Modes
+                                                        {t.disclosure.item1Title}
                                                     </Typography>
                                                 </AccordionTrigger>
                                                 <AccordionPanel>
                                                     <Typography variant="xs" className="text-muted-foreground">
-                                                        Switches cleanly via data-style=&quot;solid&quot; with zero JS theme state.
+                                                        {t.disclosure.item1Desc}
                                                     </Typography>
                                                 </AccordionPanel>
                                             </AccordionItem>
                                             <AccordionItem value="item-2">
                                                 <AccordionTrigger>
                                                     <Typography variant="sm" weight="medium">
-                                                        Smooth Height Animation
+                                                        {t.disclosure.item2Title}
                                                     </Typography>
                                                 </AccordionTrigger>
                                                 <AccordionPanel>
                                                     <Typography variant="xs" className="text-muted-foreground">
-                                                        Uses Base UI --accordion-panel-height and data-starting-style / data-ending-style.
+                                                        {t.disclosure.item2Desc}
                                                     </Typography>
                                                 </AccordionPanel>
                                             </AccordionItem>
                                             <AccordionItem value="item-3" disabled>
                                                 <AccordionTrigger>
                                                     <Typography variant="sm" weight="medium">
-                                                        Disabled Item
+                                                        {t.disclosure.item3Title}
                                                     </Typography>
                                                 </AccordionTrigger>
                                                 <AccordionPanel>
                                                     <Typography variant="xs" className="text-muted-foreground">
-                                                        This item cannot be toggled.
+                                                        {t.disclosure.item3Desc}
                                                     </Typography>
                                                 </AccordionPanel>
                                             </AccordionItem>
                                         </Accordion>
                                     </SubGroup>
 
-                                    <SubGroup label="Collapsible">
+                                    <SubGroup label={t.disclosure.collapsible}>
                                         <div className="rounded-3xl glass p-4">
                                             <Collapsible defaultOpen>
                                                 <CollapsibleTrigger>
                                                     <Typography variant="sm" weight="medium">
-                                                        Chapter 1: Getting Started
+                                                        {t.disclosure.chapterTitle}
                                                     </Typography>
                                                 </CollapsibleTrigger>
                                                 <CollapsiblePanel>
                                                     <div className="pt-3 flex flex-col gap-2">
                                                         <Typography variant="xs" className="text-muted-foreground">
-                                                            Standalone collapsible for custom cards or chapter lists.
+                                                            {t.disclosure.chapterDesc}
                                                         </Typography>
                                                         <ProgressBar value={65} size="sm" showThumb={false} />
                                                     </div>
@@ -1172,24 +1205,23 @@ export default function App() {
                 <Modal open={modalOpen} onClose={() => setModalOpen(false)}>
                     <div className="rounded-3xl glass bg-(--aure-overlay-background)! p-4 md:p-5 flex flex-col gap-4 w-full">
                         <ModalHeader
-                            title="Glass Modal"
+                            title={t.modal.title}
                             onClose={() => setModalOpen(false)}
                         />
                         <Typography variant="sm" className="text-muted-foreground">
-                            Built on Base UI Dialog with blurred backdrop, keyboard Escape,
-                            and outside-click handling.
+                            {t.modal.description}
                         </Typography>
                         <div className="flex justify-end gap-2">
                             <Button variant="ghost" onClick={() => setModalOpen(false)}>
-                                Close
+                                {t.modal.close}
                             </Button>
                             <Button
                                 onClick={() => {
                                     setModalOpen(false);
-                                    toast.success("Confirmed from modal");
+                                    toast.success(t.modal.confirmedToast);
                                 }}
                             >
-                                Done
+                                {t.modal.done}
                             </Button>
                         </div>
                     </div>
@@ -1199,14 +1231,14 @@ export default function App() {
                 <ConfirmDialog
                     open={confirmOpen}
                     onClose={() => setConfirmOpen(false)}
-                    title="Delete item?"
-                    description="Type anything below to enable confirmation."
-                    confirmText="Delete"
-                    cancelText="Cancel"
+                    title={t.confirm.title}
+                    description={t.confirm.description}
+                    confirmText={t.confirm.confirmText}
+                    cancelText={t.confirm.cancelText}
                     confirmVariant="destructive"
                     confirmIcon={<Trash2 className="size-4" />}
                     confirmInput={{
-                        placeholder: "Type DELETE to confirm",
+                        placeholder: t.confirm.placeholder,
                         value: confirmTextInput,
                         onChange: (e) => setConfirmTextInput(e.target.value),
                     }}
@@ -1217,7 +1249,7 @@ export default function App() {
                     onConfirm={() => {
                         setConfirmOpen(false);
                         setConfirmTextInput("");
-                        toast.success("Deleted!");
+                        toast.success(t.confirm.deletedToast);
                     }}
                 />
             </div>
