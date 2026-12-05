@@ -1,8 +1,8 @@
-# `@aure/ui` — AI Agent Reference Guide
+# `@aure/ui` — AI Agent Maintainer Guide
 
 `@aure/ui` is a Glass/Solid UI component library for **React (`^18 || ^19`)**, **Next.js (App Router & Pages)**, and **TypeScript**, built on **Tailwind CSS v4** and **`@base-ui/react`**.
 
-Use this document as the complete reference when installing, configuring, styling, or generating code with `@aure/ui`, or when maintaining this repository.
+Use this document when **working on and maintaining** this repository. (For agents using `@aure/ui` in consumer applications, see `USAGE.md`.)
 
 ---
 
