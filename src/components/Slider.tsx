@@ -99,10 +99,8 @@ export function Slider({
             >
                 <div
                     className={cn(
-                        "h-8 w-10 rounded-full -translate-x-1/2 flex-center transition-[transform,scale] duration-150 ease-out",
-                        isDragging
-                            ? "glass scale-125"
-                            : "bg-card dark:bg-secondary border border-(--aure-slider-thumb-border) shadow-md scale-100"
+                        "h-8 w-10 rounded-full glass bg-(--aure-thumb-background)! -translate-x-1/2 flex-center transition-[transform,scale] duration-150 ease-out",
+                        isDragging ? "scale-125" : "scale-100"
                     )}
                 >
                     <div className="h-2.5 w-px bg-primary" />

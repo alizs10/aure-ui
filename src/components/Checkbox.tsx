@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheckIcon, CircleIcon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import { Button } from "./Button";
 import { cn } from "../lib/cn";
 
@@ -21,15 +21,15 @@ const SIZE_CONFIG: Record<
 > = {
     sm: {
         buttonSize: "icon-xs",
-        iconClass: "size-3.5",
+        iconClass: "size-4",
     },
     md: {
         buttonSize: "icon-sm",
-        iconClass: "size-4",
+        iconClass: "size-5",
     },
     lg: {
         buttonSize: "icon",
-        iconClass: "size-5",
+        iconClass: "size-6",
     },
 };
 
@@ -60,13 +60,9 @@ export function Checkbox({
         >
             {checked ? (
                 <span key="checked" className="aure-checkbox-icon inline-flex">
-                    <CircleCheckIcon className={cn("text-success", config.iconClass)} />
+                    <CheckIcon className={cn("text-success", config.iconClass)} />
                 </span>
-            ) : (
-                <span key="unchecked" className="aure-checkbox-icon inline-flex">
-                    <CircleIcon className={config.iconClass} />
-                </span>
-            )}
+            ) : null}
         </Button>
     );
 }
