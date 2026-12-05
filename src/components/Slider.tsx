@@ -44,10 +44,11 @@ export function Slider({
     const percent = Math.max(0, Math.min(100, rawPercent));
     const intervals =
         step > 0 && range > 0 ? Math.max(1, Math.round(range / step)) : 1;
-    const halfThumbPx = 20; // half of w-10 (40px)
+    const halfThumb = "calc(var(--spacing) * 5)"; // half of w-10
 
     return (
         <div
+            dir="ltr"
             className={cn(
                 "relative w-full h-8 flex items-center",
                 disabled && "opacity-50 pointer-events-none",
@@ -94,7 +95,7 @@ export function Slider({
             <div
                 className="absolute top-1/2 -translate-y-1/2 pointer-events-none z-10 peer-focus-visible:[&>div]:ring-2 peer-focus-visible:[&>div]:ring-ring/60"
                 style={{
-                    left: `clamp(${halfThumbPx}px, ${percent}%, calc(100% - ${halfThumbPx}px))`,
+                    left: `clamp(${halfThumb}, ${percent}%, calc(100% - ${halfThumb}))`,
                 }}
             >
                 <div

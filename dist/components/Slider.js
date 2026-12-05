@@ -12,8 +12,9 @@ function a({ value: a, onChange: o, min: s, max: c, step: l, disabled: u, classN
 			window.removeEventListener("pointerup", e), window.removeEventListener("pointercancel", e);
 		};
 	}, [p]);
-	let h = c - s, g = h > 0 ? (a - s) / h * 100 : 0, _ = Math.max(0, Math.min(100, g)), v = l > 0 && h > 0 ? Math.max(1, Math.round(h / l)) : 1;
+	let h = c - s, g = h > 0 ? (a - s) / h * 100 : 0, _ = Math.max(0, Math.min(100, g)), v = l > 0 && h > 0 ? Math.max(1, Math.round(h / l)) : 1, y = "calc(var(--spacing) * 5)";
 	return /* @__PURE__ */ i("div", {
+		dir: "ltr",
 		className: n("relative w-full h-8 flex items-center", u && "opacity-50 pointer-events-none", d),
 		children: [
 			/* @__PURE__ */ i("div", {
@@ -42,7 +43,7 @@ function a({ value: a, onChange: o, min: s, max: c, step: l, disabled: u, classN
 			}),
 			/* @__PURE__ */ r("div", {
 				className: "absolute top-1/2 -translate-y-1/2 pointer-events-none z-10 peer-focus-visible:[&>div]:ring-2 peer-focus-visible:[&>div]:ring-ring/60",
-				style: { left: `clamp(20px, ${_}%, calc(100% - 20px))` },
+				style: { left: `clamp(${y}, ${_}%, calc(100% - ${y}))` },
 				children: /* @__PURE__ */ r("div", {
 					className: n("h-8 w-10 rounded-full glass bg-(--aure-thumb-background)! -translate-x-1/2 flex-center transition-[transform,scale] duration-150 ease-out", p ? "scale-125" : "scale-100"),
 					children: /* @__PURE__ */ r("div", { className: "h-2.5 w-px bg-primary" })

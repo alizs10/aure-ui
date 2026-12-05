@@ -20,7 +20,7 @@ const sizeConfig: Record<
         containerNoThumb: string;
         track: string;
         thumb: string;
-        halfThumbPx: number;
+        halfThumb: string;
         labelVariant: TypographyVariant;
     }
 > = {
@@ -29,7 +29,7 @@ const sizeConfig: Record<
         containerNoThumb: "h-1.5",
         track: "h-1.5 rounded-full",
         thumb: "h-5 w-9",
-        halfThumbPx: 18,
+        halfThumb: "calc(var(--spacing) * 4.5)",
         labelVariant: "10",
     },
     md: {
@@ -37,7 +37,7 @@ const sizeConfig: Record<
         containerNoThumb: "h-4",
         track: "h-4 rounded-3xl",
         thumb: "h-8 w-12",
-        halfThumbPx: 24,
+        halfThumb: "calc(var(--spacing) * 6)",
         labelVariant: "12",
     },
     lg: {
@@ -45,7 +45,7 @@ const sizeConfig: Record<
         containerNoThumb: "h-5",
         track: "h-5 rounded-3xl",
         thumb: "h-9 w-14",
-        halfThumbPx: 28,
+        halfThumb: "calc(var(--spacing) * 7)",
         labelVariant: "12",
     },
 };
@@ -63,6 +63,7 @@ export function ProgressBar({
 
     return (
         <div
+            dir="ltr"
             className={cn(
                 "relative w-full flex items-center",
                 showThumb ? config.containerWithThumb : config.containerNoThumb,
@@ -88,7 +89,7 @@ export function ProgressBar({
                 <div
                     className="absolute top-1/2 -translate-y-1/2 pointer-events-none z-10 transition-[left] duration-1000 ease-linear"
                     style={{
-                        left: `clamp(${config.halfThumbPx}px, ${percent}%, calc(100% - ${config.halfThumbPx}px))`,
+                        left: `clamp(${config.halfThumb}, ${percent}%, calc(100% - ${config.halfThumb}))`,
                     }}
                 >
                     <div
