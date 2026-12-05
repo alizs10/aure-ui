@@ -612,6 +612,7 @@ Zero-Zustand stacked toast notifications portaled to `document.body` (`z-9999`, 
 5. **Modal inner card**: `<Modal>` does not draw a card surface itself—put `<div className="rounded-3xl glass bg-(--aure-overlay-background)! p-4 md:p-5">` inside it.
 6. **Tailwind `lime` vs `lime-accent`**: Use `bg-lime-accent` / `text-lime-accent` when referencing `@aure/ui`'s `--accent-lime` token.
 7. **Building CSS vs JS in this repo**: Running `vite build` alone does **not** generate `dist/styles.css`, `dist/glass.css`, or `dist/solid.css`—always use `bun run build` (which runs `vite build`, `tsc -p tsconfig.build.json`, and `bun scripts/build-css.mjs`).
+8. **Build before committing and pushing**: Always run `bun run build` before committing and pushing changes so that `dist/` (ESM, `.d.ts`, and CSS bundles) is up to date with the latest components and edits.
 
 ---
 

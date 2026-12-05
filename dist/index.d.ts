@@ -18,6 +18,7 @@ export { LabelInput, type LabelInputProps, } from "./components/LabelInput";
 export { Modal, ModalWrapper, ModalHeader, type ModalProps, type ModalSize, type ModalHeaderProps, } from "./components/modal";
 export { Popup, type PopupProps } from "./components/Popup";
 export { ProgressBar, type ProgressBarProps, type ProgressBarSize, } from "./components/ProgressBar";
+export { Result, type ResultProps, type ResultVariant, } from "./components/Result";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
 export { TextArea, type TextAreaProps } from "./components/TextArea";

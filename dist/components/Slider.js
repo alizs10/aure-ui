@@ -44,7 +44,7 @@ function a({ value: a, onChange: o, min: s, max: c, step: l, disabled: u, classN
 				className: "absolute top-1/2 -translate-y-1/2 pointer-events-none z-10 peer-focus-visible:[&>div]:ring-2 peer-focus-visible:[&>div]:ring-ring/60",
 				style: { left: `clamp(20px, ${_}%, calc(100% - 20px))` },
 				children: /* @__PURE__ */ r("div", {
-					className: n("h-8 w-10 rounded-full -translate-x-1/2 flex-center transition-[transform,scale] duration-150 ease-out", p ? "glass scale-125" : "bg-card dark:bg-secondary border border-(--aure-slider-thumb-border) shadow-md scale-100"),
+					className: n("h-8 w-10 rounded-full glass bg-(--aure-thumb-background)! -translate-x-1/2 flex-center transition-[transform,scale] duration-150 ease-out", p ? "scale-125" : "scale-100"),
 					children: /* @__PURE__ */ r("div", { className: "h-2.5 w-px bg-primary" })
 				})
 			})
