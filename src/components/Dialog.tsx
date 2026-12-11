@@ -51,7 +51,7 @@ export function ConfirmDialog({
 
     return (
         <ModalWrapper open={open} onClose={onClose}>
-            <div className="rounded-3xl glass bg-(--aure-overlay-background)! p-4 md:p-5 flex flex-col w-full">
+            <div className="rounded-3xl glass p-4 md:p-5 flex flex-col w-full">
                 <ModalHeader title={title} onClose={onClose} />
 
                 {description && (

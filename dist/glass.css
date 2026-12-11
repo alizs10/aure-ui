@@ -690,8 +690,6 @@
     --aure-mix-base: transparent;
     --aure-ghost-mix-base: transparent;
     --aure-inset-background: var(--glass-background);
-    --aure-overlay-background: color-mix(in srgb, var(--background) 75%, transparent);
-    --aure-tooltip-background: color-mix(in srgb, var(--background) 80%, transparent);
     --aure-thumb-background: color-mix(in srgb, var(--background) 60%, transparent);
 
     --aure-btn-primary-hover: color-mix(in srgb, var(--primary) 30%, transparent);
@@ -731,7 +729,7 @@
     --aure-skeleton-shimmer: #ffffff;
     --aure-circular-track: color-mix(in srgb, var(--secondary-foreground) 30%, transparent);
     --aure-modal-backdrop: color-mix(in srgb, var(--background) 30%, transparent);
-    --aure-modal-backdrop-filter: blur(4px);
+    --aure-modal-backdrop-filter: var(--glass-backdrop-filter);
 }
 
 .dark {
@@ -740,8 +738,6 @@
     --glass-background-sm: rgba(255, 255, 255, 0.08);
 
     /* Surface & component semantic tokens (Glass Dark) */
-    --aure-overlay-background: color-mix(in srgb, var(--background) 70%, transparent);
-    --aure-tooltip-background: color-mix(in srgb, var(--background) 75%, transparent);
     --aure-thumb-background: color-mix(in srgb, var(--background) 55%, transparent);
 
     --aure-btn-primary-hover: color-mix(in srgb, var(--primary) 30%, transparent);

@@ -31,7 +31,7 @@ var c = e(({ value: e, onChange: c, options: l, error: u, wrapperClassName: d, c
 					style: { zIndex: 9999 },
 					className: "z-9999",
 					children: /* @__PURE__ */ o(n.Popup, {
-						className: i("rounded-3xl glass bg-(--aure-overlay-background)! p-1", "w-(--anchor-width) min-w-40", "data-starting-style:opacity-0 data-starting-style:scale-95", "data-open:opacity-100 data-open:scale-100 border-none", "transition-[opacity,transform] duration-200 origin-(--transform-origin)"),
+						className: i("rounded-3xl glass p-1", "w-(--anchor-width) min-w-40", "data-starting-style:opacity-0 data-starting-style:scale-95", "data-open:opacity-100 data-open:scale-100 border-none", "transition-[opacity,transform] duration-200 origin-(--transform-origin)"),
 						children: /* @__PURE__ */ o(n.List, {
 							className: "flex flex-col w-full max-h-48 overflow-y-auto scrollbar-hide space-y-0.5",
 							children: g.map((e) => /* @__PURE__ */ o(n.Item, {

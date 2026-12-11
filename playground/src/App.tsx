@@ -1203,7 +1203,7 @@ export default function App() {
 
                 {/* Modal Demo */}
                 <Modal open={modalOpen} onClose={() => setModalOpen(false)}>
-                    <div className="rounded-3xl glass bg-(--aure-overlay-background)! p-4 md:p-5 flex flex-col gap-4 w-full">
+                    <div className="rounded-3xl glass p-4 md:p-5 flex flex-col gap-4 w-full">
                         <ModalHeader
                             title={t.modal.title}
                             onClose={() => setModalOpen(false)}

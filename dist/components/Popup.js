@@ -14,7 +14,7 @@ function i({ trigger: i, children: a, open: o, side: s = "bottom", align: c = "e
 			className: "z-9999",
 			style: { zIndex: 9999 },
 			children: /* @__PURE__ */ n(e.Popup, {
-				className: t("rounded-3xl glass bg-(--aure-overlay-background)!", "data-starting-style:opacity-0 data-starting-style:scale-95", "data-open:opacity-100 data-open:scale-100 border-none", "transition-[opacity,transform] duration-150 origin-(--transform-origin)", u),
+				className: t("rounded-3xl glass", "data-starting-style:opacity-0 data-starting-style:scale-95", "data-open:opacity-100 data-open:scale-100 border-none", "transition-[opacity,transform] duration-150 origin-(--transform-origin)", u),
 				children: a
 			})
 		}) })]

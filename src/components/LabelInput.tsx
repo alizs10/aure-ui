@@ -78,7 +78,7 @@ export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
                             >
                                 <Combobox.Popup
                                     className={cn(
-                                        "rounded-3xl glass bg-(--aure-overlay-background)! p-1",
+                                        "rounded-3xl glass p-1",
                                         "w-(--anchor-width) min-w-40",
                                         "data-starting-style:opacity-0 data-starting-style:scale-95",
                                         "data-open:opacity-100 data-open:scale-100 border-none",

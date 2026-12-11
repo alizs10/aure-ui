@@ -164,11 +164,9 @@ Available as standard Tailwind classes (`bg-*`, `text-*`, `border-*`, `ring-*`, 
 Use these when building custom containers that must adapt cleanly between Glass/Solid and Light/Dark:
 
 - `bg-(--aure-inset-background)!` — Recessed inputs, tracks, skeletons
-- `bg-(--aure-overlay-background)!` — Modals, popovers, dropdown menus
-- `bg-(--aure-tooltip-background)!` — Tooltips
 - `bg-(--aure-thumb-background)!` — Progress thumbs
 
-> **Important CSS Specificity Tip**: Because `glass` and `glass-sm` set `background-color`, append Tailwind's `!` important modifier (e.g., `bg-(--aure-overlay-background)!`) when overriding the background of a `glass` / `glass-sm` element. Also avoid using Tailwind `before:*` classes on `glass` / `glass-sm` elements because `::before` renders the perimeter rim.
+> **Important CSS Specificity Tip**: Because `glass` and `glass-sm` set `background-color`, append Tailwind's `!` important modifier (e.g., `bg-(--aure-inset-background)!`) when overriding the background of a `glass` / `glass-sm` element. Also avoid using Tailwind `before:*` classes on `glass` / `glass-sm` elements because `::before` renders the perimeter rim.
 
 ### JS Token Exports (`@aure/ui/tokens`)
 
@@ -314,7 +312,7 @@ Autocomplete / combobox text input built on `@base-ui/react/combobox` and `@base
 
 ### `Dropdown` (`@aure/ui/dropdown`)
 
-Generic select menu built on `@base-ui/react/select` (`modal={false}`), using `Button` for trigger/items and a `glass bg-(--aure-overlay-background)!` popup at `z-9999`.
+Generic select menu built on `@base-ui/react/select` (`modal={false}`), using `Button` for trigger/items and a `glass` popup at `z-9999`.
 
 - **Props (`DropdownProps<T extends string | number>`)**:
   - `value: T` (required)
@@ -493,7 +491,7 @@ Standalone animated expand/collapse primitive built on `@base-ui/react/collapsib
 
 Dialog overlay built on `@base-ui/react/dialog`. `ModalWrapper` is an alias for `Modal`.
 
-> **Important**: `Modal` renders the blurred backdrop (`zIndex: 999`) and a max-width/max-height container (`Dialog.Popup`), **without** background/padding styles. Always wrap your modal content in a styled card (typically `rounded-3xl glass bg-(--aure-overlay-background)! p-4 md:p-5`).
+> **Important**: `Modal` renders the blurred backdrop (`zIndex: 999`) and a max-width/max-height container (`Dialog.Popup`), **without** background/padding styles. Always wrap your modal content in a styled card (typically `rounded-3xl glass p-4 md:p-5`).
 
 - **`ModalProps`**:
   - `open: boolean` (required)
@@ -508,7 +506,7 @@ Dialog overlay built on `@base-ui/react/dialog`. `ModalWrapper` is an alias for 
 
 ```tsx
 <Modal open={open} onClose={() => setOpen(false)} size="md">
-  <div className="rounded-3xl glass bg-(--aure-overlay-background)! p-4 md:p-5 flex flex-col gap-4 w-full">
+  <div className="rounded-3xl glass p-4 md:p-5 flex flex-col gap-4 w-full">
     <ModalHeader title="Settings" onClose={() => setOpen(false)} />
     {/* body */}
   </div>
@@ -540,7 +538,7 @@ Ready-to-use confirmation modal built with `ModalWrapper`, `ModalHeader`, `TextI
 
 ### `Popup` (`@aure/ui/popup`)
 
-Popover built on `@base-ui/react/popover` with `rounded-3xl glass bg-(--aure-overlay-background)!` at `z-9999`.
+Popover built on `@base-ui/react/popover` with `rounded-3xl glass` at `z-9999`.
 
 - **Props (`PopupProps`)**:
   - `trigger: (props: HTMLAttributes<HTMLElement>, state: { open: boolean }) => ReactElement` (required — spread `props` onto a single `ReactElement` such as `<Button {...props}>`)
@@ -606,8 +604,8 @@ Zero-Zustand stacked toast notifications portaled to `document.body` (`z-9999`, 
 ## 6. Common Pitfalls for AI Agents
 
 1. **Missing `@aure/ui` CSS import**: Components rely on `--aure-*`, `--glass-*`, `@utility glass`, `@utility glass-sm`, and `@theme` colors. Always ensure `@import "@aure/ui/styles.css";` (or `glass.css` / `solid.css`) follows `@import "tailwindcss";`.
-2. **Missing `glass` background override `!` modifier**: If customizing the background of a `glass` / `glass-sm` container, include `!` (e.g. `bg-(--aure-overlay-background)!`).
+2. **Missing `glass` background override `!` modifier**: If customizing the background of a `glass` / `glass-sm` container, include `!` (e.g. `bg-(--aure-inset-background)!`).
 3. **`LabelInput` vs `TextInput` `onChange` signature**: `TextInput` uses native `(e: ChangeEvent<HTMLInputElement>) => void`, whereas `LabelInput` uses `(value: string) => void`, and `Checkbox` uses `() => void`.
 4. **`ItemTooltip` and `Popup` single-element triggers**: `ItemTooltip` expects a single `ReactElement` child; `Popup` requires spreading `props` from `trigger={(props) => <Button {...props}>...</Button>}` onto a single `ReactElement`.
-5. **Modal inner card**: `<Modal>` does not draw a card surface itself—put `<div className="rounded-3xl glass bg-(--aure-overlay-background)! p-4 md:p-5">` inside it.
+5. **Modal inner card**: `<Modal>` does not draw a card surface itself—put `<div className="rounded-3xl glass p-4 md:p-5">` inside it.
 6. **Tailwind `lime` vs `lime-accent`**: Use `bg-lime-accent` / `text-lime-accent` when referencing `@aure/ui`'s `--accent-lime` token.

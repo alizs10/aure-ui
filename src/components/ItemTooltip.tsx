@@ -57,7 +57,7 @@ export function ItemTooltip({
             <Tooltip.Portal>
                 <Tooltip.Positioner side="bottom" sideOffset={8} style={{ zIndex: 9999 }}>
                     <Tooltip.Popup
-                        className="rounded-2xl glass-sm bg-(--aure-tooltip-background)! px-4 py-2 flex flex-col z-9999
+                        className="rounded-2xl glass-sm px-4 py-2 flex flex-col z-9999
                         data-closed:opacity-0 data-closed:scale-95
                         data-open:opacity-100 data-open:scale-100
                         transition-colors duration-200 origin-(--transform-origin)"

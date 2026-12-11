@@ -26,7 +26,7 @@ function o({ title: o, subtitle: s, subtitleLength: c = 100, children: l, onClic
 		sideOffset: 8,
 		style: { zIndex: 9999 },
 		children: /* @__PURE__ */ i(e.Popup, {
-			className: "rounded-2xl glass-sm bg-(--aure-tooltip-background)! px-4 py-2 flex flex-col z-9999\n                        data-closed:opacity-0 data-closed:scale-95\n                        data-open:opacity-100 data-open:scale-100\n                        transition-colors duration-200 origin-(--transform-origin)",
+			className: "rounded-2xl glass-sm px-4 py-2 flex flex-col z-9999\n                        data-closed:opacity-0 data-closed:scale-95\n                        data-open:opacity-100 data-open:scale-100\n                        transition-colors duration-200 origin-(--transform-origin)",
 			children: [/* @__PURE__ */ r(n, {
 				className: "text-nowrap",
 				variant: "12-12-16",

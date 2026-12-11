@@ -12,7 +12,7 @@ function s({ open: s, onClose: c, title: l, description: u, confirmText: d, canc
 		open: s,
 		onClose: c,
 		children: /* @__PURE__ */ o("div", {
-			className: "rounded-3xl glass bg-(--aure-overlay-background)! p-4 md:p-5 flex flex-col w-full",
+			className: "rounded-3xl glass p-4 md:p-5 flex flex-col w-full",
 			children: [
 				/* @__PURE__ */ a(n, {
 					title: l,

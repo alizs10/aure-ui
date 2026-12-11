@@ -46,7 +46,7 @@ export function Popup({
                 >
                     <Popover.Popup
                         className={cn(
-                            "rounded-3xl glass bg-(--aure-overlay-background)!",
+                            "rounded-3xl glass",
                             "data-starting-style:opacity-0 data-starting-style:scale-95",
                             "data-open:opacity-100 data-open:scale-100 border-none",
                             "transition-[opacity,transform] duration-150 origin-(--transform-origin)",
