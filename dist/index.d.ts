@@ -21,6 +21,7 @@ export { ProgressBar, type ProgressBarProps, type ProgressBarSize, } from "./com
 export { Result, type ResultProps, type ResultVariant, } from "./components/Result";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
+export { Tabs, TabsList, TabsTab, TabsPanel, type TabsProps, type TabsListProps, type TabsTabProps, type TabsPanelProps, type TabsSize, type TabsOrientation, } from "./components/Tabs";
 export { TextArea, type TextAreaProps } from "./components/TextArea";
 export { TextInput, type TextInputProps } from "./components/TextInput";
 export { Toaster } from "./components/Toaster";

@@ -48,6 +48,9 @@ import {
     Result,
     Skeleton,
     Slider,
+    Tabs,
+    TabsList,
+    TabsTab,
     TextArea,
     TextInput,
     Toaster,
@@ -460,66 +463,51 @@ export default function App() {
                             className="flex items-center gap-1.5 shrink-0"
                         >
                             {/* Language switcher (EN / فا) */}
-                            <div
-                                role="group"
-                                aria-label={t.header.language}
-                                className="rounded-3xl glass-sm p-0.5 flex items-center gap-0.5"
+                            <Tabs
+                                value={lang}
+                                onValueChange={setLang}
+                                size="sm"
+                                className="w-auto"
                             >
-                                {(
-                                    [
-                                        { id: "en", label: "EN" },
-                                        { id: "fa", label: "فا" },
-                                    ] as const
-                                ).map((opt) => (
-                                    <Button
-                                        key={opt.id}
-                                        size="xs"
-                                        variant={
-                                            lang === opt.id
-                                                ? "primary-active"
-                                                : "ghost"
-                                        }
-                                        onClick={() => setLang(opt.id)}
-                                        aria-pressed={lang === opt.id}
-                                        className="h-7 px-2.5"
-                                    >
-                                        {opt.label}
-                                    </Button>
-                                ))}
-                            </div>
+                                <TabsList aria-label={t.header.language}>
+                                    <TabsTab value="en" className="px-2.5">
+                                        EN
+                                    </TabsTab>
+                                    <TabsTab value="fa" className="px-2.5">
+                                        فا
+                                    </TabsTab>
+                                </TabsList>
+                            </Tabs>
 
                             {/* Surface style switcher (Glass vs Solid) */}
-                            <div
-                                role="group"
-                                aria-label={t.header.surfaceStyle}
-                                className="rounded-3xl glass-sm p-0.5 flex items-center gap-0.5"
+                            <Tabs
+                                value={uiStyle}
+                                onValueChange={setUiStyle}
+                                size="sm"
+                                className="w-auto"
                             >
-                                {styleOptions.map((opt) => (
-                                    <Button
-                                        key={opt.id}
-                                        size="xs"
-                                        variant={
-                                            uiStyle === opt.id
-                                                ? "primary-active"
-                                                : "ghost"
-                                        }
-                                        onClick={() => setUiStyle(opt.id)}
-                                        aria-pressed={uiStyle === opt.id}
-                                        className="h-7 px-2.5 gap-1.5"
-                                        leftIcon={
-                                            opt.id === "glass" ? (
-                                                <Layers className="size-3.5" />
-                                            ) : (
-                                                <Square className="size-3.5" />
-                                            )
-                                        }
-                                    >
-                                        <span className="hidden sm:inline">
-                                            {t.styles[opt.id]}
-                                        </span>
-                                    </Button>
-                                ))}
-                            </div>
+                                <TabsList aria-label={t.header.surfaceStyle}>
+                                    {styleOptions.map((opt) => (
+                                        <TabsTab
+                                            key={opt.id}
+                                            value={opt.id}
+                                            aria-label={t.styles[opt.id]}
+                                            leftIcon={
+                                                opt.id === "glass" ? (
+                                                    <Layers className="size-3.5" />
+                                                ) : (
+                                                    <Square className="size-3.5" />
+                                                )
+                                            }
+                                            className="px-2.5 gap-1.5"
+                                        >
+                                            <span className="hidden sm:inline">
+                                                {t.styles[opt.id]}
+                                            </span>
+                                        </TabsTab>
+                                    ))}
+                                </TabsList>
+                            </Tabs>
 
                             {/* Accent picker inside a clean popover */}
                             <Popup
@@ -1857,6 +1845,132 @@ export default function App() {
                                                 </CollapsiblePanel>
                                             </Collapsible>
                                         </div>
+                                    </SubGroup>
+                                </div>
+                            </Section>
+                        )}
+
+                        {/* Tabs */}
+                        {show("controls") && (
+                            <Section
+                                title="Tabs"
+                                description="Accessible pill tabs with a sliding indicator in horizontal and vertical orientations."
+                            >
+                                <div className="flex flex-col gap-6">
+                                    <SubGroup label="Horizontal">
+                                        <Tabs defaultValue="overview">
+                                            <TabsList>
+                                                <TabsTab value="overview">Overview</TabsTab>
+                                                <TabsTab value="analytics">Analytics</TabsTab>
+                                                <TabsTab value="settings">Settings</TabsTab>
+                                                <TabsTab value="disabled" disabled>Disabled</TabsTab>
+                                            </TabsList>
+                                        </Tabs>
+                                    </SubGroup>
+
+                                    <SubGroup label="With Icons">
+                                        <Tabs defaultValue="appearance">
+                                            <TabsList>
+                                                <TabsTab value="appearance" leftIcon={<Palette className="size-4" />}>
+                                                    Appearance
+                                                </TabsTab>
+                                                <TabsTab value="alerts" leftIcon={<Bell className="size-4" />}>
+                                                    Alerts
+                                                </TabsTab>
+                                                <TabsTab value="filters" leftIcon={<SlidersHorizontal className="size-4" />}>
+                                                    Filters
+                                                </TabsTab>
+                                            </TabsList>
+                                        </Tabs>
+                                    </SubGroup>
+
+                                    <SubGroup label="Icon Only">
+                                        <Tabs defaultValue="light">
+                                            <TabsList>
+                                                <TabsTab value="light" iconOnly aria-label="Light">
+                                                    <Sun className="size-4" />
+                                                </TabsTab>
+                                                <TabsTab value="dark" iconOnly aria-label="Dark">
+                                                    <Moon className="size-4" />
+                                                </TabsTab>
+                                                <TabsTab value="auto" iconOnly aria-label="Auto">
+                                                    <Sparkles className="size-4" />
+                                                </TabsTab>
+                                            </TabsList>
+                                        </Tabs>
+                                    </SubGroup>
+
+                                    <SubGroup label="With Side Actions">
+                                        <Tabs defaultValue="tab-1">
+                                            <TabsList
+                                                leftAction={
+                                                    <Button
+                                                        size="icon-sm"
+                                                        variant="ghost"
+                                                        aria-label="Refresh tabs"
+                                                        onClick={() => toast.info("Refreshed")}
+                                                    >
+                                                        <RefreshCw className="size-3.5" />
+                                                    </Button>
+                                                }
+                                                rightAction={
+                                                    <Button
+                                                        size="icon-sm"
+                                                        variant="primary"
+                                                        aria-label="Add tab"
+                                                        onClick={() => toast.success("Add tab clicked")}
+                                                    >
+                                                        <Plus className="size-3.5" />
+                                                    </Button>
+                                                }
+                                            >
+                                                <TabsTab value="tab-1">Home</TabsTab>
+                                                <TabsTab value="tab-2">Explore</TabsTab>
+                                                <TabsTab value="tab-3">Library</TabsTab>
+                                            </TabsList>
+                                        </Tabs>
+                                    </SubGroup>
+
+                                    <SubGroup label="Sizes (sm / md / lg)">
+                                        <div className="flex flex-col gap-3">
+                                            <Tabs defaultValue="a" size="sm">
+                                                <TabsList>
+                                                    <TabsTab value="a">Small</TabsTab>
+                                                    <TabsTab value="b">Compact</TabsTab>
+                                                    <TabsTab value="c">Dense</TabsTab>
+                                                </TabsList>
+                                            </Tabs>
+                                            <Tabs defaultValue="a" size="md">
+                                                <TabsList>
+                                                    <TabsTab value="a">Medium</TabsTab>
+                                                    <TabsTab value="b">Default</TabsTab>
+                                                    <TabsTab value="c">Balanced</TabsTab>
+                                                </TabsList>
+                                            </Tabs>
+                                            <Tabs defaultValue="a" size="lg">
+                                                <TabsList>
+                                                    <TabsTab value="a">Large</TabsTab>
+                                                    <TabsTab value="b">Spacious</TabsTab>
+                                                    <TabsTab value="c">Prominent</TabsTab>
+                                                </TabsList>
+                                            </Tabs>
+                                        </div>
+                                    </SubGroup>
+
+                                    <SubGroup label="Vertical">
+                                        <Tabs defaultValue="general" orientation="vertical">
+                                            <TabsList>
+                                                <TabsTab value="general" leftIcon={<Layers className="size-4" />}>
+                                                    General
+                                                </TabsTab>
+                                                <TabsTab value="appearance" leftIcon={<Palette className="size-4" />}>
+                                                    Appearance
+                                                </TabsTab>
+                                                <TabsTab value="notifications" leftIcon={<Bell className="size-4" />}>
+                                                    Notifications
+                                                </TabsTab>
+                                            </TabsList>
+                                        </Tabs>
                                     </SubGroup>
                                 </div>
                             </Section>

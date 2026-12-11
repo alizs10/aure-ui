@@ -103,6 +103,10 @@
       "types": "./dist/components/Slider.d.ts",
       "import": "./dist/components/Slider.js"
     },
+    "./tabs": {
+      "types": "./dist/components/Tabs.d.ts",
+      "import": "./dist/components/Tabs.js"
+    },
     "./text-area": {
       "types": "./dist/components/TextArea.d.ts",
       "import": "./dist/components/TextArea.js"

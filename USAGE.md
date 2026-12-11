@@ -97,6 +97,7 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/result` | `Result`, `ResultProps`, `ResultVariant` |
 | `@aure/ui/skeleton` | `Skeleton`, `SkeletonProps` |
 | `@aure/ui/slider` | `Slider`, `SliderProps` |
+| `@aure/ui/tabs` | `Tabs`, `TabsList`, `TabsTab`, `TabsPanel`, `TabsProps`, `TabsListProps`, `TabsTabProps`, `TabsPanelProps`, `TabsSize`, `TabsOrientation` |
 | `@aure/ui/text-area` | `TextArea`, `TextAreaProps` |
 | `@aure/ui/text-input` | `TextInput`, `TextInputProps` |
 | `@aure/ui/toast` | `toast`, `useToasts`, `addToast`, `exitToast`, `Toast`, `ToastAction`, `ToastOptions`, `ToastStatus` |
@@ -349,6 +350,18 @@ Circular animated icon checkbox built on `Button` (`variant="success"`, `role="c
 
 ---
 
+### `Tabs` (`@aure/ui/tabs`)
+
+Accessible pill tabs built on `@base-ui/react/tabs` with a sliding glass/solid active indicator, `Button`-backed tab items, optional side actions, and horizontal or vertical orientation.
+
+- **Exports**: `Tabs`, `TabsList`, `TabsTab`, `TabsPanel`
+- **`TabsProps<T = string | number>`**: `value?: T`, `defaultValue?: T`, `onValueChange?: (value: T) => void`, `orientation?: "horizontal" | "vertical"` (default `"horizontal"`), `size?: "sm" | "md" | "lg"` (default `"md"`), `className?`, `children`
+- **`TabsListProps`**: `activateOnFocus?: boolean` (default `false`), `loopFocus?: boolean` (default `true`), `fullWidth?: boolean` (default `false`), `leftAction?: ReactNode`, `rightAction?: ReactNode`, `indicatorClassName?: string`, `className?`, `children` (plus standard `div` attributes such as `aria-label`)
+- **`TabsTabProps<T = string | number>`**: `value: T` (required), `disabled?: boolean`, `iconOnly?: boolean` (default `false`), `leftIcon?: ReactNode`, `rightIcon?: ReactNode`, `className?`, `children?` (plus standard `button` attributes)
+- **`TabsPanelProps<T = string | number>`**: `value: T` (required), `keepMounted?: boolean`, `className?`, `children`
+
+---
+
 ### `Toggle` (`@aure/ui/toggle`)
 
 Switch control built on `@base-ui/react/switch` with optional left/right labels, a wide pill thumb, and pointer drag-to-toggle with a scaling glass lens thumb while grabbing.
@@ -379,6 +392,18 @@ Stepped range slider with glass inset track, interval tick marks, and an expandi
   - `disabled?: boolean`
   - `className?: string`
   - `"aria-label"?: string`
+
+---
+
+### `Tabs` (`@aure/ui/tabs`)
+
+Accessible pill tabs built on `@base-ui/react/tabs` with a sliding glass/solid active indicator, `Button`-backed tab items, optional side actions, and horizontal or vertical orientation.
+
+- **Exports**: `Tabs`, `TabsList`, `TabsTab`, `TabsPanel`
+- **`TabsProps<T = string | number>`**: `value?: T`, `defaultValue?: T`, `onValueChange?: (value: T) => void`, `orientation?: "horizontal" | "vertical"` (default `"horizontal"`), `size?: "sm" | "md" | "lg"` (default `"md"`), `className?`, `children`
+- **`TabsListProps`**: `activateOnFocus?: boolean` (default `false`), `loopFocus?: boolean` (default `true`), `fullWidth?: boolean` (default `false`), `leftAction?: ReactNode`, `rightAction?: ReactNode`, `indicatorClassName?: string`, `className?`, `children` (plus standard `div` attributes such as `aria-label`)
+- **`TabsTabProps<T = string | number>`**: `value: T` (required), `disabled?: boolean`, `iconOnly?: boolean` (default `false`), `leftIcon?: ReactNode`, `rightIcon?: ReactNode`, `className?`, `children?` (plus standard `button` attributes)
+- **`TabsPanelProps<T = string | number>`**: `value: T` (required), `keepMounted?: boolean`, `className?`, `children`
 
 ---
 
