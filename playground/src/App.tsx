@@ -96,9 +96,13 @@ function Section({
 }) {
     return (
         <section
-            className={`rounded-3xl glass p-5 md:p-6 flex flex-col gap-5 ${className}`}
+            className={`relative rounded-3xl p-5 md:p-6 flex flex-col gap-5 ${className}`}
         >
-            <div className="flex flex-col gap-1 border-b border-border/40 pb-3">
+            <div
+                aria-hidden="true"
+                className="glass absolute inset-0 rounded-3xl pointer-events-none"
+            />
+            <div className="relative flex flex-col gap-1 border-b border-border/40 pb-3">
                 <Typography as="h2" variant="md" weight="semibold">
                     {title}
                 </Typography>
@@ -108,7 +112,7 @@ function Section({
                     </Typography>
                 )}
             </div>
-            {children}
+            <div className="relative flex flex-col gap-5">{children}</div>
         </section>
     );
 }

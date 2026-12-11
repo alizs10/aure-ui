@@ -721,10 +721,10 @@
     --aure-badge-ghost-fg: color-mix(in srgb, var(--foreground) 80%, transparent);
     --aure-badge-dot-muted: color-mix(in srgb, var(--foreground) 50%, transparent);
 
-    --aure-toggle-checked: color-mix(in srgb, var(--primary) 26%, transparent);
-    --aure-toggle-thumb: color-mix(in srgb, var(--foreground) 55%, transparent);
+    --aure-toggle-checked: var(--primary);
+    --aure-toggle-thumb: #ffffff;
     --aure-progress-fill: color-mix(in srgb, var(--primary) 40%, transparent);
-    --aure-slider-fill: color-mix(in srgb, var(--primary) 30%, transparent);
+    --aure-slider-fill: var(--primary);
     --aure-slider-tick: color-mix(in srgb, var(--foreground) 25%, transparent);
     --aure-slider-thumb-border: color-mix(in srgb, var(--border) 60%, transparent);
     --aure-skeleton-shimmer: #ffffff;
@@ -769,10 +769,10 @@
     --aure-badge-ghost-fg: color-mix(in srgb, var(--foreground) 80%, transparent);
     --aure-badge-dot-muted: color-mix(in srgb, var(--foreground) 50%, transparent);
 
-    --aure-toggle-checked: color-mix(in srgb, var(--primary) 32%, transparent);
-    --aure-toggle-thumb: color-mix(in srgb, var(--foreground) 60%, transparent);
+    --aure-toggle-checked: var(--primary);
+    --aure-toggle-thumb: #ffffff;
     --aure-progress-fill: color-mix(in srgb, var(--primary) 40%, transparent);
-    --aure-slider-fill: color-mix(in srgb, var(--primary) 30%, transparent);
+    --aure-slider-fill: var(--primary);
     --aure-slider-tick: color-mix(in srgb, var(--foreground) 25%, transparent);
     --aure-slider-thumb-border: color-mix(in srgb, var(--border) 60%, transparent);
     --aure-skeleton-shimmer: rgba(255, 255, 255, 0.1);
@@ -843,10 +843,10 @@
     --aure-badge-ghost-fg: color-mix(in srgb, var(--foreground) 82%, var(--card));
     --aure-badge-dot-muted: var(--muted-foreground);
 
-    --aure-toggle-checked: color-mix(in srgb, var(--primary) 28%, var(--card));
-    --aure-toggle-thumb: color-mix(in srgb, var(--foreground) 55%, var(--card));
+    --aure-toggle-checked: var(--primary);
+    --aure-toggle-thumb: #ffffff;
     --aure-progress-fill: color-mix(in srgb, var(--primary) 55%, var(--card));
-    --aure-slider-fill: color-mix(in srgb, var(--primary) 50%, var(--card));
+    --aure-slider-fill: var(--primary);
     --aure-slider-tick: color-mix(in srgb, var(--foreground) 26%, transparent);
     --aure-slider-thumb-border: var(--border);
     --aure-skeleton-shimmer: hsl(0 0% 88%);
@@ -908,10 +908,10 @@
     --aure-badge-ghost-fg: color-mix(in srgb, var(--foreground) 84%, var(--card));
     --aure-badge-dot-muted: var(--muted-foreground);
 
-    --aure-toggle-checked: color-mix(in srgb, var(--primary) 34%, var(--card));
-    --aure-toggle-thumb: color-mix(in srgb, var(--foreground) 55%, var(--card));
+    --aure-toggle-checked: var(--primary);
+    --aure-toggle-thumb: #ffffff;
     --aure-progress-fill: color-mix(in srgb, var(--primary) 65%, var(--card));
-    --aure-slider-fill: color-mix(in srgb, var(--primary) 60%, var(--card));
+    --aure-slider-fill: var(--primary);
     --aure-slider-tick: color-mix(in srgb, var(--foreground) 26%, transparent);
     --aure-slider-thumb-border: var(--border);
     --aure-skeleton-shimmer: hsl(0 0% 22%);

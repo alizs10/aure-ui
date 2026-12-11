@@ -44,37 +44,39 @@ export function Slider({
     const percent = Math.max(0, Math.min(100, rawPercent));
     const intervals =
         step > 0 && range > 0 ? Math.max(1, Math.round(range / step)) : 1;
-    const halfThumb = "calc(var(--spacing) * 5)"; // half of w-10
+    const halfThumb = "16px"; // half of w-8
 
     return (
         <div
             dir="ltr"
             className={cn(
-                "relative w-full h-8 flex items-center",
+                "relative w-full h-5 flex items-center",
                 disabled && "opacity-50 pointer-events-none",
                 className
             )}
         >
-            <div className="absolute inset-x-0 h-4 rounded-3xl glass bg-(--aure-inset-background)! overflow-hidden">
-                <div
-                    className="absolute inset-y-0 left-0 bg-(--aure-slider-fill) rounded-l-full"
-                    style={{ width: `${percent}%` }}
-                />
+            <div className="absolute inset-0 rounded-full glass [backdrop-filter:none]! [-webkit-backdrop-filter:none]! bg-(--aure-inset-background)!">
+                <div className="absolute inset-px rounded-full overflow-hidden pointer-events-none">
+                    <div
+                        className="absolute inset-y-0 left-0 bg-(--aure-slider-fill) rounded-l-full"
+                        style={{ width: `${percent}%` }}
+                    />
 
-                <div
-                    className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-3 grid pointer-events-none"
-                    style={{ gridTemplateColumns: `repeat(${intervals}, 1fr)` }}
-                >
-                    {Array.from({ length: intervals }).map((_, i) => (
-                        <div
-                            key={i}
-                            className={`h-full ${
-                                i < intervals - 1
-                                    ? "border-r border-(--aure-slider-tick) border-dashed"
-                                    : ""
-                            }`}
-                        />
-                    ))}
+                    <div
+                        className="absolute inset-0 grid pointer-events-none"
+                        style={{ gridTemplateColumns: `repeat(${intervals}, 1fr)` }}
+                    >
+                        {Array.from({ length: intervals }).map((_, i) => (
+                            <div
+                                key={i}
+                                className={`h-full ${
+                                    i < intervals - 1
+                                        ? "border-r border-(--aure-slider-tick) border-dashed"
+                                        : ""
+                                }`}
+                            />
+                        ))}
+                    </div>
                 </div>
             </div>
 
@@ -100,11 +102,13 @@ export function Slider({
             >
                 <div
                     className={cn(
-                        "h-8 w-10 rounded-full glass bg-(--aure-thumb-background)! -translate-x-1/2 flex-center transition-[transform,scale] duration-150 ease-out",
-                        isDragging ? "scale-125" : "scale-100"
+                        "h-5 w-8 rounded-full -translate-x-1/2 flex-center transition-[transform,scale,background-color] duration-150 ease-out",
+                        isDragging
+                            ? "glass bg-(--aure-thumb-background)! shadow-md scale-[1.55]"
+                            : "bg-(--aure-toggle-thumb) shadow-sm scale-100"
                     )}
                 >
-                    <div className="h-2.5 w-px bg-primary" />
+                    <div className="h-2 w-px bg-primary" />
                 </div>
             </div>
         </div>

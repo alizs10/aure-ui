@@ -168,13 +168,19 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
                     }}
                     disabled={disabled}
                     className={cn(
-                        "glass-sm relative rounded-full transition-colors duration-200 cursor-pointer select-none touch-none",
+                        "relative rounded-full cursor-pointer select-none touch-none",
                         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
-                        activeChecked && "bg-(--aure-toggle-checked)!",
                         styles.track,
                         className
                     )}
                 >
+                    <span
+                        aria-hidden="true"
+                        className={cn(
+                            "glass-sm [backdrop-filter:none]! [-webkit-backdrop-filter:none]! absolute inset-0 rounded-full transition-colors duration-200 pointer-events-none",
+                            activeChecked && "bg-(--aure-toggle-checked)!"
+                        )}
+                    />
                     <Switch.Thumb
                         style={{
                             transform: `translateX(${thumbTranslateX}px) scale(${
@@ -182,12 +188,10 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
                             })`,
                         }}
                         className={cn(
-                            "absolute top-1/2 left-0.5 -translate-y-1/2 rounded-full shadow-sm",
+                            "absolute top-1/2 left-0.5 -translate-y-1/2 rounded-full z-10",
                             isGrabbing
-                                ? "glass bg-(--aure-thumb-background)!"
-                                : activeChecked
-                                  ? "bg-primary"
-                                  : "bg-(--aure-toggle-thumb)",
+                                ? "glass bg-(--aure-thumb-background)! shadow-md"
+                                : "bg-(--aure-toggle-thumb) shadow-sm",
                             dragX !== null
                                 ? "transition-[background-color] duration-150"
                                 : "transition-[transform,background-color] duration-200 ease-out",

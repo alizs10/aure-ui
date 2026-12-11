@@ -52,7 +52,7 @@ var c = {
 		className: a("inline-flex justify-between items-center gap-3", d && "opacity-50"),
 		children: [
 			p,
-			/* @__PURE__ */ o(i.Root, {
+			/* @__PURE__ */ s(i.Root, {
 				ref: g,
 				dir: "ltr",
 				checked: b,
@@ -73,11 +73,14 @@ var c = {
 					}, S(!0);
 				},
 				disabled: d,
-				className: a("glass-sm relative rounded-full transition-colors duration-200 cursor-pointer select-none touch-none", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60", O && "bg-(--aure-toggle-checked)!", _.track, h),
-				children: /* @__PURE__ */ o(i.Thumb, {
+				className: a("relative rounded-full cursor-pointer select-none touch-none", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60", _.track, h),
+				children: [/* @__PURE__ */ o("span", {
+					"aria-hidden": "true",
+					className: a("glass-sm [backdrop-filter:none]! [-webkit-backdrop-filter:none]! absolute inset-0 rounded-full transition-colors duration-200 pointer-events-none", O && "bg-(--aure-toggle-checked)!")
+				}), /* @__PURE__ */ o(i.Thumb, {
 					style: { transform: `translateX(${k}px) scale(${x ? 1.55 : 1})` },
-					className: a("absolute top-1/2 left-0.5 -translate-y-1/2 rounded-full shadow-sm", x ? "glass bg-(--aure-thumb-background)!" : O ? "bg-primary" : "bg-(--aure-toggle-thumb)", C === null ? "transition-[transform,background-color] duration-200 ease-out" : "transition-[background-color] duration-150", _.thumb)
-				})
+					className: a("absolute top-1/2 left-0.5 -translate-y-1/2 rounded-full z-10", x ? "glass bg-(--aure-thumb-background)! shadow-md" : "bg-(--aure-toggle-thumb) shadow-sm", C === null ? "transition-[transform,background-color] duration-200 ease-out" : "transition-[background-color] duration-150", _.thumb)
+				})]
 			}),
 			m
 		]
