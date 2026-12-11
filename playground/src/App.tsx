@@ -54,11 +54,9 @@ import {
     Toggle,
     Typography,
     accentOptions,
-    blurOptions,
     styleOptions,
     toast,
     type Accent,
-    type BlurSize,
     type UIStyle,
     type ColorOption,
 } from "../../src";
@@ -136,13 +134,55 @@ function SubGroup({
     );
 }
 
+const DEFAULT_GLASS_BLUR = 12;
+const DEFAULT_GLASS_SATURATION = 180;
+
+function hslToHex(hsl: string): string {
+    const match = hsl.match(/hsl\(\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%\s*\)/i);
+    if (!match) return "#000000";
+    const h = Number(match[1]) / 360;
+    const s = Number(match[2]) / 100;
+    const l = Number(match[3]) / 100;
+    const hue2rgb = (p: number, q: number, t: number) => {
+        const nt = t < 0 ? t + 1 : t > 1 ? t - 1 : t;
+        if (nt < 1 / 6) return p + (q - p) * 6 * nt;
+        if (nt < 1 / 2) return q;
+        if (nt < 2 / 3) return p + (q - p) * (2 / 3 - nt) * 6;
+        return p;
+    };
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    const toHex = (x: number) =>
+        Math.round(x * 255)
+            .toString(16)
+            .padStart(2, "0");
+    return `#${toHex(hue2rgb(p, q, h + 1 / 3))}${toHex(hue2rgb(p, q, h))}${toHex(hue2rgb(p, q, h - 1 / 3))}`;
+}
+
+function hexToRgba(hex: string, alphaPercent: number): string {
+    const clean = hex.replace("#", "");
+    const r = parseInt(clean.slice(0, 2), 16) || 0;
+    const g = parseInt(clean.slice(2, 4), 16) || 0;
+    const b = parseInt(clean.slice(4, 6), 16) || 0;
+    const alpha = Math.max(0, Math.min(1, alphaPercent / 100));
+    return `rgba(${r}, ${g}, ${b}, ${Number(alpha.toFixed(2))})`;
+}
+
 export default function App() {
     // Playground preview state (not part of @aure/ui)
     const [lang, setLang] = useState<Lang>("en");
     const [dark, setDark] = useState(false);
     const [uiStyle, setUiStyle] = useState<UIStyle>("glass");
     const [accent, setAccent] = useState<Accent>("default");
-    const [blurKey, setBlurKey] = useState<BlurSize>("md");
+    const [glassBlur, setGlassBlur] = useState<number>(DEFAULT_GLASS_BLUR);
+    const [glassSaturation, setGlassSaturation] = useState<number>(DEFAULT_GLASS_SATURATION);
+    const [glassBgCustom, setGlassBgCustom] = useState<boolean>(false);
+    const [glassBgHex, setGlassBgHex] = useState<string>("#000000");
+    const [glassBgAlpha, setGlassBgAlpha] = useState<number>(6);
+    const [solidBgCustom, setSolidBgCustom] = useState<boolean>(false);
+    const [solidBgHex, setSolidBgHex] = useState<string>("#c4c4c4");
+    const [solidShadow, setSolidShadow] = useState<"none" | "default" | "elevated">("default");
+    const [solidBorder, setSolidBorder] = useState<"none" | "default" | "crisp">("default");
     const [category, setCategory] = useState<Category>("all");
 
     const t = translations[lang];
@@ -185,23 +225,147 @@ export default function App() {
     }, [accent]);
 
     useEffect(() => {
+        const rootStyle = document.documentElement.style;
         if (uiStyle !== "glass") {
-            document.documentElement.style.removeProperty("--glass-blur");
-            document.documentElement.style.removeProperty("--glass-blur-sm");
+            rootStyle.removeProperty("--glass-blur");
+            rootStyle.removeProperty("--glass-blur-sm");
+            rootStyle.removeProperty("--glass-saturation");
+            if (!solidBgCustom) {
+                rootStyle.removeProperty("--glass-background");
+                rootStyle.removeProperty("--glass-background-sm");
+                rootStyle.removeProperty("--card");
+                rootStyle.removeProperty("--popover");
+            } else {
+                const smMix = dark
+                    ? `color-mix(in srgb, ${solidBgHex} 92%, white)`
+                    : `color-mix(in srgb, ${solidBgHex} 92%, black)`;
+                const popMix = dark
+                    ? `color-mix(in srgb, ${solidBgHex} 95%, white)`
+                    : `color-mix(in srgb, ${solidBgHex} 94%, white)`;
+                rootStyle.setProperty("--glass-background", solidBgHex);
+                rootStyle.setProperty("--glass-background-sm", smMix);
+                rootStyle.setProperty("--card", solidBgHex);
+                rootStyle.setProperty("--popover", popMix);
+            }
+
+            if (solidShadow === "none") {
+                rootStyle.setProperty("--glass-shadow", "none");
+                rootStyle.setProperty("--glass-shadow-sm", "none");
+            } else if (solidShadow === "elevated") {
+                rootStyle.setProperty(
+                    "--glass-shadow",
+                    dark
+                        ? "0 16px 36px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06)"
+                        : "0 14px 32px -6px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.08)"
+                );
+                rootStyle.setProperty(
+                    "--glass-shadow-sm",
+                    dark
+                        ? "0 8px 18px -4px rgba(0, 0, 0, 0.4)"
+                        : "0 6px 14px -3px rgba(15, 23, 42, 0.14)"
+                );
+            } else {
+                rootStyle.removeProperty("--glass-shadow");
+                rootStyle.removeProperty("--glass-shadow-sm");
+            }
+
+            if (solidBorder === "none") {
+                rootStyle.setProperty("--glass-border", "transparent");
+                rootStyle.setProperty("--glass-corner-tr", "transparent");
+                rootStyle.setProperty("--glass-corner-bl", "transparent");
+            } else if (solidBorder === "crisp") {
+                rootStyle.setProperty(
+                    "--glass-border",
+                    dark ? "rgba(255, 255, 255, 0.24)" : "rgba(255, 255, 255, 0.72)"
+                );
+                rootStyle.setProperty(
+                    "--glass-corner-tr",
+                    dark ? "rgba(255, 255, 255, 0.65)" : "rgba(255, 255, 255, 1)"
+                );
+                rootStyle.setProperty(
+                    "--glass-corner-bl",
+                    dark ? "rgba(255, 255, 255, 0.45)" : "rgba(255, 255, 255, 0.95)"
+                );
+            } else {
+                rootStyle.removeProperty("--glass-border");
+                rootStyle.removeProperty("--glass-corner-tr");
+                rootStyle.removeProperty("--glass-corner-bl");
+            }
             return;
         }
-        const option = blurOptions.find((b) => b.key === blurKey);
-        if (option) {
-            document.documentElement.style.setProperty(
-                "--glass-blur",
-                option.value
-            );
-            document.documentElement.style.setProperty(
+
+        rootStyle.removeProperty("--card");
+        rootStyle.removeProperty("--popover");
+        rootStyle.removeProperty("--glass-shadow");
+        rootStyle.removeProperty("--glass-shadow-sm");
+        rootStyle.removeProperty("--glass-border");
+        rootStyle.removeProperty("--glass-corner-tr");
+        rootStyle.removeProperty("--glass-corner-bl");
+
+        if (glassBlur === DEFAULT_GLASS_BLUR) {
+            rootStyle.removeProperty("--glass-blur");
+            rootStyle.removeProperty("--glass-blur-sm");
+        } else {
+            rootStyle.setProperty("--glass-blur", `${glassBlur}px`);
+            rootStyle.setProperty(
                 "--glass-blur-sm",
-                option.value
+                `${Math.round(glassBlur * (8 / 12))}px`
             );
         }
-    }, [blurKey, uiStyle]);
+
+        if (glassSaturation === DEFAULT_GLASS_SATURATION) {
+            rootStyle.removeProperty("--glass-saturation");
+        } else {
+            rootStyle.setProperty("--glass-saturation", `${glassSaturation}%`);
+        }
+
+        if (!glassBgCustom) {
+            rootStyle.removeProperty("--glass-background");
+            rootStyle.removeProperty("--glass-background-sm");
+        } else {
+            const bg = hexToRgba(glassBgHex, glassBgAlpha);
+            const bgSm = hexToRgba(glassBgHex, Math.min(100, glassBgAlpha + 2));
+            rootStyle.setProperty("--glass-background", bg);
+            rootStyle.setProperty("--glass-background-sm", bgSm);
+        }
+    }, [
+        uiStyle,
+        dark,
+        glassBlur,
+        glassSaturation,
+        glassBgCustom,
+        glassBgHex,
+        glassBgAlpha,
+        solidBgCustom,
+        solidBgHex,
+        solidShadow,
+        solidBorder,
+    ]);
+
+    const isGlassCustomized =
+        glassBgCustom ||
+        glassBlur !== DEFAULT_GLASS_BLUR ||
+        glassSaturation !== DEFAULT_GLASS_SATURATION;
+
+    const isSolidCustomized =
+        solidBgCustom ||
+        solidShadow !== "default" ||
+        solidBorder !== "default";
+
+    const resetGlassSettings = () => {
+        setGlassBgCustom(false);
+        setGlassBgHex(dark ? "#ffffff" : "#000000");
+        setGlassBgAlpha(dark ? 8 : 6);
+        setGlassBlur(DEFAULT_GLASS_BLUR);
+        setGlassSaturation(DEFAULT_GLASS_SATURATION);
+    };
+
+    const resetSolidSettings = () => {
+        setSolidBgCustom(false);
+        setSolidBgHex(dark ? "#1d1d1d" : "#c4c4c4");
+        setSolidShadow("default");
+        setSolidBorder("default");
+    };
 
     const activeAccent =
         accentOptions.find((a) => a.id === accent) ?? accentOptions[0];
@@ -213,6 +377,44 @@ export default function App() {
         style: { backgroundColor: opt[uiStyle][themeKey] },
         foreground: opt[uiStyle].foreground[themeKey],
     }));
+
+    const glassBgPresets = [
+        { id: "neutral-dark", label: "Black", hex: "#000000" },
+        { id: "neutral-light", label: "White", hex: "#ffffff" },
+        ...accentOptions.map((opt) => ({
+            id: opt.id,
+            label: opt.label,
+            hex: hslToHex(opt.glass[themeKey]),
+        })),
+    ];
+
+    const solidBgPresets = [
+        {
+            id: "neutral",
+            label: t.header.glassDefault,
+            hex: dark ? "#1d1d1d" : "#c4c4c4",
+        },
+        ...accentOptions.map((opt) => {
+            const accentHex = hslToHex(opt.solid[themeKey]);
+            // Subtle 16% tint blended into the neutral solid surface for readable contrast
+            const base = dark ? 29 : 196;
+            const r = Math.round(
+                base * 0.84 + parseInt(accentHex.slice(1, 3), 16) * 0.16
+            );
+            const g = Math.round(
+                base * 0.84 + parseInt(accentHex.slice(3, 5), 16) * 0.16
+            );
+            const b = Math.round(
+                base * 0.84 + parseInt(accentHex.slice(5, 7), 16) * 0.16
+            );
+            const toHex = (n: number) => n.toString(16).padStart(2, "0");
+            return {
+                id: opt.id,
+                label: opt.label,
+                hex: `#${toHex(r)}${toHex(g)}${toHex(b)}`,
+            };
+        }),
+    ];
 
     const show = (id: Category) => category === "all" || category === id;
 
@@ -368,21 +570,478 @@ export default function App() {
                                 </div>
                             </Popup>
 
-                            {/* Blur preset dropdown (Glass mode only) */}
+                            {/* Dynamic Glass settings popover (Glass mode only) */}
                             {uiStyle === "glass" && (
-                                <Dropdown
-                                    value={blurKey}
-                                    onValueChange={setBlurKey}
-                                    triggerVariant="ghost"
-                                    triggerClassName="px-2.5"
-                                    labelVariant="xs"
-                                    title={t.header.blurTitle}
-                                    icon={<Droplets className="size-3.5 text-muted-foreground" />}
-                                    options={blurOptions.map((b) => ({
-                                        label: `${t.header.blurPrefix}: ${b.label}`,
-                                        value: b.key,
-                                    }))}
-                                />
+                                <Popup
+                                    align="end"
+                                    trigger={(props) => (
+                                        <Button
+                                            {...props}
+                                            size="sm"
+                                            variant={
+                                                isGlassCustomized
+                                                    ? "primary-active"
+                                                    : "ghost"
+                                            }
+                                            className="px-2.5 gap-1.5"
+                                            aria-label={t.header.glassSettings}
+                                            title={t.header.glassSettings}
+                                            leftIcon={
+                                                <Droplets className="size-3.5" />
+                                            }
+                                        >
+                                            <Typography
+                                                variant="xs"
+                                                weight="medium"
+                                                className="hidden sm:inline"
+                                            >
+                                                {t.header.glassLabel}
+                                            </Typography>
+                                        </Button>
+                                    )}
+                                >
+                                    <div className="p-4 w-72 flex flex-col gap-4">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <Typography
+                                                variant="xs"
+                                                weight="semibold"
+                                            >
+                                                {t.header.glassSettings}
+                                            </Typography>
+                                            {isGlassCustomized && (
+                                                <Button
+                                                    size="xs"
+                                                    variant="ghost"
+                                                    onClick={resetGlassSettings}
+                                                    leftIcon={
+                                                        <RefreshCw className="size-3" />
+                                                    }
+                                                >
+                                                    {t.header.glassReset}
+                                                </Button>
+                                            )}
+                                        </div>
+
+                                        {/* Background Color & Opacity */}
+                                        <div className="flex flex-col gap-2">
+                                            <div className="flex items-center justify-between gap-2">
+                                                <Typography
+                                                    variant="xs"
+                                                    weight="medium"
+                                                >
+                                                    {t.header.glassBgColor}
+                                                </Typography>
+                                                <Typography
+                                                    variant="xxs"
+                                                    className="text-muted-foreground dir-ltr"
+                                                >
+                                                    {glassBgCustom
+                                                        ? `${glassBgHex.toUpperCase()} · ${glassBgAlpha}%`
+                                                        : t.header.glassDefault}
+                                                </Typography>
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <label className="relative size-7 rounded-full overflow-hidden ring-1 ring-border/60 shrink-0 cursor-pointer">
+                                                    <input
+                                                        type="color"
+                                                        aria-label={
+                                                            t.header.glassBgColor
+                                                        }
+                                                        value={glassBgHex}
+                                                        onChange={(e) => {
+                                                            setGlassBgHex(
+                                                                e.target.value
+                                                            );
+                                                            setGlassBgCustom(true);
+                                                        }}
+                                                        className="absolute inset-0 size-full opacity-0 cursor-pointer"
+                                                    />
+                                                    <span
+                                                        className="block size-full"
+                                                        style={{
+                                                            backgroundColor:
+                                                                glassBgHex,
+                                                        }}
+                                                    />
+                                                </label>
+                                                <div className="flex items-center gap-1.5 flex-wrap">
+                                                    {glassBgPresets.map((preset) => {
+                                                        const isSelected =
+                                                            glassBgCustom &&
+                                                            glassBgHex.toLowerCase() ===
+                                                                preset.hex.toLowerCase();
+                                                        return (
+                                                            <button
+                                                                key={preset.id}
+                                                                type="button"
+                                                                title={preset.label}
+                                                                aria-label={preset.label}
+                                                                onClick={() => {
+                                                                    setGlassBgHex(
+                                                                        preset.hex
+                                                                    );
+                                                                    if (
+                                                                        !glassBgCustom
+                                                                    ) {
+                                                                        setGlassBgAlpha(
+                                                                            12
+                                                                        );
+                                                                    }
+                                                                    setGlassBgCustom(
+                                                                        true
+                                                                    );
+                                                                }}
+                                                                className={`size-5 rounded-full ring-1 cursor-pointer transition-transform hover:scale-110 ${
+                                                                    isSelected
+                                                                        ? "ring-2 ring-primary ring-offset-1 ring-offset-background"
+                                                                        : "ring-border/60"
+                                                                }`}
+                                                                style={{
+                                                                    backgroundColor:
+                                                                        preset.hex,
+                                                                }}
+                                                            />
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-col gap-1 pt-1">
+                                                <div className="flex items-center justify-between">
+                                                    <Typography
+                                                        variant="xxs"
+                                                        className="text-muted-foreground"
+                                                    >
+                                                        {t.header.glassBgOpacity}
+                                                    </Typography>
+                                                    <Typography
+                                                        variant="xxs"
+                                                        className="text-muted-foreground dir-ltr"
+                                                    >
+                                                        {glassBgAlpha}%
+                                                    </Typography>
+                                                </div>
+                                                <Slider
+                                                    aria-label={
+                                                        t.header.glassBgOpacity
+                                                    }
+                                                    min={0}
+                                                    max={80}
+                                                    step={1}
+                                                    value={glassBgAlpha}
+                                                    onChange={(val) => {
+                                                        setGlassBgAlpha(val);
+                                                        setGlassBgCustom(true);
+                                                    }}
+                                                />
+                                            </div>
+                                        </div>
+
+                                        {/* Blur */}
+                                        <div className="flex flex-col gap-1.5">
+                                            <div className="flex items-center justify-between">
+                                                <Typography
+                                                    variant="xs"
+                                                    weight="medium"
+                                                >
+                                                    {t.header.glassBlur}
+                                                </Typography>
+                                                <Typography
+                                                    variant="xxs"
+                                                    className="text-muted-foreground dir-ltr"
+                                                >
+                                                    {glassBlur}px
+                                                </Typography>
+                                            </div>
+                                            <Slider
+                                                aria-label={t.header.glassBlur}
+                                                min={0}
+                                                max={32}
+                                                step={1}
+                                                value={glassBlur}
+                                                onChange={setGlassBlur}
+                                            />
+                                        </div>
+
+                                        {/* Saturation */}
+                                        <div className="flex flex-col gap-1.5">
+                                            <div className="flex items-center justify-between">
+                                                <Typography
+                                                    variant="xs"
+                                                    weight="medium"
+                                                >
+                                                    {t.header.glassSaturation}
+                                                </Typography>
+                                                <Typography
+                                                    variant="xxs"
+                                                    className="text-muted-foreground dir-ltr"
+                                                >
+                                                    {glassSaturation}%
+                                                </Typography>
+                                            </div>
+                                            <Slider
+                                                aria-label={
+                                                    t.header.glassSaturation
+                                                }
+                                                min={0}
+                                                max={300}
+                                                step={5}
+                                                value={glassSaturation}
+                                                onChange={setGlassSaturation}
+                                            />
+                                        </div>
+                                    </div>
+                                </Popup>
+                            )}
+
+                            {/* Dynamic Solid settings popover (Solid mode only) */}
+                            {uiStyle === "solid" && (
+                                <Popup
+                                    align="end"
+                                    trigger={(props) => (
+                                        <Button
+                                            {...props}
+                                            size="sm"
+                                            variant={
+                                                isSolidCustomized
+                                                    ? "primary-active"
+                                                    : "ghost"
+                                            }
+                                            className="px-2.5 gap-1.5"
+                                            aria-label={t.header.solidSettings}
+                                            title={t.header.solidSettings}
+                                            leftIcon={
+                                                <SlidersHorizontal className="size-3.5" />
+                                            }
+                                        >
+                                            <Typography
+                                                variant="xs"
+                                                weight="medium"
+                                                className="hidden sm:inline"
+                                            >
+                                                {t.header.solidLabel}
+                                            </Typography>
+                                        </Button>
+                                    )}
+                                >
+                                    <div className="p-4 w-72 flex flex-col gap-4">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <Typography
+                                                variant="xs"
+                                                weight="semibold"
+                                            >
+                                                {t.header.solidSettings}
+                                            </Typography>
+                                            {isSolidCustomized && (
+                                                <Button
+                                                    size="xs"
+                                                    variant="ghost"
+                                                    onClick={resetSolidSettings}
+                                                    leftIcon={
+                                                        <RefreshCw className="size-3" />
+                                                    }
+                                                >
+                                                    {t.header.glassReset}
+                                                </Button>
+                                            )}
+                                        </div>
+
+                                        {/* Surface Background Color */}
+                                        <div className="flex flex-col gap-2">
+                                            <div className="flex items-center justify-between gap-2">
+                                                <Typography
+                                                    variant="xs"
+                                                    weight="medium"
+                                                >
+                                                    {t.header.solidBgColor}
+                                                </Typography>
+                                                <Typography
+                                                    variant="xxs"
+                                                    className="text-muted-foreground dir-ltr"
+                                                >
+                                                    {solidBgCustom
+                                                        ? solidBgHex.toUpperCase()
+                                                        : t.header.glassDefault}
+                                                </Typography>
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <label className="relative size-7 rounded-full overflow-hidden ring-1 ring-border/60 shrink-0 cursor-pointer">
+                                                    <input
+                                                        type="color"
+                                                        aria-label={
+                                                            t.header.solidBgColor
+                                                        }
+                                                        value={solidBgHex}
+                                                        onChange={(e) => {
+                                                            setSolidBgHex(
+                                                                e.target.value
+                                                            );
+                                                            setSolidBgCustom(true);
+                                                        }}
+                                                        className="absolute inset-0 size-full opacity-0 cursor-pointer"
+                                                    />
+                                                    <span
+                                                        className="block size-full"
+                                                        style={{
+                                                            backgroundColor:
+                                                                solidBgHex,
+                                                        }}
+                                                    />
+                                                </label>
+                                                <div className="flex items-center gap-1.5 flex-wrap">
+                                                    {solidBgPresets.map(
+                                                        (preset) => {
+                                                            const isSelected =
+                                                                solidBgCustom &&
+                                                                solidBgHex.toLowerCase() ===
+                                                                    preset.hex.toLowerCase();
+                                                            return (
+                                                                <button
+                                                                    key={preset.id}
+                                                                    type="button"
+                                                                    title={
+                                                                        preset.label
+                                                                    }
+                                                                    aria-label={
+                                                                        preset.label
+                                                                    }
+                                                                    onClick={() => {
+                                                                        if (
+                                                                            preset.id ===
+                                                                            "neutral"
+                                                                        ) {
+                                                                            setSolidBgCustom(
+                                                                                false
+                                                                            );
+                                                                            setSolidBgHex(
+                                                                                preset.hex
+                                                                            );
+                                                                        } else {
+                                                                            setSolidBgHex(
+                                                                                preset.hex
+                                                                            );
+                                                                            setSolidBgCustom(
+                                                                                true
+                                                                            );
+                                                                        }
+                                                                    }}
+                                                                    className={`size-5 rounded-full ring-1 cursor-pointer transition-transform hover:scale-110 ${
+                                                                        isSelected
+                                                                            ? "ring-2 ring-primary ring-offset-1 ring-offset-background"
+                                                                            : "ring-border/60"
+                                                                    }`}
+                                                                    style={{
+                                                                        backgroundColor:
+                                                                            preset.hex,
+                                                                    }}
+                                                                />
+                                                            );
+                                                        }
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Elevation / Shadow */}
+                                        <div className="flex flex-col gap-1.5">
+                                            <Typography
+                                                variant="xs"
+                                                weight="medium"
+                                            >
+                                                {t.header.solidShadow}
+                                            </Typography>
+                                            <div className="rounded-3xl glass-sm p-0.5 grid grid-cols-3 gap-0.5">
+                                                {(
+                                                    [
+                                                        {
+                                                            id: "none",
+                                                            label: t.header
+                                                                .presetNone,
+                                                        },
+                                                        {
+                                                            id: "default",
+                                                            label: t.header
+                                                                .presetDefault,
+                                                        },
+                                                        {
+                                                            id: "elevated",
+                                                            label: t.header
+                                                                .presetElevated,
+                                                        },
+                                                    ] as const
+                                                ).map((opt) => (
+                                                    <Button
+                                                        key={opt.id}
+                                                        size="xs"
+                                                        variant={
+                                                            solidShadow ===
+                                                            opt.id
+                                                                ? "primary-active"
+                                                                : "ghost"
+                                                        }
+                                                        onClick={() =>
+                                                            setSolidShadow(
+                                                                opt.id
+                                                            )
+                                                        }
+                                                        className="h-7 px-2"
+                                                    >
+                                                        {opt.label}
+                                                    </Button>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        {/* Rim Border */}
+                                        <div className="flex flex-col gap-1.5">
+                                            <Typography
+                                                variant="xs"
+                                                weight="medium"
+                                            >
+                                                {t.header.solidBorder}
+                                            </Typography>
+                                            <div className="rounded-3xl glass-sm p-0.5 grid grid-cols-3 gap-0.5">
+                                                {(
+                                                    [
+                                                        {
+                                                            id: "none",
+                                                            label: t.header
+                                                                .presetNone,
+                                                        },
+                                                        {
+                                                            id: "default",
+                                                            label: t.header
+                                                                .presetDefault,
+                                                        },
+                                                        {
+                                                            id: "crisp",
+                                                            label: t.header
+                                                                .presetCrisp,
+                                                        },
+                                                    ] as const
+                                                ).map((opt) => (
+                                                    <Button
+                                                        key={opt.id}
+                                                        size="xs"
+                                                        variant={
+                                                            solidBorder ===
+                                                            opt.id
+                                                                ? "primary-active"
+                                                                : "ghost"
+                                                        }
+                                                        onClick={() =>
+                                                            setSolidBorder(
+                                                                opt.id
+                                                            )
+                                                        }
+                                                        className="h-7 px-2"
+                                                    >
+                                                        {opt.label}
+                                                    </Button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Popup>
                             )}
 
                             {/* Light / Dark mode toggle */}

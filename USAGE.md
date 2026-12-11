@@ -12,7 +12,7 @@ Use this document as the complete reference when installing, configuring, stylin
 - **Dual surface modes (Glass & Solid)**:
   - **Glass** (default): Translucent surfaces with `backdrop-filter: blur(...)` and a 1px gradient glass rim (`::before` mask).
   - **Solid**: Opaque surfaces (`0px` blur, `backdrop-filter: none`) sharing the same component APIs and rim geometry.
-- **Zero theme-provider JS / zero Zustand**: Theme (`dark`), surface style (`data-style`), accent (`data-accent`), and blur (`--glass-blur`) are controlled purely via CSS classes/attributes/variables. Toasts use a built-in `useSyncExternalStore` store.
+- **Zero theme-provider JS / zero Zustand**: Theme (`dark`), surface style (`data-style`), accent (`data-accent`), and glass variables (`--glass-background`, `--glass-blur`, `--glass-saturation`) are controlled purely via CSS classes/attributes/variables. Toasts use a built-in `useSyncExternalStore` store.
 - **SSR & Next.js App Router ready**: Interactive components include `"use client"` directives preserved during bundling; `Toaster` and portals guard against SSR (`typeof document === "undefined"`).
 - **Host-inherited typography**: No fonts are bundled; components inherit the host app's `font-family`.
 - **Tree-shakeable ESM**: Supports both root barrel imports (`@aure/ui`) and subpath imports (`@aure/ui/button`, `@aure/ui/modal`, etc.).
@@ -104,7 +104,7 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/toggle` | `Toggle`, `ToggleProps`, `ToggleSize` |
 | `@aure/ui/typography` | `Typography`, `TypographyProps`, `TypographyVariant`, `TypographyWeight`, `TypographyPredefinedVariant` |
 | `@aure/ui/cn` | `cn` |
-| `@aure/ui/tokens` | `accentOptions`, `blurOptions`, `styleOptions`, `Accent`, `BlurSize`, `UIStyle` |
+| `@aure/ui/tokens` | `accentOptions`, `blurOptions`, `saturationOptions`, `glassDefaults`, `styleOptions`, `Accent`, `BlurSize`, `SaturationLevel`, `UIStyle` |
 | `@aure/ui/styles.css` | Full stylesheet (Base + Glass + Solid `[data-style="solid"]` + Toaster animations) |
 | `@aure/ui/glass.css` | Standalone Glass stylesheet |
 | `@aure/ui/solid.css` | Standalone Solid stylesheet |
@@ -131,9 +131,10 @@ All theme switches work on `<html>` (`document.documentElement`) or on a scoped 
      - `"orchid"`
      - `"golden"`
    - Updates `--primary`, `--primary-foreground`, and `--ring` automatically for light/dark and glass/solid modes.
-4. **Blur Intensity** (Glass mode only):
-   - Override `--glass-blur` (used by `glass` / `app-blur`, default `12px`) and `--glass-blur-sm` (used by `glass-sm`, default `8px`).
-   - Predefined levels in `blurOptions` (`@aure/ui/tokens`): `none` (`0px`), `xs` (`2px`), `sm` (`4px`), `md` (`8px`), `lg` (`12px`), `xl` (`16px`), `2xl` (`24px`), `3xl` (`32px`).
+4. **Glass Surface Variables** (Glass mode):
+   - **Background Color**: Override `--glass-background` (default `rgba(0, 0, 0, 0.06)` light / `rgba(255, 255, 255, 0.08)` dark) and `--glass-background-sm` (default `rgba(0, 0, 0, 0.08)` light / `rgba(255, 255, 255, 0.08)` dark).
+   - **Blur Intensity**: Override `--glass-blur` (used by `glass` / `app-blur`, default `12px`) and `--glass-blur-sm` (used by `glass-sm`, default `8px`). Predefined levels in `blurOptions` (`@aure/ui/tokens`): `none` (`0px`), `xs` (`2px`), `sm` (`4px`), `md` (`8px`), `lg` (`12px`), `xl` (`16px`), `2xl` (`24px`), `3xl` (`32px`).
+   - **Saturation**: Override `--glass-saturation` (default `180%`). Predefined levels in `saturationOptions` (`@aure/ui/tokens`): `none` (`0%`), `muted` (`75%`), `normal` (`100%`), `vivid` (`150%`), `default` (`180%`), `rich` (`220%`), `max` (`300%`).
 
 ### Tailwind `@theme` Color Tokens
 
@@ -172,6 +173,8 @@ Use these when building custom containers that must adapt cleanly between Glass/
 
 - `accentOptions`: Array of `{ id, label, light, dark, foreground, glass, solid }` (typed as `Accent`).
 - `blurOptions`: Array of `{ key, label, value }` (typed as `BlurSize`).
+- `saturationOptions`: Array of `{ key, label, value }` (typed as `SaturationLevel`).
+- `glassDefaults`: Default values for `--glass-blur`, `--glass-blur-sm`, `--glass-saturation`, and light/dark `--glass-background` / `--glass-background-sm`.
 - `styleOptions`: `[{ id: "glass", label: "Glass" }, { id: "solid", label: "Solid" }]` (typed as `UIStyle`).
 
 ### `cn` Utility (`@aure/ui/cn`)

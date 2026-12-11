@@ -6,8 +6,9 @@
 :root {
     --glass-blur: 12px;
     --glass-blur-sm: 8px;
-    --glass-backdrop-filter: blur(var(--glass-blur, 12px));
-    --glass-backdrop-filter-sm: blur(var(--glass-blur-sm, 8px));
+    --glass-saturation: 180%;
+    --glass-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%));
+    --glass-backdrop-filter-sm: blur(var(--glass-blur-sm, 8px)) saturate(var(--glass-saturation, 180%));
 
     /* Translucent neutral crystal glass tuned for neutral gray light background */
     --glass-background: rgba(0, 0, 0, 0.06);

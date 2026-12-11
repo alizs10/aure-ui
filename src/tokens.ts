@@ -135,6 +135,28 @@ export const blurOptions = [
 
 export type BlurSize = (typeof blurOptions)[number]["key"];
 
+export const saturationOptions = [
+    { key: "none", label: "Grayscale", value: "0%" },
+    { key: "muted", label: "Muted", value: "75%" },
+    { key: "normal", label: "Normal", value: "100%" },
+    { key: "vivid", label: "Vivid", value: "150%" },
+    { key: "default", label: "Default", value: "180%" },
+    { key: "rich", label: "Rich", value: "220%" },
+    { key: "max", label: "Maximum", value: "300%" },
+] as const;
+
+export type SaturationLevel = (typeof saturationOptions)[number]["key"];
+
+export const glassDefaults = {
+    blur: "12px",
+    blurSm: "8px",
+    saturation: "180%",
+    backgroundLight: "rgba(0, 0, 0, 0.06)",
+    backgroundSmLight: "rgba(0, 0, 0, 0.08)",
+    backgroundDark: "rgba(255, 255, 255, 0.08)",
+    backgroundSmDark: "rgba(255, 255, 255, 0.08)",
+} as const;
+
 export const styleOptions = [
     { id: "glass", label: "Glass" },
     { id: "solid", label: "Solid" },

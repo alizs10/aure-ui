@@ -209,6 +209,45 @@ export declare const blurOptions: readonly [{
     readonly value: "32px";
 }];
 export type BlurSize = (typeof blurOptions)[number]["key"];
+export declare const saturationOptions: readonly [{
+    readonly key: "none";
+    readonly label: "Grayscale";
+    readonly value: "0%";
+}, {
+    readonly key: "muted";
+    readonly label: "Muted";
+    readonly value: "75%";
+}, {
+    readonly key: "normal";
+    readonly label: "Normal";
+    readonly value: "100%";
+}, {
+    readonly key: "vivid";
+    readonly label: "Vivid";
+    readonly value: "150%";
+}, {
+    readonly key: "default";
+    readonly label: "Default";
+    readonly value: "180%";
+}, {
+    readonly key: "rich";
+    readonly label: "Rich";
+    readonly value: "220%";
+}, {
+    readonly key: "max";
+    readonly label: "Maximum";
+    readonly value: "300%";
+}];
+export type SaturationLevel = (typeof saturationOptions)[number]["key"];
+export declare const glassDefaults: {
+    readonly blur: "12px";
+    readonly blurSm: "8px";
+    readonly saturation: "180%";
+    readonly backgroundLight: "rgba(0, 0, 0, 0.06)";
+    readonly backgroundSmLight: "rgba(0, 0, 0, 0.08)";
+    readonly backgroundDark: "rgba(255, 255, 255, 0.08)";
+    readonly backgroundSmDark: "rgba(255, 255, 255, 0.08)";
+};
 export declare const styleOptions: readonly [{
     readonly id: "glass";
     readonly label: "Glass";

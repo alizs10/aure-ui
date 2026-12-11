@@ -11,9 +11,12 @@ export { cn } from "./lib/cn";
 export {
     accentOptions,
     blurOptions,
+    saturationOptions,
+    glassDefaults,
     styleOptions,
     type Accent,
     type BlurSize,
+    type SaturationLevel,
     type UIStyle,
 } from "./tokens";
 

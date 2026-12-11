@@ -312,8 +312,8 @@
    ======================================================== */
 @utility glass {
     background-color: var(--glass-background);
-    -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)));
-    backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)));
+    -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%)));
+    backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%)));
     box-shadow: var(--glass-shadow);
 
     &:where(:not(.fixed, .absolute, .sticky)) {
@@ -345,8 +345,8 @@
    ======================================================== */
 @utility glass-sm {
     background-color: var(--glass-background-sm);
-    -webkit-backdrop-filter: var(--glass-backdrop-filter-sm, blur(var(--glass-blur-sm, 8px)));
-    backdrop-filter: var(--glass-backdrop-filter-sm, blur(var(--glass-blur-sm, 8px)));
+    -webkit-backdrop-filter: var(--glass-backdrop-filter-sm, blur(var(--glass-blur-sm, 8px)) saturate(var(--glass-saturation, 180%)));
+    backdrop-filter: var(--glass-backdrop-filter-sm, blur(var(--glass-blur-sm, 8px)) saturate(var(--glass-saturation, 180%)));
     box-shadow: var(--glass-shadow-sm);
 
     &:where(:not(.fixed, .absolute, .sticky)) {
@@ -393,8 +393,8 @@
 }
 
 @utility app-blur {
-    -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)));
-    backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)));
+    -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%)));
+    backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%)));
 }
 
 .scrollbar-hide,
@@ -679,8 +679,9 @@
 :root {
     --glass-blur: 12px;
     --glass-blur-sm: 8px;
-    --glass-backdrop-filter: blur(var(--glass-blur, 12px));
-    --glass-backdrop-filter-sm: blur(var(--glass-blur-sm, 8px));
+    --glass-saturation: 180%;
+    --glass-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%));
+    --glass-backdrop-filter-sm: blur(var(--glass-blur-sm, 8px)) saturate(var(--glass-saturation, 180%));
 
     /* Translucent neutral crystal glass tuned for neutral gray light background */
     --glass-background: rgba(0, 0, 0, 0.06);
