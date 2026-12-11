@@ -1,42 +1,89 @@
 "use client";
-import { forwardRef as e } from "react";
-import { Switch as t } from "@base-ui/react/switch";
-import { cn as n } from "../lib/cn.js";
-import { jsx as r, jsxs as i } from "react/jsx-runtime";
+import { forwardRef as e, useEffect as t, useRef as n, useState as r } from "react";
+import { Switch as i } from "@base-ui/react/switch";
+import { cn as a } from "../lib/cn.js";
+import { jsx as o, jsxs as s } from "react/jsx-runtime";
 // src/components/Toggle.tsx
-var a = {
+var c = {
 	sm: {
-		track: "w-10 min-w-10 h-6",
-		thumb: "size-4"
+		track: "w-[52px] min-w-[52px] h-6",
+		thumb: "h-5 w-8",
+		travelPx: 16
 	},
 	md: {
-		track: "w-12 min-w-12 h-7",
-		thumb: "size-5"
+		track: "w-16 min-w-16 h-7",
+		thumb: "h-6 w-[38px]",
+		travelPx: 22
 	},
 	lg: {
-		track: "w-14 min-w-14 h-8",
-		thumb: "size-6"
+		track: "w-[74px] min-w-[74px] h-8",
+		thumb: "h-7 w-11",
+		travelPx: 26
 	}
-}, o = e(({ checked: e, defaultChecked: o = !1, onCheckedChange: s, disabled: c, size: l = "md", leftLabel: u, rightLabel: d, className: f }, p) => {
-	let m = a[l];
-	return /* @__PURE__ */ i("div", {
-		className: n("inline-flex justify-between items-center gap-3", c && "opacity-50"),
+}, l = e(({ checked: e, defaultChecked: l = !1, onCheckedChange: u, disabled: d, size: f = "md", leftLabel: p, rightLabel: m, className: h }, g) => {
+	let _ = c[f], [v, y] = r(l), b = e === void 0 ? v : e, [x, S] = r(!1), [C, w] = r(null), T = n(null), E = n(!1), D = (t) => {
+		e === void 0 && y(t), u?.(t);
+	};
+	t(() => {
+		if (!x) return;
+		let e = (e) => {
+			let t = T.current;
+			if (!t) return;
+			let n = e.clientX - t.startX;
+			Math.abs(n) > 3 && (t.hasMoved = !0);
+			let r = t.startChecked ? _.travelPx : 0, i = Math.max(0, Math.min(_.travelPx, r + n));
+			t.currentX = i, t.hasMoved && w(i);
+		}, t = () => {
+			let e = T.current;
+			if (T.current = null, S(!1), w(null), e?.hasMoved) {
+				E.current = !0, window.setTimeout(() => {
+					E.current = !1;
+				}, 0);
+				let t = e.currentX >= _.travelPx / 2;
+				t !== e.startChecked && D(t);
+			}
+		};
+		return window.addEventListener("pointermove", e), window.addEventListener("pointerup", t), window.addEventListener("pointercancel", t), () => {
+			window.removeEventListener("pointermove", e), window.removeEventListener("pointerup", t), window.removeEventListener("pointercancel", t);
+		};
+	}, [x, _.travelPx]);
+	let O = C === null ? b : C >= _.travelPx / 2, k = C === null ? b ? _.travelPx : 0 : C;
+	return /* @__PURE__ */ s("div", {
+		className: a("inline-flex justify-between items-center gap-3", d && "opacity-50"),
 		children: [
-			u,
-			/* @__PURE__ */ r(t.Root, {
-				ref: p,
-				checked: e,
-				defaultChecked: o,
-				onCheckedChange: s,
-				disabled: c,
-				className: n("glass-sm relative rounded-full transition-colors duration-200 cursor-pointer", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60", "data-checked:bg-(--aure-toggle-checked)!", m.track, f),
-				children: /* @__PURE__ */ r(t.Thumb, { className: n("absolute top-1/2 left-1 -translate-y-1/2 rounded-full bg-(--aure-toggle-thumb) data-checked:bg-primary shadow-sm transition-transform duration-200", m.thumb, l === "sm" && "data-checked:translate-x-4", l === "md" && "data-checked:translate-x-5", l === "lg" && "data-checked:translate-x-6") })
+			p,
+			/* @__PURE__ */ o(i.Root, {
+				ref: g,
+				dir: "ltr",
+				checked: b,
+				onCheckedChange: (e) => {
+					E.current || D(e);
+				},
+				onClickCapture: (e) => {
+					E.current &&= (e.preventDefault(), e.stopPropagation(), !1);
+				},
+				onPointerDown: (e) => {
+					if (d || e.button !== 0) return;
+					let t = b ? _.travelPx : 0;
+					T.current = {
+						startX: e.clientX,
+						startChecked: b,
+						hasMoved: !1,
+						currentX: t
+					}, S(!0);
+				},
+				disabled: d,
+				className: a("glass-sm relative rounded-full transition-colors duration-200 cursor-pointer select-none touch-none", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60", O && "bg-(--aure-toggle-checked)!", _.track, h),
+				children: /* @__PURE__ */ o(i.Thumb, {
+					style: { transform: `translateX(${k}px) scale(${x ? 1.55 : 1})` },
+					className: a("absolute top-1/2 left-0.5 -translate-y-1/2 rounded-full shadow-sm", x ? "glass bg-(--aure-thumb-background)!" : O ? "bg-primary" : "bg-(--aure-toggle-thumb)", C === null ? "transition-[transform,background-color] duration-200 ease-out" : "transition-[background-color] duration-150", _.thumb)
+				})
 			}),
-			d
+			m
 		]
 	});
 });
-o.displayName = "Toggle";
-export { o as Toggle, o as default };
+l.displayName = "Toggle";
+export { l as Toggle, l as default };
 
 //# sourceMappingURL=Toggle.js.map

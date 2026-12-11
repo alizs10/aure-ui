@@ -263,8 +263,8 @@ var e = [
 	blur: "12px",
 	blurSm: "8px",
 	saturation: "180%",
-	backgroundLight: "rgba(0, 0, 0, 0.06)",
-	backgroundSmLight: "rgba(0, 0, 0, 0.08)",
+	backgroundLight: "rgba(255, 255, 255, 0.08)",
+	backgroundSmLight: "rgba(255, 255, 255, 0.08)",
 	backgroundDark: "rgba(255, 255, 255, 0.08)",
 	backgroundSmDark: "rgba(255, 255, 255, 0.08)"
 }, i = [{

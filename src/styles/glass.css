@@ -10,9 +10,9 @@
     --glass-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%));
     --glass-backdrop-filter-sm: blur(var(--glass-blur-sm, 8px)) saturate(var(--glass-saturation, 180%));
 
-    /* Translucent neutral crystal glass tuned for neutral gray light background */
-    --glass-background: rgba(0, 0, 0, 0.06);
-    --glass-background-sm: rgba(0, 0, 0, 0.08);
+    /* Translucent crystal glass */
+    --glass-background: rgba(255, 255, 255, 0.08);
+    --glass-background-sm: rgba(255, 255, 255, 0.08);
 
     /* Surface & component semantic tokens (Glass Light) */
     --aure-mix-base: transparent;

@@ -243,8 +243,8 @@ export declare const glassDefaults: {
     readonly blur: "12px";
     readonly blurSm: "8px";
     readonly saturation: "180%";
-    readonly backgroundLight: "rgba(0, 0, 0, 0.06)";
-    readonly backgroundSmLight: "rgba(0, 0, 0, 0.08)";
+    readonly backgroundLight: "rgba(255, 255, 255, 0.08)";
+    readonly backgroundSmLight: "rgba(255, 255, 255, 0.08)";
     readonly backgroundDark: "rgba(255, 255, 255, 0.08)";
     readonly backgroundSmDark: "rgba(255, 255, 255, 0.08)";
 };

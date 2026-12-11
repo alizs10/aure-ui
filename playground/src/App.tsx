@@ -177,8 +177,8 @@ export default function App() {
     const [glassBlur, setGlassBlur] = useState<number>(DEFAULT_GLASS_BLUR);
     const [glassSaturation, setGlassSaturation] = useState<number>(DEFAULT_GLASS_SATURATION);
     const [glassBgCustom, setGlassBgCustom] = useState<boolean>(false);
-    const [glassBgHex, setGlassBgHex] = useState<string>("#000000");
-    const [glassBgAlpha, setGlassBgAlpha] = useState<number>(6);
+    const [glassBgHex, setGlassBgHex] = useState<string>("#ffffff");
+    const [glassBgAlpha, setGlassBgAlpha] = useState<number>(8);
     const [solidBgCustom, setSolidBgCustom] = useState<boolean>(false);
     const [solidBgHex, setSolidBgHex] = useState<string>("#c4c4c4");
     const [solidShadow, setSolidShadow] = useState<"none" | "default" | "elevated">("default");
@@ -354,8 +354,8 @@ export default function App() {
 
     const resetGlassSettings = () => {
         setGlassBgCustom(false);
-        setGlassBgHex(dark ? "#ffffff" : "#000000");
-        setGlassBgAlpha(dark ? 8 : 6);
+        setGlassBgHex("#ffffff");
+        setGlassBgAlpha(8);
         setGlassBlur(DEFAULT_GLASS_BLUR);
         setGlassSaturation(DEFAULT_GLASS_SATURATION);
     };

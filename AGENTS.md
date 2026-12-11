@@ -132,7 +132,7 @@ All theme switches work on `<html>` (`document.documentElement`) or on a scoped 
      - `"golden"`
    - Updates `--primary`, `--primary-foreground`, and `--ring` automatically for light/dark and glass/solid modes.
 4. **Glass Surface Variables** (Glass mode):
-   - **Background Color**: Override `--glass-background` (default `rgba(0, 0, 0, 0.06)` light / `rgba(255, 255, 255, 0.08)` dark) and `--glass-background-sm` (default `rgba(0, 0, 0, 0.08)` light / `rgba(255, 255, 255, 0.08)` dark).
+   - **Background Color**: Override `--glass-background` and `--glass-background-sm` (default `rgba(255, 255, 255, 0.08)` in both light and dark).
    - **Blur Intensity**: Override `--glass-blur` (used by `glass` / `app-blur`, default `12px`) and `--glass-blur-sm` (used by `glass-sm`, default `8px`). Predefined levels in `blurOptions` (`@aure/ui/tokens`): `none` (`0px`), `xs` (`2px`), `sm` (`4px`), `md` (`8px`), `lg` (`12px`), `xl` (`16px`), `2xl` (`24px`), `3xl` (`32px`).
    - **Saturation**: Override `--glass-saturation` (default `180%`). Predefined levels in `saturationOptions` (`@aure/ui/tokens`): `none` (`0%`), `muted` (`75%`), `normal` (`100%`), `vivid` (`150%`), `default` (`180%`), `rich` (`220%`), `max` (`300%`).
 
@@ -351,7 +351,7 @@ Circular animated icon checkbox built on `Button` (`variant="success"`, `role="c
 
 ### `Toggle` (`@aure/ui/toggle`)
 
-Switch control built on `@base-ui/react/switch` with optional left/right labels.
+Switch control built on `@base-ui/react/switch` with optional left/right labels, a wide pill thumb, and pointer drag-to-toggle with a scaling glass lens thumb while grabbing.
 
 - **Props (`ToggleProps`)**:
   - `checked?: boolean`
