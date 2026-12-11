@@ -46,13 +46,17 @@ export function Popup({
                 >
                     <Popover.Popup
                         className={cn(
-                            "rounded-3xl glass",
+                            "relative rounded-3xl",
                             "data-starting-style:opacity-0 data-starting-style:scale-95",
                             "data-open:opacity-100 data-open:scale-100 border-none",
                             "transition-[opacity,transform] duration-150 origin-(--transform-origin)",
                             className
                         )}
                     >
+                        <div
+                            aria-hidden="true"
+                            className="glass absolute inset-0 -z-10 rounded-[inherit] pointer-events-none"
+                        />
                         {children}
                     </Popover.Popup>
                 </Popover.Positioner>

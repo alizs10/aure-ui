@@ -13,9 +13,12 @@ function i({ trigger: i, children: a, open: o, side: s = "bottom", align: c = "e
 			sideOffset: l,
 			className: "z-9999",
 			style: { zIndex: 9999 },
-			children: /* @__PURE__ */ n(e.Popup, {
-				className: t("rounded-3xl glass", "data-starting-style:opacity-0 data-starting-style:scale-95", "data-open:opacity-100 data-open:scale-100 border-none", "transition-[opacity,transform] duration-150 origin-(--transform-origin)", u),
-				children: a
+			children: /* @__PURE__ */ r(e.Popup, {
+				className: t("relative rounded-3xl", "data-starting-style:opacity-0 data-starting-style:scale-95", "data-open:opacity-100 data-open:scale-100 border-none", "transition-[opacity,transform] duration-150 origin-(--transform-origin)", u),
+				children: [/* @__PURE__ */ n("div", {
+					"aria-hidden": "true",
+					className: "glass absolute inset-0 -z-10 rounded-[inherit] pointer-events-none"
+				}), a]
 			})
 		}) })]
 	});
