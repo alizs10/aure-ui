@@ -48,7 +48,7 @@ function a({ value: a, onChange: o, min: s, max: c, step: l, disabled: u, classN
 				className: "absolute top-1/2 -translate-y-1/2 pointer-events-none z-10 peer-focus-visible:[&>div]:ring-2 peer-focus-visible:[&>div]:ring-ring/60",
 				style: { left: `clamp(${y}, ${_}%, calc(100% - ${y}))` },
 				children: /* @__PURE__ */ r("div", {
-					className: n("h-5 w-8 rounded-full -translate-x-1/2 flex-center transition-[transform,scale,background-color] duration-150 ease-out", p ? "glass bg-(--aure-thumb-background)! shadow-md scale-[1.55]" : "bg-(--aure-toggle-thumb) shadow-sm scale-100"),
+					className: n("h-5 w-8 rounded-full -translate-x-1/2 flex-center transition-[transform,scale,background-color] duration-150 ease-out", p ? "glass shadow-md scale-[1.55]" : "bg-(--aure-toggle-thumb) shadow-sm scale-100"),
 					children: /* @__PURE__ */ r("div", { className: "h-2 w-px bg-primary" })
 				})
 			})

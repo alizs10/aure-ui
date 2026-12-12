@@ -170,6 +170,8 @@ Use these when building custom containers that must adapt cleanly between Glass/
 
 > **Important CSS Specificity Tip**: Because `glass` and `glass-sm` set `background-color`, append Tailwind's `!` important modifier (e.g., `bg-(--aure-inset-background)!`) when overriding the background of a `glass` / `glass-sm` element. Also avoid using Tailwind `before:*` classes on `glass` / `glass-sm` elements because `::before` renders the perimeter rim.
 
+> **Nested `backdrop-filter` Tip (Glass Controls inside Glass Cards)**: In Chromium, an ancestor with `backdrop-filter` (such as `glass` on a card or `<section>` wrapper) creates a **Backdrop Root** that blocks nested `backdrop-filter` elements (like `Slider` or `Toggle` thumbs while grabbing/dragging) from blurring. When building a glass container that hosts `Slider`, `Toggle`, or other inner glass elements, keep the wrapper `relative` without `glass` and render `glass` on a sibling background layer (`<div aria-hidden="true" className="glass absolute inset-0 -z-10 rounded-[inherit] pointer-events-none" />`), as done in `Popup`. For custom tracks under a glass thumb, also disable `backdrop-filter` on the track (`[backdrop-filter:none]! [-webkit-backdrop-filter:none]!`) and inset inner fills (`inset-px`) so they don't paint over the 1px glass rim.
+
 ### JS Token Exports (`@aure/ui/tokens`)
 
 - `accentOptions`: Array of `{ id, label, light, dark, foreground, glass, solid }` (typed as `Accent`).

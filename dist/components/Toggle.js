@@ -79,7 +79,7 @@ var c = {
 					className: a("glass-sm [backdrop-filter:none]! [-webkit-backdrop-filter:none]! absolute inset-0 rounded-full transition-colors duration-200 pointer-events-none", O && "bg-(--aure-toggle-checked)!")
 				}), /* @__PURE__ */ o(i.Thumb, {
 					style: { transform: `translateX(${k}px) scale(${x ? 1.55 : 1})` },
-					className: a("absolute top-1/2 left-0.5 -translate-y-1/2 rounded-full z-10", x ? "glass bg-(--aure-thumb-background)! shadow-md" : "bg-(--aure-toggle-thumb) shadow-sm", C === null ? "transition-[transform,background-color] duration-200 ease-out" : "transition-[background-color] duration-150", _.thumb)
+					className: a("absolute top-1/2 left-0.5 -translate-y-1/2 rounded-full z-10", x ? "glass shadow-md" : "bg-(--aure-toggle-thumb) shadow-sm", C === null ? "transition-[transform,background-color] duration-200 ease-out" : "transition-[background-color] duration-150", _.thumb)
 				})]
 			}),
 			m
