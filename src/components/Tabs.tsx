@@ -1,6 +1,7 @@
 "use client";
 
 import {
+    Children,
     createContext,
     useContext,
     type ButtonHTMLAttributes,
@@ -39,7 +40,7 @@ export interface TabsProps<T = string | number> {
     orientation?: TabsOrientation;
     size?: TabsSize;
     className?: string;
-    children: ReactNode;
+    children?: ReactNode;
 }
 
 export function Tabs<T = string | number>({
@@ -81,7 +82,7 @@ export interface TabsListProps
     rightAction?: ReactNode;
     indicatorClassName?: string;
     className?: string;
-    children: ReactNode;
+    children?: ReactNode;
 }
 
 export function TabsList({
@@ -97,6 +98,7 @@ export function TabsList({
 }: TabsListProps) {
     const { orientation } = useContext(TabsContext);
     const isVertical = orientation === "vertical";
+    const hasTabs = Children.toArray(children).length > 0;
     const dividerClass = cn(
         "shrink-0 bg-border/60",
         isVertical ? "h-px w-full my-0.5" : "w-px h-4 mx-0.5"
@@ -117,35 +119,39 @@ export function TabsList({
                 {leftAction && (
                     <>
                         <div className="shrink-0 flex items-center">{leftAction}</div>
-                        <span aria-hidden="true" className={dividerClass} />
+                        {hasTabs && <span aria-hidden="true" className={dividerClass} />}
                     </>
                 )}
-                <BaseTabs.List
-                    {...props}
-                    activateOnFocus={activateOnFocus}
-                    loopFocus={loopFocus}
-                    className={cn(
-                        "relative z-0 gap-1 min-w-0",
-                        isVertical
-                            ? "flex flex-col items-stretch rounded-2xl"
-                            : "flex items-center overflow-x-auto scrollbar-hide rounded-full",
-                        fullWidth && "flex-1"
-                    )}
-                >
-                    {children}
-                    <BaseTabs.Indicator
+                {hasTabs && (
+                    <BaseTabs.List
+                        {...props}
+                        activateOnFocus={activateOnFocus}
+                        loopFocus={loopFocus}
                         className={cn(
-                            "absolute z-0 pointer-events-none transition-[left,top,width,height] duration-200 ease-out",
-                            "left-(--active-tab-left) top-(--active-tab-top) w-(--active-tab-width) h-(--active-tab-height)",
-                            "glass-sm bg-(--aure-btn-primary-active)!",
-                            isVertical ? "rounded-2xl" : "rounded-full",
-                            indicatorClassName
+                            "relative z-0 gap-1 min-w-0",
+                            isVertical
+                                ? "flex flex-col items-stretch rounded-2xl"
+                                : "flex items-center overflow-x-auto scrollbar-hide rounded-full",
+                            fullWidth && "flex-1"
                         )}
-                    />
-                </BaseTabs.List>
+                    >
+                        {children}
+                        <BaseTabs.Indicator
+                            className={cn(
+                                "absolute z-0 pointer-events-none transition-[left,top,width,height] duration-200 ease-out",
+                                "left-(--active-tab-left) top-(--active-tab-top) w-(--active-tab-width) h-(--active-tab-height)",
+                                "glass-sm bg-(--aure-btn-primary-active)!",
+                                isVertical ? "rounded-2xl" : "rounded-full",
+                                indicatorClassName
+                            )}
+                        />
+                    </BaseTabs.List>
+                )}
                 {rightAction && (
                     <>
-                        <span aria-hidden="true" className={dividerClass} />
+                        {(hasTabs || Boolean(leftAction)) && (
+                            <span aria-hidden="true" className={dividerClass} />
+                        )}
                         <div className="shrink-0 flex items-center">{rightAction}</div>
                     </>
                 )}
@@ -225,7 +231,7 @@ export interface TabsPanelProps<T = string | number> {
     value: T;
     keepMounted?: boolean;
     className?: string;
-    children: ReactNode;
+    children?: ReactNode;
 }
 
 export function TabsPanel<T = string | number>({

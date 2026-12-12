@@ -358,7 +358,7 @@ Accessible pill tabs built on `@base-ui/react/tabs` with a sliding glass/solid a
 
 - **Exports**: `Tabs`, `TabsList`, `TabsTab`, `TabsPanel`
 - **`TabsProps<T = string | number>`**: `value?: T`, `defaultValue?: T`, `onValueChange?: (value: T) => void`, `orientation?: "horizontal" | "vertical"` (default `"horizontal"`), `size?: "sm" | "md" | "lg"` (default `"md"`), `className?`, `children`
-- **`TabsListProps`**: `activateOnFocus?: boolean` (default `false`), `loopFocus?: boolean` (default `true`), `fullWidth?: boolean` (default `false`), `leftAction?: ReactNode`, `rightAction?: ReactNode`, `indicatorClassName?: string`, `className?`, `children` (plus standard `div` attributes such as `aria-label`)
+- **`TabsListProps`**: `activateOnFocus?: boolean` (default `false`), `loopFocus?: boolean` (default `true`), `fullWidth?: boolean` (default `false`), `leftAction?: ReactNode`, `rightAction?: ReactNode`, `indicatorClassName?: string`, `className?`, `children?` (plus standard `div` attributes such as `aria-label`)
 - **`TabsTabProps<T = string | number>`**: `value: T` (required), `disabled?: boolean`, `iconOnly?: boolean` (default `false`), `leftIcon?: ReactNode`, `rightIcon?: ReactNode`, `className?`, `children?` (plus standard `button` attributes)
 - **`TabsPanelProps<T = string | number>`**: `value: T` (required), `keepMounted?: boolean`, `className?`, `children`
 
@@ -403,7 +403,7 @@ Accessible pill tabs built on `@base-ui/react/tabs` with a sliding glass/solid a
 
 - **Exports**: `Tabs`, `TabsList`, `TabsTab`, `TabsPanel`
 - **`TabsProps<T = string | number>`**: `value?: T`, `defaultValue?: T`, `onValueChange?: (value: T) => void`, `orientation?: "horizontal" | "vertical"` (default `"horizontal"`), `size?: "sm" | "md" | "lg"` (default `"md"`), `className?`, `children`
-- **`TabsListProps`**: `activateOnFocus?: boolean` (default `false`), `loopFocus?: boolean` (default `true`), `fullWidth?: boolean` (default `false`), `leftAction?: ReactNode`, `rightAction?: ReactNode`, `indicatorClassName?: string`, `className?`, `children` (plus standard `div` attributes such as `aria-label`)
+- **`TabsListProps`**: `activateOnFocus?: boolean` (default `false`), `loopFocus?: boolean` (default `true`), `fullWidth?: boolean` (default `false`), `leftAction?: ReactNode`, `rightAction?: ReactNode`, `indicatorClassName?: string`, `className?`, `children?` (plus standard `div` attributes such as `aria-label`)
 - **`TabsTabProps<T = string | number>`**: `value: T` (required), `disabled?: boolean`, `iconOnly?: boolean` (default `false`), `leftIcon?: ReactNode`, `rightIcon?: ReactNode`, `className?`, `children?` (plus standard `button` attributes)
 - **`TabsPanelProps<T = string | number>`**: `value: T` (required), `keepMounted?: boolean`, `className?`, `children`
 
