@@ -472,12 +472,28 @@
     }
 }
 
+@keyframes aure-checkbox-slide-out {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+}
+
 .aure-checkbox-icon {
     animation: aure-checkbox-slide-in 0.14s linear forwards;
 }
 
+.aure-checkbox-icon-exit {
+    animation: aure-checkbox-slide-out 0.14s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .aure-checkbox-icon {
+    .aure-checkbox-icon,
+    .aure-checkbox-icon-exit {
         animation: none;
     }
 
