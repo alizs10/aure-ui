@@ -395,6 +395,11 @@
     backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%)));
 }
 
+@utility glass-overlay {
+    --glass-backdrop-filter: var(--glass-backdrop-filter-overlay);
+    --glass-backdrop-filter-sm: var(--glass-backdrop-filter-sm-overlay);
+}
+
 .scrollbar-hide,
 .scrollbar-none {
     scrollbar-width: none;

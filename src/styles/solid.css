@@ -25,6 +25,8 @@
     --glass-saturation: 100%;
     --glass-backdrop-filter: none;
     --glass-backdrop-filter-sm: none;
+    --glass-backdrop-filter-overlay: none;
+    --glass-backdrop-filter-sm-overlay: none;
 
     --glass-background: hsl(0 0% 77%);
     --glass-background-sm: hsl(0 0% 73%);

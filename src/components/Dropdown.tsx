@@ -116,6 +116,7 @@ export function Dropdown<T extends string | number>({
                             overflow-y-auto
                             scrollbar-hide
                             glass
+                            glass-overlay
                             p-1.5
                             gap-0.5
                             rounded-3xl

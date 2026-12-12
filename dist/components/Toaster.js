@@ -50,7 +50,7 @@ function d() {
 				willChange: "transform, opacity"
 			},
 			children: /* @__PURE__ */ s("div", {
-				className: "glass-sm flex items-center gap-2 rounded-3xl px-4 min-h-12 text-foreground pointer-events-auto w-fit max-w-[calc(100vw-2.5rem)] transition-opacity duration-300",
+				className: "glass-sm glass-overlay flex items-center gap-2 rounded-3xl px-4 min-h-12 text-foreground pointer-events-auto w-fit max-w-[calc(100vw-2.5rem)] transition-opacity duration-300",
 				children: [
 					e.icon && /* @__PURE__ */ o("span", {
 						className: "size-5 shrink-0 flex items-center justify-center",

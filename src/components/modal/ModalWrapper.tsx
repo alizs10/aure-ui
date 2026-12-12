@@ -46,6 +46,7 @@ export function Modal({
                     <Dialog.Popup
                         className={cn(
                             "flex flex-col",
+                            "glass-overlay",
                             "transition-colors duration-200",
                             "w-[calc(100%-2rem)]",
                             sizeClasses[size],

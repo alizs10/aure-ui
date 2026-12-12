@@ -9,6 +9,8 @@
     --glass-saturation: 180%;
     --glass-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%));
     --glass-backdrop-filter-sm: blur(var(--glass-blur-sm, 8px)) saturate(var(--glass-saturation, 180%));
+    --glass-backdrop-filter-overlay: blur(max(var(--glass-blur, 12px), 8px)) saturate(var(--glass-saturation, 180%));
+    --glass-backdrop-filter-sm-overlay: blur(max(var(--glass-blur-sm, 8px), 8px)) saturate(var(--glass-saturation, 180%));
 
     /* Translucent crystal glass */
     --glass-background: rgba(255, 255, 255, 0.08);
@@ -57,7 +59,7 @@
     --aure-skeleton-shimmer: #ffffff;
     --aure-circular-track: color-mix(in srgb, var(--secondary-foreground) 30%, transparent);
     --aure-modal-backdrop: color-mix(in srgb, var(--background) 30%, transparent);
-    --aure-modal-backdrop-filter: var(--glass-backdrop-filter);
+    --aure-modal-backdrop-filter: var(--glass-backdrop-filter-overlay);
 }
 
 .dark {

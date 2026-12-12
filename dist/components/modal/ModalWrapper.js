@@ -22,7 +22,7 @@ function i({ children: i, open: a, onClose: o, size: s = "md", className: c }) {
 				WebkitBackdropFilter: "var(--aure-modal-backdrop-filter)"
 			},
 			children: /* @__PURE__ */ n(e.Popup, {
-				className: t("flex flex-col", "transition-colors duration-200", "w-[calc(100%-2rem)]", r[s], "max-h-[85vh]", c),
+				className: t("flex flex-col", "glass-overlay", "transition-colors duration-200", "w-[calc(100%-2rem)]", r[s], "max-h-[85vh]", c),
 				children: i
 			})
 		}) })

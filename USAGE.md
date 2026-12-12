@@ -151,6 +151,7 @@ Available as standard Tailwind classes (`bg-*`, `text-*`, `border-*`, `ring-*`, 
   - `glass` — Standard glass/solid container (`--glass-background`, `--glass-blur` `12px`, `--glass-shadow`, 1px corner-swept rim via `::before`). Always pair with a radius class like `rounded-3xl` (`::before` uses `border-radius: inherit`). Sets `position: relative` automatically unless `.fixed`, `.absolute`, or `.sticky` is present.
   - `glass-sm` — Compact glass/solid surface (`--glass-background-sm`, `--glass-blur-sm` `8px`, `--glass-shadow-sm`).
   - `app-blur` — Applies only backdrop blur (`--glass-backdrop-filter` / `--glass-blur`).
+  - `glass-overlay` — Clamps `--glass-backdrop-filter` and `--glass-backdrop-filter-sm` to at least `8px` (`md`) blur in Glass mode (for floating overlays/popups/banners), while preserving higher blur settings and `none` in Solid mode.
 - **Layout utilities**:
   - `flex-center` (`flex justify-center items-center`)
   - `flex-center-between` (`flex justify-between items-center`)

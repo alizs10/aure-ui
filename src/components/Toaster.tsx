@@ -77,7 +77,7 @@ export function Toaster() {
                         willChange: "transform, opacity",
                     }}
                 >
-                    <div className="glass-sm flex items-center gap-2 rounded-3xl px-4 min-h-12 text-foreground pointer-events-auto w-fit max-w-[calc(100vw-2.5rem)] transition-opacity duration-300">
+                    <div className="glass-sm glass-overlay flex items-center gap-2 rounded-3xl px-4 min-h-12 text-foreground pointer-events-auto w-fit max-w-[calc(100vw-2.5rem)] transition-opacity duration-300">
                         {t.icon && (
                             <span className="size-5 shrink-0 flex items-center justify-center">
                                 {t.icon}
