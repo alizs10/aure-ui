@@ -97,6 +97,10 @@ export function TabsList({
 }: TabsListProps) {
     const { orientation } = useContext(TabsContext);
     const isVertical = orientation === "vertical";
+    const dividerClass = cn(
+        "shrink-0 bg-border/60",
+        isVertical ? "h-px w-full my-0.5" : "w-px h-4 mx-0.5"
+    );
 
     return (
         <TabsListContext.Provider value={{ fullWidth }}>
@@ -111,7 +115,10 @@ export function TabsList({
                 )}
             >
                 {leftAction && (
-                    <div className="shrink-0 flex items-center">{leftAction}</div>
+                    <>
+                        <div className="shrink-0 flex items-center">{leftAction}</div>
+                        <span aria-hidden="true" className={dividerClass} />
+                    </>
                 )}
                 <BaseTabs.List
                     {...props}
@@ -137,7 +144,10 @@ export function TabsList({
                     />
                 </BaseTabs.List>
                 {rightAction && (
-                    <div className="shrink-0 flex items-center">{rightAction}</div>
+                    <>
+                        <span aria-hidden="true" className={dividerClass} />
+                        <div className="shrink-0 flex items-center">{rightAction}</div>
+                    </>
                 )}
             </div>
         </TabsListContext.Provider>
