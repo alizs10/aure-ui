@@ -336,8 +336,8 @@
    ======================================================== */
 @utility glass {
     background-color: var(--glass-background);
-    -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%)));
-    backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%)));
+    -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 150%)));
+    backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 150%)));
     box-shadow: var(--glass-shadow);
 
     &:where(:not(.fixed, .absolute, .sticky)) {
@@ -369,8 +369,8 @@
    ======================================================== */
 @utility glass-sm {
     background-color: var(--glass-background-sm);
-    -webkit-backdrop-filter: var(--glass-backdrop-filter-sm, blur(var(--glass-blur-sm, 8px)) saturate(var(--glass-saturation, 180%)));
-    backdrop-filter: var(--glass-backdrop-filter-sm, blur(var(--glass-blur-sm, 8px)) saturate(var(--glass-saturation, 180%)));
+    -webkit-backdrop-filter: var(--glass-backdrop-filter-sm, blur(var(--glass-blur-sm, 8px)) saturate(var(--glass-saturation, 150%)));
+    backdrop-filter: var(--glass-backdrop-filter-sm, blur(var(--glass-blur-sm, 8px)) saturate(var(--glass-saturation, 150%)));
     box-shadow: var(--glass-shadow-sm);
 
     &:where(:not(.fixed, .absolute, .sticky)) {
@@ -417,8 +417,8 @@
 }
 
 @utility app-blur {
-    -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%)));
-    backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 180%)));
+    -webkit-backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 150%)));
+    backdrop-filter: var(--glass-backdrop-filter, blur(var(--glass-blur, 12px)) saturate(var(--glass-saturation, 150%)));
 }
 
 @utility glass-overlay {

@@ -222,12 +222,12 @@ export declare const saturationOptions: readonly [{
     readonly label: "Normal";
     readonly value: "100%";
 }, {
-    readonly key: "vivid";
-    readonly label: "Vivid";
-    readonly value: "150%";
-}, {
     readonly key: "default";
     readonly label: "Default";
+    readonly value: "150%";
+}, {
+    readonly key: "vivid";
+    readonly label: "Vivid";
     readonly value: "180%";
 }, {
     readonly key: "rich";
@@ -242,7 +242,7 @@ export type SaturationLevel = (typeof saturationOptions)[number]["key"];
 export declare const glassDefaults: {
     readonly blur: "12px";
     readonly blurSm: "8px";
-    readonly saturation: "180%";
+    readonly saturation: "150%";
     readonly backgroundLight: "rgba(255, 255, 255, 0.08)";
     readonly backgroundSmLight: "rgba(255, 255, 255, 0.08)";
     readonly backgroundDark: "rgba(255, 255, 255, 0.08)";

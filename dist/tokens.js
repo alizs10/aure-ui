@@ -240,13 +240,13 @@ var e = [
 		value: "100%"
 	},
 	{
-		key: "vivid",
-		label: "Vivid",
+		key: "default",
+		label: "Default",
 		value: "150%"
 	},
 	{
-		key: "default",
-		label: "Default",
+		key: "vivid",
+		label: "Vivid",
 		value: "180%"
 	},
 	{
@@ -262,7 +262,7 @@ var e = [
 ], r = {
 	blur: "12px",
 	blurSm: "8px",
-	saturation: "180%",
+	saturation: "150%",
 	backgroundLight: "rgba(255, 255, 255, 0.08)",
 	backgroundSmLight: "rgba(255, 255, 255, 0.08)",
 	backgroundDark: "rgba(255, 255, 255, 0.08)",

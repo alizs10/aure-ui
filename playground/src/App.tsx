@@ -142,7 +142,7 @@ function SubGroup({
 }
 
 const DEFAULT_GLASS_BLUR = 12;
-const DEFAULT_GLASS_SATURATION = 180;
+const DEFAULT_GLASS_SATURATION = 150;
 
 function hslToHex(hsl: string): string {
     const match = hsl.match(/hsl\(\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%\s*\)/i);

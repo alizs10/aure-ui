@@ -136,7 +136,7 @@ All theme switches work on `<html>` (`document.documentElement`) or on a scoped 
 4. **Glass Surface Variables** (Glass mode):
    - **Background Color**: Override `--glass-background` and `--glass-background-sm` (default `rgba(255, 255, 255, 0.08)` in both light and dark).
    - **Blur Intensity**: Override `--glass-blur` (used by `glass` / `app-blur`, default `12px`) and `--glass-blur-sm` (used by `glass-sm`, default `8px`). Predefined levels in `blurOptions` (`@aure/ui/tokens`): `none` (`0px`), `xs` (`2px`), `sm` (`4px`), `md` (`8px`), `lg` (`12px`), `xl` (`16px`), `2xl` (`24px`), `3xl` (`32px`).
-   - **Saturation**: Override `--glass-saturation` (default `180%`). Predefined levels in `saturationOptions` (`@aure/ui/tokens`): `none` (`0%`), `muted` (`75%`), `normal` (`100%`), `vivid` (`150%`), `default` (`180%`), `rich` (`220%`), `max` (`300%`).
+   - **Saturation**: Override `--glass-saturation` (default `150%`). Predefined levels in `saturationOptions` (`@aure/ui/tokens`): `none` (`0%`), `muted` (`75%`), `normal` (`100%`), `default` (`150%`), `vivid` (`180%`), `rich` (`220%`), `max` (`300%`).
 
 ### Tailwind `@theme` Color Tokens
 
