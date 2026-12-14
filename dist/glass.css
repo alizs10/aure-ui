@@ -248,6 +248,32 @@
     --aure-button-icon-size-sm: 1rem;
     --aure-button-icon-size-md: 1.25rem;
     --aure-button-icon-size-lg: 1.5rem;
+
+    /* Badge optical spacing tokens */
+    --aure-badge-height-xs: 1.125rem;  /* 18px */
+    --aure-badge-height-sm: 1.25rem;   /* 20px */
+    --aure-badge-height-md: 1.5rem;    /* 24px */
+    --aure-badge-height-lg: 1.75rem;   /* 28px */
+
+    --aure-badge-gap-xs: 0.25rem;      /* 4px */
+    --aure-badge-gap-sm: 0.25rem;      /* 4px */
+    --aure-badge-gap-md: 0.375rem;     /* 6px */
+    --aure-badge-gap-lg: 0.375rem;     /* 6px */
+
+    --aure-badge-edge-xs: 0.375rem;    /* 6px */
+    --aure-badge-edge-sm: 0.5rem;      /* 8px */
+    --aure-badge-edge-md: 0.625rem;    /* 10px */
+    --aure-badge-edge-lg: 0.75rem;     /* 12px */
+
+    --aure-badge-icon-edge-xs: 0.25rem;   /* 4px */
+    --aure-badge-icon-edge-sm: 0.375rem;  /* 6px */
+    --aure-badge-icon-edge-md: 0.4375rem; /* 7px */
+    --aure-badge-icon-edge-lg: 0.5rem;    /* 8px */
+
+    --aure-badge-icon-size-xs: 0.625rem;  /* 10px */
+    --aure-badge-icon-size-sm: 0.75rem;   /* 12px */
+    --aure-badge-icon-size-md: 0.875rem;  /* 14px */
+    --aure-badge-icon-size-lg: 1rem;      /* 16px */
 }
 
 [data-accent] {
@@ -689,6 +715,107 @@
         --edge-end: 0px;
         --edge-icon-end: 0px;
         --edge-concentric-end: 0px;
+    }
+
+    /* ==========================================
+       Badge Optical Spacing
+       ========================================== */
+    .aure-badge {
+        --badge-height: var(--aure-badge-height-md);
+        --badge-gap: var(--aure-badge-gap-md);
+        --badge-edge: var(--aure-badge-edge-md);
+        --badge-edge-start: var(--badge-edge);
+        --badge-edge-end: var(--badge-edge);
+        --badge-edge-icon: var(--aure-badge-icon-edge-md);
+        --badge-edge-icon-start: var(--badge-edge-icon);
+        --badge-edge-icon-end: var(--badge-edge-icon);
+        --badge-icon-size: var(--aure-badge-icon-size-md);
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--badge-gap);
+        height: var(--badge-height);
+        padding-inline: 0;
+        border-radius: 9999px;
+        box-sizing: border-box;
+        user-select: none;
+    }
+
+    .aure-badge > :first-child {
+        margin-inline-start: var(--badge-edge-start);
+    }
+
+    .aure-badge > :last-child {
+        margin-inline-end: var(--badge-edge-end);
+    }
+
+    .aure-badge > .aure-badge__icon:first-child {
+        margin-inline-start: var(--badge-edge-icon-start);
+    }
+
+    .aure-badge > .aure-badge__icon:last-child {
+        margin-inline-end: var(--badge-edge-icon-end);
+    }
+
+    .aure-badge__icon {
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 auto;
+    }
+
+    .aure-badge__icon > svg {
+        width: var(--badge-icon-size) !important;
+        height: var(--badge-icon-size) !important;
+        flex-shrink: 0;
+    }
+
+    .aure-badge__label {
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
+    }
+
+    .aure-badge--xs {
+        --badge-height: var(--aure-badge-height-xs);
+        --badge-gap: var(--aure-badge-gap-xs);
+        --badge-edge: var(--aure-badge-edge-xs);
+        --badge-edge-icon: var(--aure-badge-icon-edge-xs);
+        --badge-icon-size: var(--aure-badge-icon-size-xs);
+    }
+
+    .aure-badge--sm {
+        --badge-height: var(--aure-badge-height-sm);
+        --badge-gap: var(--aure-badge-gap-sm);
+        --badge-edge: var(--aure-badge-edge-sm);
+        --badge-edge-icon: var(--aure-badge-icon-edge-sm);
+        --badge-icon-size: var(--aure-badge-icon-size-sm);
+    }
+
+    .aure-badge--md {
+        --badge-height: var(--aure-badge-height-md);
+        --badge-gap: var(--aure-badge-gap-md);
+        --badge-edge: var(--aure-badge-edge-md);
+        --badge-edge-icon: var(--aure-badge-icon-edge-md);
+        --badge-icon-size: var(--aure-badge-icon-size-md);
+    }
+
+    .aure-badge--lg {
+        --badge-height: var(--aure-badge-height-lg);
+        --badge-gap: var(--aure-badge-gap-lg);
+        --badge-edge: var(--aure-badge-edge-lg);
+        --badge-edge-icon: var(--aure-badge-icon-edge-lg);
+        --badge-icon-size: var(--aure-badge-icon-size-lg);
+    }
+
+    .aure-badge--custom-padding-start {
+        --badge-edge-start: 0px;
+        --badge-edge-icon-start: 0px;
+    }
+
+    .aure-badge--custom-padding-end {
+        --badge-edge-end: 0px;
+        --badge-edge-icon-end: 0px;
     }
 }
 

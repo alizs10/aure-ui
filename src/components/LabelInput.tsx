@@ -13,6 +13,7 @@ export interface LabelInputProps
     onChange: (value: string) => void;
     options: string[];
     error?: string;
+    errorClassName?: string;
     wrapperClassName?: string;
     surfaceStyle?: UIStyle;
 }
@@ -24,6 +25,7 @@ export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
             onChange,
             options,
             error,
+            errorClassName,
             wrapperClassName,
             surfaceStyle,
             className,
@@ -120,7 +122,7 @@ export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
 
                 <Field.Error match="customError" className="sr-only" />
                 {error && (
-                    <Typography variant="xs" className="text-destructive">
+                    <Typography variant="xs" className={cn("text-destructive", errorClassName)}>
                         {error}
                     </Typography>
                 )}

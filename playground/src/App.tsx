@@ -1271,6 +1271,28 @@ export default function App() {
                                         <Badge size="md" withDot>MD</Badge>
                                         <Badge size="lg" withDot>LG</Badge>
                                     </div>
+                                    <div className="flex flex-wrap gap-2 items-center pt-1">
+                                        <Badge
+                                            variant="orchid"
+                                            leftIcon={<Sparkles />}
+                                        >
+                                            {t.actions.badgeWithIcons}
+                                        </Badge>
+                                        <Badge
+                                            variant="success"
+                                            rightIcon={<Check />}
+                                        >
+                                            {t.actions.badgeVerified}
+                                        </Badge>
+                                        <Badge
+                                            variant="ocean"
+                                            size="lg"
+                                            leftIcon={<Sparkles />}
+                                            rightIcon={<ArrowRight />}
+                                        >
+                                            {t.actions.badgeNext}
+                                        </Badge>
+                                    </div>
                                 </SubGroup>
                             </Section>
                         )}
@@ -1303,6 +1325,19 @@ export default function App() {
                                             value="not-an-email"
                                             onChange={() => {}}
                                             error={t.inputs.emailError}
+                                        />
+                                    </div>
+
+                                    <div className="flex flex-col gap-1.5 md:col-span-2">
+                                        <Typography as="label" variant="xs" weight="medium">
+                                            {t.inputs.textInputCustomError}
+                                        </Typography>
+                                        <TextInput
+                                            placeholder={t.inputs.emailPlaceholder}
+                                            value="not-an-email"
+                                            onChange={() => {}}
+                                            error={t.inputs.customErrorMsg}
+                                            errorClassName="text-center text-warning"
                                         />
                                     </div>
 

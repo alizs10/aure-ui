@@ -3,10 +3,11 @@ import { Children as e, Fragment as t, forwardRef as n, isValidElement as r } fr
 import { Loader2 as i } from "lucide-react";
 import { Button as a } from "@base-ui/react/button";
 import { cn as o } from "../lib/cn.js";
-import { useUIContext as s } from "../provider/UIProvider.js";
-import { Fragment as c, jsx as l, jsxs as u } from "react/jsx-runtime";
+import { getCustomPaddingClasses as s } from "../lib/padding.js";
+import { useUIContext as c } from "../provider/UIProvider.js";
+import { Fragment as l, jsx as u, jsxs as d } from "react/jsx-runtime";
 // src/components/Button.tsx
-var d = {
+var f = {
 	primary: "glass-sm hover:bg-(--aure-btn-primary-hover)!",
 	"primary-active": "glass-sm bg-(--aure-btn-primary-active)! hover:bg-(--aure-btn-primary-active-hover)!",
 	muted: "bg-(--aure-btn-muted) hover:bg-(--aure-btn-muted-hover)",
@@ -21,7 +22,7 @@ var d = {
 	warning: "glass-sm hover:bg-(--aure-btn-warning-hover)!",
 	"warning-active": "glass-sm bg-(--aure-btn-warning-active)! hover:bg-(--aure-btn-warning-active-hover)!",
 	none: ""
-}, f = {
+}, p = {
 	"icon-xs": {
 		className: "aure-button--xs aure-button--icon",
 		isIcon: !0
@@ -54,52 +55,47 @@ var d = {
 		className: "aure-button--lg",
 		isIcon: !1
 	}
-}, p = /(?:^|\s)(?:[a-z0-9-]+:)*!?-?p(?:x)?-/, m = /(?:^|\s)(?:[a-z0-9-]+:)*!?-?p[ls]-/, h = /(?:^|\s)(?:[a-z0-9-]+:)*!?-?p[re]-/, g = /\baure-button__(?:icon|icon-container|content|label)\b/;
-function _(e) {
-	if (!e) return;
-	let t = p.test(e), n = t || m.test(e), r = t || h.test(e);
-	if (n || r) return o(n && "aure-button--custom-padding-start", r && "aure-button--custom-padding-end");
-}
-function v(e) {
-	return e ? r(e) && /\baure-button__icon(?:-container)?\b/.test(e.props.className ?? "") ? e : /* @__PURE__ */ l("span", {
+}, m = /\baure-button__(?:icon|icon-container|content|label)\b/;
+function h(e) {
+	return e ? r(e) && /\baure-button__icon(?:-container)?\b/.test(e.props.className ?? "") ? e : /* @__PURE__ */ u("span", {
 		className: "aure-button__icon",
 		children: e
 	}) : null;
 }
-function y(n, i) {
+function g(n, i) {
 	if (i || r(n) && n.type !== t) return n;
 	let a = e.toArray(n).filter((e) => e !== "");
-	return a.length === 0 ? null : a.some((e) => r(e) && g.test(e.props.className ?? "")) ? a.map((e, t) => r(e) ? e : /* @__PURE__ */ l("span", {
+	return a.length === 0 ? null : a.some((e) => r(e) && m.test(e.props.className ?? "")) ? a.map((e, t) => r(e) ? e : /* @__PURE__ */ u("span", {
 		className: "aure-button__label",
 		children: e
-	}, t)) : /* @__PURE__ */ l("span", {
+	}, t)) : /* @__PURE__ */ u("span", {
 		className: "aure-button__label",
 		children: n
 	});
 }
-var b = /^(https?:\/\/|mailto:|tel:|tg:|chrome:|about:|moz-extension:)/i, x = n(function(e, t) {
-	let { leftIcon: n, rightIcon: r, loading: p, variant: m = "primary", size: h = "sm", surfaceStyle: g, className: x, children: S, ...C } = e, { linkComponent: w } = s(), T = !!p || "disabled" in e && !!e.disabled, { className: E, isIcon: D } = f[h], O = _(x), k = o("aure-button text-foreground", "transition-[background,box-shadow,transform,opacity] duration-200", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60", "active:scale-97 active:opacity-80", "disabled:pointer-events-none disabled:grayscale disabled:text-foreground/30", T && "pointer-events-none grayscale text-foreground/30", d[m], E, O, x), A = p ? /* @__PURE__ */ l("span", {
+var _ = /^(https?:\/\/|mailto:|tel:|tg:|chrome:|about:|moz-extension:)/i, v = n(function(e, t) {
+	let { leftIcon: n, rightIcon: r, loading: m, variant: v = "primary", size: y = "sm", surfaceStyle: b, className: x, children: S, ...C } = e, { linkComponent: w } = c(), T = !!m || "disabled" in e && !!e.disabled, { className: E, isIcon: D } = p[y], O = s(x, "aure-button"), k = o("aure-button text-foreground", "transition-[background,box-shadow,transform,opacity] duration-200", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60", "active:scale-97 active:opacity-80", "disabled:pointer-events-none disabled:grayscale disabled:text-foreground/30", T && "pointer-events-none grayscale text-foreground/30", f[v], E, O, x), A = m ? /* @__PURE__ */ u("span", {
 		className: "aure-button__icon",
-		children: /* @__PURE__ */ l(i, { className: "size-4 animate-spin" })
-	}) : /* @__PURE__ */ u(c, { children: [
-		v(n),
-		y(S, D),
-		v(r)
+		children: /* @__PURE__ */ u(i, { className: "size-4 animate-spin" })
+	}) : /* @__PURE__ */ d(l, { children: [
+		h(n),
+		g(S, D),
+		h(r)
 	] });
 	if ("href" in e && e.href) {
 		let { href: e, ...n } = C;
-		return b.test(e) || !w ? /* @__PURE__ */ l("a", {
+		return _.test(e) || !w ? /* @__PURE__ */ u("a", {
 			ref: t,
 			href: e,
-			"data-style": g,
+			"data-style": b,
 			...n,
 			className: k,
 			"aria-disabled": T || void 0,
 			tabIndex: T ? -1 : n.tabIndex,
 			children: A
-		}) : /* @__PURE__ */ l(w, {
+		}) : /* @__PURE__ */ u(w, {
 			href: e,
-			"data-style": g,
+			"data-style": b,
 			...n,
 			className: k,
 			"aria-disabled": T || void 0,
@@ -107,17 +103,17 @@ var b = /^(https?:\/\/|mailto:|tel:|tg:|chrome:|about:|moz-extension:)/i, x = n(
 			children: A
 		});
 	}
-	return /* @__PURE__ */ l(a, {
+	return /* @__PURE__ */ u(a, {
 		ref: t,
-		"data-style": g,
+		"data-style": b,
 		...C,
-		disabled: p || e.disabled,
+		disabled: m || e.disabled,
 		className: k,
-		focusableWhenDisabled: !!p,
+		focusableWhenDisabled: !!m,
 		children: A
 	});
 });
-x.displayName = "Button";
-export { x as Button, x as default };
+v.displayName = "Button";
+export { v as Button, v as default };
 
 //# sourceMappingURL=Button.js.map

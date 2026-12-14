@@ -265,6 +265,7 @@ Rounded status/tag pill using `glass-sm` (except `"ghost"`) and `Typography`.
     - Accent colors: `"cherry"`, `"tangerine"`, `"lime"`, `"ocean"`, `"orchid"`, `"golden"`
   - `size?: "xs" | "sm" | "md" | "lg"` (default `"md"`)
   - `withDot?: boolean` (default `false`) — Renders a colored leading dot.
+  - `leftIcon?: ReactNode`, `rightIcon?: ReactNode` — Leading/trailing icons sized automatically by `size` (`10px`, `12px`, `14px`, `16px` for `xs`, `sm`, `md`, `lg`). Custom horizontal padding utilities (`p-*`, `px-*`, `pl-*`, `ps-*`, `pr-*`, `pe-*`) in `className` automatically disable internal optical edge margins on the corresponding side.
   - `children: ReactNode`
 
 ```tsx
@@ -279,6 +280,7 @@ Single-line input wrapped in `@base-ui/react/field` (`Field.Root`) and `@base-ui
 
 - **Props (`TextInputProps`, extends `InputHTMLAttributes<HTMLInputElement>`)**:
   - `error?: string` — Marks field invalid (`data-invalid:text-destructive`) and renders an error `Typography` below.
+  - `errorClassName?: string` — Custom classes for the error `Typography` (e.g., `text-center`, `text-warning`).
   - `wrapperClassName?: string` — Classes for the `glass-sm` input container.
   - `children?: ReactNode` — Rendered inside the `glass-sm` wrapper after `<BaseInput>` (useful for trailing icons/actions).
   - Forwards `ref` to `<input>`.
@@ -291,6 +293,7 @@ Multi-line textarea wrapped in `@base-ui/react/field` with `glass bg-(--aure-ins
 
 - **Props (`TextAreaProps`, extends `TextareaHTMLAttributes<HTMLTextAreaElement>`)**:
   - `error?: string`
+  - `errorClassName?: string`
   - `wrapperClassName?: string`
   - `children?: ReactNode` — Rendered inside the wrapper after `<textarea>`.
   - Forwards `ref` to `<textarea>`.
@@ -306,6 +309,7 @@ Autocomplete / combobox text input built on `@base-ui/react/combobox` and `@base
   - `onChange: (value: string) => void` (required — **receives `string`, not `ChangeEvent`**)
   - `options: string[]` (required)
   - `error?: string`
+  - `errorClassName?: string`
   - `wrapperClassName?: string`
   - Forwards `ref` to `<input>`.
 

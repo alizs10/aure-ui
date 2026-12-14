@@ -8,13 +8,14 @@ import { Typography } from "./Typography";
 
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     error?: string;
+    errorClassName?: string;
     wrapperClassName?: string;
     surfaceStyle?: UIStyle;
     children?: React.ReactNode;
 }
 
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
-    ({ error, wrapperClassName, surfaceStyle, children, className, ...props }, ref) => {
+    ({ error, errorClassName, wrapperClassName, surfaceStyle, children, className, ...props }, ref) => {
         return (
             <Field.Root
                 invalid={!!error}
@@ -48,7 +49,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
                 <Field.Error match="customError" className="sr-only" />
 
                 {error && (
-                    <Typography variant="xs" className="text-destructive">
+                    <Typography variant="xs" className={cn("text-destructive", errorClassName)}>
                         {error}
                     </Typography>
                 )}

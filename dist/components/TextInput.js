@@ -6,18 +6,18 @@ import { cn as r } from "../lib/cn.js";
 import { Typography as i } from "./Typography.js";
 import { jsx as a, jsxs as o } from "react/jsx-runtime";
 // src/components/TextInput.tsx
-var s = n(({ error: n, wrapperClassName: s, surfaceStyle: c, children: l, className: u, ...d }, f) => /* @__PURE__ */ o(e.Root, {
+var s = n(({ error: n, errorClassName: s, wrapperClassName: c, surfaceStyle: l, children: u, className: d, ...f }, p) => /* @__PURE__ */ o(e.Root, {
 	invalid: !!n,
-	"data-style": c,
+	"data-style": l,
 	className: "flex h-full flex-col gap-y-0.5",
 	children: [
 		/* @__PURE__ */ o("div", {
-			className: r("glass-sm relative h-full flex-1 w-full rounded-3xl overflow-clip", s),
+			className: r("glass-sm relative h-full flex-1 w-full rounded-3xl overflow-clip", c),
 			children: [/* @__PURE__ */ a(t, {
-				ref: f,
-				...d,
-				className: r("w-full h-full bg-transparent px-4 py-2 md:py-2.5", "text-xs md:text-sm lg:text-base text-foreground", "placeholder:text-muted-foreground", "focus:outline-none focus:ring-0", "data-invalid:text-destructive", u)
-			}), l]
+				ref: p,
+				...f,
+				className: r("w-full h-full bg-transparent px-4 py-2 md:py-2.5", "text-xs md:text-sm lg:text-base text-foreground", "placeholder:text-muted-foreground", "focus:outline-none focus:ring-0", "data-invalid:text-destructive", d)
+			}), u]
 		}),
 		/* @__PURE__ */ a(e.Error, {
 			match: "customError",
@@ -25,7 +25,7 @@ var s = n(({ error: n, wrapperClassName: s, surfaceStyle: c, children: l, classN
 		}),
 		n && /* @__PURE__ */ a(i, {
 			variant: "xs",
-			className: "text-destructive",
+			className: r("text-destructive", s),
 			children: n
 		})
 	]

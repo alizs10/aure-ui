@@ -2,6 +2,7 @@ import React, { type InputHTMLAttributes } from "react";
 import type { UIStyle } from "../tokens";
 export interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
     error?: string;
+    errorClassName?: string;
     wrapperClassName?: string;
     surfaceStyle?: UIStyle;
     children?: React.ReactNode;

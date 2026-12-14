@@ -5,6 +5,7 @@ export interface LabelInputProps extends Omit<InputHTMLAttributes<HTMLInputEleme
     onChange: (value: string) => void;
     options: string[];
     error?: string;
+    errorClassName?: string;
     wrapperClassName?: string;
     surfaceStyle?: UIStyle;
 }

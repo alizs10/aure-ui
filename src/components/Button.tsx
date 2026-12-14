@@ -13,6 +13,7 @@ import {
 import { Loader2 } from "lucide-react";
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cn } from "../lib/cn";
+import { getCustomPaddingClasses } from "../lib/padding";
 import { useUIContext } from "../provider/UIProvider";
 import type { UIStyle } from "../tokens";
 
@@ -98,23 +99,8 @@ const sizeConfig: Record<ButtonSize, { className: string; isIcon: boolean }> = {
     lg: { className: "aure-button--lg", isIcon: false },
 };
 
-const CUSTOM_PADDING_ALL_RE = /(?:^|\s)(?:[a-z0-9-]+:)*!?-?p(?:x)?-/;
-const CUSTOM_PADDING_START_RE = /(?:^|\s)(?:[a-z0-9-]+:)*!?-?p[ls]-/;
-const CUSTOM_PADDING_END_RE = /(?:^|\s)(?:[a-z0-9-]+:)*!?-?p[re]-/;
 const AURE_BUTTON_CHILD_RE =
     /\baure-button__(?:icon|icon-container|content|label)\b/;
-
-function getCustomPaddingClasses(className?: string): string | undefined {
-    if (!className) return undefined;
-    const hasAll = CUSTOM_PADDING_ALL_RE.test(className);
-    const hasStart = hasAll || CUSTOM_PADDING_START_RE.test(className);
-    const hasEnd = hasAll || CUSTOM_PADDING_END_RE.test(className);
-    if (!hasStart && !hasEnd) return undefined;
-    return cn(
-        hasStart && "aure-button--custom-padding-start",
-        hasEnd && "aure-button--custom-padding-end"
-    );
-}
 
 function renderButtonIcon(icon: ReactNode): ReactNode {
     if (!icon) return null;
@@ -183,7 +169,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
 
     const isDisabled = !!loading || ("disabled" in props && !!props.disabled);
     const { className: sizeClass, isIcon } = sizeConfig[size];
-    const customPaddingClasses = getCustomPaddingClasses(className);
+    const customPaddingClasses = getCustomPaddingClasses(className, "aure-button");
 
     const classes = cn(
         "aure-button text-foreground",

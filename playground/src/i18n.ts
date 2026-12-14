@@ -98,6 +98,9 @@ export const translations = {
             ocean: "Ocean",
             orchid: "Orchid",
             golden: "Golden",
+            badgeWithIcons: "Featured",
+            badgeVerified: "Verified",
+            badgeNext: "Next",
         },
         inputs: {
             title: "Inputs, Combobox & Pickers",
@@ -108,6 +111,8 @@ export const translations = {
             textInputError: "TextInput (Error state)",
             emailPlaceholder: "Email",
             emailError: "Please enter a valid email address",
+            textInputCustomError: "TextInput (Custom errorClassName)",
+            customErrorMsg: "Centered warning-colored error message",
             labelInput: "LabelInput (Combobox)",
             labelPlaceholder: "Pick or type a tag...",
             labelOptions: [
@@ -318,6 +323,9 @@ export const translations = {
             ocean: "اقیانوسی",
             orchid: "ارکیده",
             golden: "طلایی",
+            badgeWithIcons: "ویژه",
+            badgeVerified: "تأییدشده",
+            badgeNext: "بعدی",
         },
         inputs: {
             title: "ورودی‌ها، کمبوباکس و انتخابگرها",
@@ -328,6 +336,8 @@ export const translations = {
             textInputError: "ورودی متن (حالت خطا)",
             emailPlaceholder: "ایمیل",
             emailError: "لطفاً یک نشانی ایمیل معتبر وارد کنید",
+            textInputCustomError: "ورودی متن (errorClassName سفارشی)",
+            customErrorMsg: "پیام خطای وسط‌چین با رنگ هشدار",
             labelInput: "ورودی برچسب (Combobox)",
             labelPlaceholder: "یک برچسب انتخاب یا تایپ کنید...",
             labelOptions: [

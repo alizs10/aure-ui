@@ -1,5 +1,6 @@
-import React, { type HTMLAttributes } from "react";
+import React, { isValidElement, type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "../lib/cn";
+import { getCustomPaddingClasses } from "../lib/padding";
 import type { UIStyle } from "../tokens";
 import { Typography } from "./Typography";
 
@@ -23,28 +24,30 @@ export interface BadgeProps extends HTMLAttributes<HTMLDivElement> {
     variant?: BadgeVariant;
     size?: BadgeSize;
     withDot?: boolean;
+    leftIcon?: ReactNode;
+    rightIcon?: ReactNode;
     surfaceStyle?: UIStyle;
     children: React.ReactNode;
 }
 
 const SIZE_CONFIG = {
     xs: {
-        container: "h-[18px] px-[6px] gap-[4px]",
+        container: "aure-badge--xs",
         dot: "size-[4px]",
         typography: "10" as const,
     },
     sm: {
-        container: "h-[20px] px-[8px] gap-[4px]",
+        container: "aure-badge--sm",
         dot: "size-[6px]",
         typography: "11" as const,
     },
     md: {
-        container: "h-[24px] px-[10px] gap-[6px]",
+        container: "aure-badge--md",
         dot: "size-[6px]",
         typography: "12" as const,
     },
     lg: {
-        container: "h-[28px] px-[12px] gap-[6px]",
+        container: "aure-badge--lg",
         dot: "size-[8px]",
         typography: "13" as const,
     },
@@ -88,6 +91,17 @@ const DOT_CLASSES: Record<BadgeVariant, string> = {
     golden: "bg-golden",
 };
 
+function renderBadgeIcon(icon: ReactNode): ReactNode {
+    if (!icon) return null;
+    if (
+        isValidElement<{ className?: string }>(icon) &&
+        /\baure-badge__icon\b/.test(icon.props.className ?? "")
+    ) {
+        return icon;
+    }
+    return <span className="aure-badge__icon">{icon}</span>;
+}
+
 export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
     (
         {
@@ -95,6 +109,8 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
             variant = "default",
             size = "md",
             withDot = false,
+            leftIcon,
+            rightIcon,
             surfaceStyle,
             children,
             ...props
@@ -102,36 +118,43 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
         ref
     ) => {
         const config = SIZE_CONFIG[size];
+        const customPaddingClasses = getCustomPaddingClasses(className, "aure-badge");
 
         return (
             <div
                 ref={ref}
                 data-style={surfaceStyle}
                 className={cn(
-                    "inline-flex items-center justify-center rounded-full select-none transition-colors",
+                    "aure-badge transition-colors",
                     config.container,
                     VARIANT_CLASSES[variant],
+                    customPaddingClasses,
                     className
                 )}
                 {...props}
             >
                 {withDot && (
                     <span
+                        aria-hidden="true"
                         className={cn(
-                            "rounded-full shrink-0",
+                            "aure-badge__icon rounded-full shrink-0",
                             config.dot,
                             DOT_CLASSES[variant]
                         )}
                     />
                 )}
 
+                {renderBadgeIcon(leftIcon)}
+
                 <Typography
                     variant={config.typography}
                     weight="medium"
-                    className="leading-none tracking-wide whitespace-nowrap"
+                    className="aure-badge__label leading-none tracking-wide whitespace-nowrap"
                 >
                     {children}
                 </Typography>
+
+                {renderBadgeIcon(rightIcon)}
             </div>
         );
     }

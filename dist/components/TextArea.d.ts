@@ -2,6 +2,7 @@ import React, { type TextareaHTMLAttributes } from "react";
 import type { UIStyle } from "../tokens";
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     error?: string;
+    errorClassName?: string;
     wrapperClassName?: string;
     surfaceStyle?: UIStyle;
     children?: React.ReactNode;
