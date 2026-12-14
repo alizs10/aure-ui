@@ -128,9 +128,9 @@ export function Dropdown<T extends string | number>({
                             border-none
                             flex
                             flex-col
-                            data-starting-style:scale-95
+                            data-starting-style:scale-0 data-ending-style:scale-0
                             data-open:scale-100
-                            transition-transform duration-150 origin-(--transform-origin)
+                            transition-transform duration-200 origin-(--transform-origin)
                         "
                     >
                         {options.map((option) => (

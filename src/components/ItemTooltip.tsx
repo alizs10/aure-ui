@@ -62,7 +62,7 @@ export function ItemTooltip({
                     <Tooltip.Popup
                         data-style={surfaceStyle}
                         className="rounded-2xl glass-sm glass-overlay px-4 py-2 flex flex-col z-9999
-                        data-closed:scale-95
+                        data-closed:scale-0
                         data-open:scale-100
                         transition-transform duration-200 origin-(--transform-origin)"
                     >

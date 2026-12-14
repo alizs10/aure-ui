@@ -15,7 +15,7 @@ function i({ trigger: i, children: a, open: o, side: s = "bottom", align: c = "e
 			style: { zIndex: 9999 },
 			children: /* @__PURE__ */ r(e.Popup, {
 				"data-style": u,
-				className: t("relative rounded-3xl glass-overlay", "data-starting-style:scale-95", "data-open:scale-100 border-none", "transition-transform duration-150 origin-(--transform-origin)", d),
+				className: t("relative rounded-3xl glass-overlay", "data-starting-style:scale-0 data-ending-style:scale-0", "data-open:scale-100 border-none", "transition-transform duration-200 origin-(--transform-origin)", d),
 				children: [/* @__PURE__ */ n("div", {
 					"aria-hidden": "true",
 					className: "glass absolute inset-0 -z-10 rounded-[inherit] pointer-events-none"

@@ -87,7 +87,7 @@ export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
                                     className={cn(
                                         "rounded-3xl glass glass-overlay p-1",
                                         "w-(--anchor-width) min-w-40",
-                                        "data-starting-style:scale-95",
+                                        "data-starting-style:scale-0 data-ending-style:scale-0",
                                         "data-open:scale-100 border-none",
                                         "transition-transform duration-200 origin-(--transform-origin)"
                                     )}

@@ -51,9 +51,9 @@ export function Popup({
                         data-style={surfaceStyle}
                         className={cn(
                             "relative rounded-3xl glass-overlay",
-                            "data-starting-style:scale-95",
+                            "data-starting-style:scale-0 data-ending-style:scale-0",
                             "data-open:scale-100 border-none",
-                            "transition-transform duration-150 origin-(--transform-origin)",
+                            "transition-transform duration-200 origin-(--transform-origin)",
                             className
                         )}
                     >

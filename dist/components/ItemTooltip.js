@@ -27,7 +27,7 @@ function o({ title: o, subtitle: s, subtitleLength: c = 100, children: l, surfac
 		style: { zIndex: 9999 },
 		children: /* @__PURE__ */ i(e.Popup, {
 			"data-style": u,
-			className: "rounded-2xl glass-sm glass-overlay px-4 py-2 flex flex-col z-9999\n                        data-closed:scale-95\n                        data-open:scale-100\n                        transition-transform duration-200 origin-(--transform-origin)",
+			className: "rounded-2xl glass-sm glass-overlay px-4 py-2 flex flex-col z-9999\n                        data-closed:scale-0\n                        data-open:scale-100\n                        transition-transform duration-200 origin-(--transform-origin)",
 			children: [/* @__PURE__ */ r(n, {
 				className: "text-nowrap",
 				variant: "12-12-16",
