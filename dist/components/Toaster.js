@@ -42,13 +42,13 @@ function d({ surfaceStyle: d } = {}) {
 		"aria-live": "polite",
 		"aria-label": "Notifications",
 		"data-style": d,
-		className: "fixed inset-0 isolate overflow-x-clip mx-auto z-9999 flex flex-col gap-2 pointer-events-none px-5 py-4 items-end",
+		className: "fixed inset-0 overflow-x-clip mx-auto z-9999 flex flex-col gap-2 pointer-events-none px-5 py-4 items-end",
 		children: f.map((e) => /* @__PURE__ */ o("div", {
 			className: `absolute bottom-4 right-4 ${u(e.status)}`,
 			style: {
 				transform: l(e.status),
 				animation: c(e.status),
-				willChange: "transform, opacity"
+				willChange: "transform"
 			},
 			children: /* @__PURE__ */ s("div", {
 				className: "glass-sm glass-overlay flex items-center gap-2 rounded-3xl px-4 min-h-12 text-foreground pointer-events-auto w-fit max-w-[calc(100vw-2.5rem)] transition-opacity duration-300",

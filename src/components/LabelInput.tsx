@@ -87,9 +87,9 @@ export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
                                     className={cn(
                                         "rounded-3xl glass glass-overlay p-1",
                                         "w-(--anchor-width) min-w-40",
-                                        "data-starting-style:opacity-0 data-starting-style:scale-95",
-                                        "data-open:opacity-100 data-open:scale-100 border-none",
-                                        "transition-[opacity,transform] duration-200 origin-(--transform-origin)"
+                                        "data-starting-style:scale-95",
+                                        "data-open:scale-100 border-none",
+                                        "transition-transform duration-200 origin-(--transform-origin)"
                                     )}
                                 >
                                     <Combobox.List className="flex flex-col w-full max-h-48 overflow-y-auto scrollbar-hide space-y-0.5">

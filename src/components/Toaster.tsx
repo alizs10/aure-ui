@@ -71,7 +71,7 @@ export function Toaster({ surfaceStyle }: ToasterProps = {}) {
             aria-live="polite"
             aria-label="Notifications"
             data-style={surfaceStyle}
-            className="fixed inset-0 isolate overflow-x-clip mx-auto z-9999 flex flex-col gap-2 pointer-events-none px-5 py-4 items-end"
+            className="fixed inset-0 overflow-x-clip mx-auto z-9999 flex flex-col gap-2 pointer-events-none px-5 py-4 items-end"
         >
             {toasts.map((t) => (
                 <div
@@ -80,7 +80,7 @@ export function Toaster({ surfaceStyle }: ToasterProps = {}) {
                     style={{
                         transform: getTransform(t.status),
                         animation: getAnimation(t.status),
-                        willChange: "transform, opacity",
+                        willChange: "transform",
                     }}
                 >
                     <div className="glass-sm glass-overlay flex items-center gap-2 rounded-3xl px-4 min-h-12 text-foreground pointer-events-auto w-fit max-w-[calc(100vw-2.5rem)] transition-opacity duration-300">
