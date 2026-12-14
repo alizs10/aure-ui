@@ -697,7 +697,23 @@
    - Translucent blur + full perimeter glass rim with corner sweeps
    ========================================== */
 
-:root {
+:root,
+[data-style="glass"] {
+    --card: hsl(0 0% 100%);
+    --popover: hsl(0 0% 100%);
+
+    --primary: var(--app-primary);
+    --primary-foreground: var(--app-primary-foreground);
+    --ring: var(--app-primary);
+
+    --accent-default: hsl(var(--accent-default-light));
+    --accent-cherry: hsl(var(--accent-cherry-light));
+    --accent-tangerine: hsl(var(--accent-tangerine-light));
+    --accent-lime: hsl(var(--accent-lime-light));
+    --accent-ocean: hsl(var(--accent-ocean-light));
+    --accent-orchid: hsl(var(--accent-orchid-light));
+    --accent-golden: hsl(var(--accent-golden-light));
+
     --glass-blur: 12px;
     --glass-blur-sm: 8px;
     --glass-saturation: 180%;
@@ -756,12 +772,31 @@
     --aure-modal-backdrop-filter: var(--glass-backdrop-filter-overlay);
 }
 
-.dark {
+.dark,
+.dark[data-style="glass"],
+[data-style="glass"] .dark,
+.dark [data-style="glass"] {
+    --card: hsl(0 0% 4.5%);
+    --popover: hsl(0 0% 4.5%);
+
+    --primary: var(--app-primary-dark);
+    --primary-foreground: var(--app-primary-foreground-dark);
+    --ring: var(--app-primary-dark);
+
+    --accent-default: hsl(var(--accent-default-dark));
+    --accent-cherry: hsl(var(--accent-cherry-dark));
+    --accent-tangerine: hsl(var(--accent-tangerine-dark));
+    --accent-lime: hsl(var(--accent-lime-dark));
+    --accent-ocean: hsl(var(--accent-ocean-dark));
+    --accent-orchid: hsl(var(--accent-orchid-dark));
+    --accent-golden: hsl(var(--accent-golden-dark));
+
     /* Subtle frosted lift for sleek contrast in dark theme */
     --glass-background: rgba(255, 255, 255, 0.08);
     --glass-background-sm: rgba(255, 255, 255, 0.08);
 
     /* Surface & component semantic tokens (Glass Dark) */
+    --aure-inset-background: var(--glass-background);
     --aure-thumb-background: color-mix(in srgb, var(--background) 55%, transparent);
 
     --aure-btn-primary-hover: color-mix(in srgb, var(--primary) 30%, transparent);
@@ -799,7 +834,22 @@
     --aure-slider-tick: color-mix(in srgb, var(--foreground) 25%, transparent);
     --aure-slider-thumb-border: color-mix(in srgb, var(--border) 60%, transparent);
     --aure-skeleton-shimmer: rgba(255, 255, 255, 0.1);
+    --aure-circular-track: color-mix(in srgb, var(--secondary-foreground) 30%, transparent);
     --aure-modal-backdrop: color-mix(in srgb, var(--background) 30%, transparent);
+    --aure-modal-backdrop-filter: var(--glass-backdrop-filter-overlay);
+}
+
+[data-style="glass"] [data-accent] {
+    --primary: var(--app-primary);
+    --primary-foreground: var(--app-primary-foreground);
+    --ring: var(--app-primary);
+}
+
+[data-style="glass"] .dark [data-accent],
+.dark [data-style="glass"] [data-accent] {
+    --primary: var(--app-primary-dark);
+    --primary-foreground: var(--app-primary-foreground-dark);
+    --ring: var(--app-primary-dark);
 }
 
 /* ==========================================
@@ -881,7 +931,8 @@
 }
 
 .dark[data-style="solid"],
-[data-style="solid"] .dark {
+[data-style="solid"] .dark,
+.dark [data-style="solid"] {
     --card: hsl(0 0% 11.5%);
     --popover: hsl(0 0% 13.5%);
 

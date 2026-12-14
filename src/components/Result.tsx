@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 import { Skeleton } from "./Skeleton";
 import { Typography } from "./Typography";
 
@@ -19,6 +20,8 @@ export interface ResultProps
     loading?: boolean;
     /** Optional action buttons or extra content rendered below the description. */
     children?: ReactNode;
+    /** Optional per-component surface style override ("glass" | "solid"). */
+    surfaceStyle?: UIStyle;
 }
 
 const iconContainerVariants: Record<ResultVariant, string> = {
@@ -35,6 +38,7 @@ export function Result({
     description,
     loading = false,
     children,
+    surfaceStyle,
     className,
     ...props
 }: ResultProps) {
@@ -44,6 +48,7 @@ export function Result({
                 role="status"
                 aria-busy="true"
                 aria-label="Loading"
+                data-style={surfaceStyle}
                 className={cn(
                     "glass rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center gap-3",
                     className
@@ -62,6 +67,7 @@ export function Result({
 
     return (
         <div
+            data-style={surfaceStyle}
             className={cn(
                 "glass rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center gap-3",
                 className

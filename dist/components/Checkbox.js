@@ -19,38 +19,39 @@ var o = {
 		iconClass: "size-6"
 	}
 };
-function s({ checked: s, onChange: c, className: l, size: u = "lg", disabled: d, "aria-label": f }) {
-	let p = o[u], [m, h] = t("idle"), [g, _] = t(s);
-	s !== g && (_(s), h(s ? "enter" : "exit")), e(() => {
-		if (m !== "exit") return;
+function s({ checked: s, onChange: c, className: l, size: u = "lg", disabled: d, surfaceStyle: f, "aria-label": p }) {
+	let m = o[u], [h, g] = t("idle"), [_, v] = t(s);
+	s !== _ && (v(s), g(s ? "enter" : "exit")), e(() => {
+		if (h !== "exit") return;
 		if (typeof window < "u" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-			h("idle");
+			g("idle");
 			return;
 		}
 		let e = window.setTimeout(() => {
-			h("idle");
+			g("idle");
 		}, 160);
 		return () => window.clearTimeout(e);
-	}, [m]);
-	let v = s || m === "exit";
+	}, [h]);
+	let y = s || h === "exit";
 	return /* @__PURE__ */ a(r, {
 		type: "button",
 		role: "checkbox",
 		"aria-checked": s,
-		"aria-label": f,
+		"aria-label": p,
 		disabled: d,
+		surfaceStyle: f,
 		className: i("overflow-clip", l),
 		variant: "success",
 		onClick: (e) => {
 			e.stopPropagation(), c();
 		},
-		size: p.buttonSize,
-		children: v ? /* @__PURE__ */ a("span", {
+		size: m.buttonSize,
+		children: y ? /* @__PURE__ */ a("span", {
 			onAnimationEnd: () => {
-				m === "exit" && h("idle");
+				h === "exit" && g("idle");
 			},
-			className: i("inline-flex", m === "enter" && "aure-checkbox-icon", m === "exit" && "aure-checkbox-icon-exit"),
-			children: /* @__PURE__ */ a(n, { className: i("text-success", p.iconClass) })
+			className: i("inline-flex", h === "enter" && "aure-checkbox-icon", h === "exit" && "aure-checkbox-icon-exit"),
+			children: /* @__PURE__ */ a(n, { className: i("text-success", m.iconClass) })
 		}, "checked") : null
 	});
 }

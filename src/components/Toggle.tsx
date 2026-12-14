@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useRef, useState, type ReactNode } from "react";
 import { Switch } from "@base-ui/react/switch";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 
 export type ToggleSize = "sm" | "md" | "lg";
 
@@ -14,6 +15,7 @@ export interface ToggleProps {
     size?: ToggleSize;
     leftLabel?: ReactNode;
     rightLabel?: ReactNode;
+    surfaceStyle?: UIStyle;
     className?: string;
 }
 
@@ -48,6 +50,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
             size = "md",
             leftLabel,
             rightLabel,
+            surfaceStyle,
             className,
         },
         ref
@@ -133,6 +136,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
 
         return (
             <div
+                data-style={surfaceStyle}
                 className={cn(
                     "inline-flex justify-between items-center gap-3",
                     disabled && "opacity-50"
@@ -190,7 +194,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
                         className={cn(
                             "absolute top-1/2 left-0.5 -translate-y-1/2 rounded-full z-10",
                             isGrabbing
-                                ? "glass bg-(--aure-thumb-background)! shadow-md"
+                                ? "glass shadow-md"
                                 : "bg-(--aure-toggle-thumb) shadow-sm",
                             dragX !== null
                                 ? "transition-[background-color] duration-150"

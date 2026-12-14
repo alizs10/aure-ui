@@ -4,8 +4,9 @@ import { Typography as t } from "../Typography.js";
 import { Button as n } from "../Button.js";
 import { jsx as r, jsxs as i } from "react/jsx-runtime";
 // src/components/modal/ModalHeader.tsx
-function a({ onClose: a, title: o, hideClose: s }) {
+function a({ onClose: a, title: o, hideClose: s, surfaceStyle: c }) {
 	return /* @__PURE__ */ i("div", {
+		"data-style": c,
 		className: "relative flex-center-between",
 		children: [/* @__PURE__ */ r(t, {
 			as: "h4",

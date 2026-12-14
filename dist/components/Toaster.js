@@ -33,16 +33,17 @@ function u(e) {
 		default: return "z-10";
 	}
 }
-function d() {
-	let d = r(), [f, p] = t(!1);
+function d({ surfaceStyle: d } = {}) {
+	let f = r(), [p, m] = t(!1);
 	return e(() => {
-		p(!0);
-	}, []), !f || typeof document > "u" || d.length === 0 ? null : n(/* @__PURE__ */ o("div", {
+		m(!0);
+	}, []), !p || typeof document > "u" || f.length === 0 ? null : n(/* @__PURE__ */ o("div", {
 		role: "region",
 		"aria-live": "polite",
 		"aria-label": "Notifications",
+		"data-style": d,
 		className: "fixed inset-0 isolate overflow-x-clip mx-auto z-9999 flex flex-col gap-2 pointer-events-none px-5 py-4 items-end",
-		children: d.map((e) => /* @__PURE__ */ o("div", {
+		children: f.map((e) => /* @__PURE__ */ o("div", {
 			className: `absolute bottom-4 right-4 ${u(e.status)}`,
 			style: {
 				transform: l(e.status),

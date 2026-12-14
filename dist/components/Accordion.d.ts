@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { UIStyle } from "../tokens";
 export interface AccordionProps<T = string> {
     value?: T[];
     defaultValue?: T[];
@@ -7,17 +8,19 @@ export interface AccordionProps<T = string> {
     disabled?: boolean;
     keepMounted?: boolean;
     hiddenUntilFound?: boolean;
+    surfaceStyle?: UIStyle;
     className?: string;
     children: ReactNode;
 }
-export declare function Accordion<T = string>({ value, defaultValue, onValueChange, multiple, disabled, keepMounted, hiddenUntilFound, className, children, }: AccordionProps<T>): import("react").JSX.Element;
+export declare function Accordion<T = string>({ value, defaultValue, onValueChange, multiple, disabled, keepMounted, hiddenUntilFound, surfaceStyle, className, children, }: AccordionProps<T>): import("react").JSX.Element;
 export interface AccordionItemProps<T = string> {
     value: T;
     disabled?: boolean;
+    surfaceStyle?: UIStyle;
     className?: string;
     children: ReactNode;
 }
-export declare function AccordionItem<T = string>({ value, disabled, className, children, }: AccordionItemProps<T>): import("react").JSX.Element;
+export declare function AccordionItem<T = string>({ value, disabled, surfaceStyle, className, children, }: AccordionItemProps<T>): import("react").JSX.Element;
 export interface AccordionTriggerProps {
     children: ReactNode;
     hideIcon?: boolean;

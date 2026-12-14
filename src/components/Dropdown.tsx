@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Select } from "@base-ui/react/select";
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 import { Button } from "./Button";
 import { Typography, type TypographyVariant } from "./Typography";
 
@@ -27,6 +28,7 @@ export interface DropdownProps<T extends string | number> {
     sideOffset?: number;
     title?: string;
     disabled?: boolean;
+    surfaceStyle?: UIStyle;
 }
 
 export function Dropdown<T extends string | number>({
@@ -44,6 +46,7 @@ export function Dropdown<T extends string | number>({
     sideOffset = 4,
     title,
     disabled = false,
+    surfaceStyle,
 }: DropdownProps<T>) {
     const selectedOption = options.find(
         (opt) => String(opt.value) === String(value)
@@ -75,6 +78,7 @@ export function Dropdown<T extends string | number>({
                         variant={triggerVariant}
                         size={hideLabel ? "icon-sm" : "sm"}
                         disabled={disabled}
+                        surfaceStyle={surfaceStyle}
                         className={cn("active:scale-100!", triggerClassName)}
                         rightIcon={
                             !icon ? (
@@ -109,6 +113,7 @@ export function Dropdown<T extends string | number>({
                     style={{ zIndex: 9999 }}
                 >
                     <Select.Popup
+                        data-style={surfaceStyle}
                         className="
                             w-fit
                             min-w-30

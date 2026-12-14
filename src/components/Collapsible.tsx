@@ -4,12 +4,14 @@ import type { ReactNode } from "react";
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 
 export interface CollapsibleProps {
     open?: boolean;
     defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
     disabled?: boolean;
+    surfaceStyle?: UIStyle;
     className?: string;
     children: ReactNode;
 }
@@ -19,11 +21,13 @@ export function Collapsible({
     defaultOpen,
     onOpenChange,
     disabled = false,
+    surfaceStyle,
     className,
     children,
 }: CollapsibleProps) {
     return (
         <BaseCollapsible.Root
+            data-style={surfaceStyle}
             open={open}
             defaultOpen={defaultOpen}
             onOpenChange={(nextOpen) => onOpenChange?.(nextOpen)}

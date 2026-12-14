@@ -3,16 +3,18 @@
 import { XIcon } from "lucide-react";
 import { Typography } from "../Typography";
 import { Button } from "../Button";
+import type { UIStyle } from "../../tokens";
 
 export interface ModalHeaderProps {
     title: string;
     onClose: () => void;
     hideClose?: boolean;
+    surfaceStyle?: UIStyle;
 }
 
-export function ModalHeader({ onClose, title, hideClose }: ModalHeaderProps) {
+export function ModalHeader({ onClose, title, hideClose, surfaceStyle }: ModalHeaderProps) {
     return (
-        <div className="relative flex-center-between">
+        <div data-style={surfaceStyle} className="relative flex-center-between">
             <Typography as="h4" variant="lg">
                 {title}
             </Typography>

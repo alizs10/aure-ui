@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CheckIcon } from "lucide-react";
 import { Button } from "./Button";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 
 export type CheckboxSize = "sm" | "md" | "lg";
 type CheckboxAnimState = "idle" | "enter" | "exit";
@@ -14,6 +15,7 @@ export interface CheckboxProps {
     className?: string;
     size?: CheckboxSize;
     disabled?: boolean;
+    surfaceStyle?: UIStyle;
     "aria-label"?: string;
 }
 
@@ -41,6 +43,7 @@ export function Checkbox({
     className,
     size = "lg",
     disabled,
+    surfaceStyle,
     "aria-label": ariaLabel,
 }: CheckboxProps) {
     const config = SIZE_CONFIG[size];
@@ -76,6 +79,7 @@ export function Checkbox({
             aria-checked={checked}
             aria-label={ariaLabel}
             disabled={disabled}
+            surfaceStyle={surfaceStyle}
             className={cn("overflow-clip", className)}
             variant="success"
             onClick={(e) => {

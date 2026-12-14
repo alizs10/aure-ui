@@ -41,22 +41,23 @@ function a(e) {
 		t < n.length && e && (r[n[t]] = `${e}px`);
 	}), r;
 }
-function o({ variant: o = "md", weight: s, as: c, className: l, style: u, children: d, ...f }) {
-	let p = a(n[o] ?? o), m = s ?? (i[o] || "normal"), h = [
+function o({ variant: o = "md", weight: s, as: c, surfaceStyle: l, className: u, style: d, children: f, ...p }) {
+	let m = a(n[o] ?? o), h = s ?? (i[o] || "normal"), g = [
 		"md",
 		"lg",
 		"xl",
 		"2xl",
 		"3xl"
 	].includes(o);
-	return /* @__PURE__ */ t(c ?? (h ? "p" : "span"), {
-		...f,
-		className: e("responsive-text", r[m], l),
+	return /* @__PURE__ */ t(c ?? (g ? "p" : "span"), {
+		"data-style": l,
+		...p,
+		className: e("responsive-text", r[h], u),
 		style: {
-			...p,
-			...u
+			...m,
+			...d
 		},
-		children: d
+		children: f
 	});
 }
 export { o as Typography, o as default };

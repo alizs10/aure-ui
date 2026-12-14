@@ -4,14 +4,15 @@ import { ChevronDownIcon as t } from "lucide-react";
 import { cn as n } from "../lib/cn.js";
 import { jsx as r, jsxs as i } from "react/jsx-runtime";
 // src/components/Collapsible.tsx
-function a({ open: t, defaultOpen: i, onOpenChange: a, disabled: o = !1, className: s, children: c }) {
+function a({ open: t, defaultOpen: i, onOpenChange: a, disabled: o = !1, surfaceStyle: s, className: c, children: l }) {
 	return /* @__PURE__ */ r(e.Root, {
+		"data-style": s,
 		open: t,
 		defaultOpen: i,
 		onOpenChange: (e) => a?.(e),
 		disabled: o,
-		className: n("w-full", s),
-		children: c
+		className: n("w-full", c),
+		children: l
 	});
 }
 function o({ children: a, hideIcon: o = !1, icon: s, className: c }) {

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 
 export interface AccordionProps<T = string> {
     value?: T[];
@@ -13,6 +14,7 @@ export interface AccordionProps<T = string> {
     disabled?: boolean;
     keepMounted?: boolean;
     hiddenUntilFound?: boolean;
+    surfaceStyle?: UIStyle;
     className?: string;
     children: ReactNode;
 }
@@ -25,11 +27,13 @@ export function Accordion<T = string>({
     disabled = false,
     keepMounted,
     hiddenUntilFound,
+    surfaceStyle,
     className,
     children,
 }: AccordionProps<T>) {
     return (
         <BaseAccordion.Root<T>
+            data-style={surfaceStyle}
             value={value}
             defaultValue={defaultValue}
             onValueChange={(nextValue) => onValueChange?.(nextValue)}
@@ -47,6 +51,7 @@ export function Accordion<T = string>({
 export interface AccordionItemProps<T = string> {
     value: T;
     disabled?: boolean;
+    surfaceStyle?: UIStyle;
     className?: string;
     children: ReactNode;
 }
@@ -54,11 +59,13 @@ export interface AccordionItemProps<T = string> {
 export function AccordionItem<T = string>({
     value,
     disabled,
+    surfaceStyle,
     className,
     children,
 }: AccordionItemProps<T>) {
     return (
         <BaseAccordion.Item
+            data-style={surfaceStyle}
             value={value}
             disabled={disabled}
             className={cn("rounded-3xl glass overflow-hidden", className)}

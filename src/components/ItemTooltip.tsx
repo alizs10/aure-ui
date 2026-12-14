@@ -9,12 +9,14 @@ import {
     type ReactElement,
 } from "react";
 import { Typography } from "./Typography";
+import type { UIStyle } from "../tokens";
 
 export interface ItemTooltipProps {
     title: string;
     subtitle?: string;
     subtitleLength?: number;
     children: ReactElement;
+    surfaceStyle?: UIStyle;
     onClick?: MouseEventHandler<HTMLElement>;
 }
 
@@ -33,6 +35,7 @@ export function ItemTooltip({
     subtitle,
     subtitleLength = 100,
     children,
+    surfaceStyle,
     onClick,
 }: ItemTooltipProps) {
     return (
@@ -57,6 +60,7 @@ export function ItemTooltip({
             <Tooltip.Portal>
                 <Tooltip.Positioner side="bottom" sideOffset={8} style={{ zIndex: 9999 }}>
                     <Tooltip.Popup
+                        data-style={surfaceStyle}
                         className="rounded-2xl glass-sm glass-overlay px-4 py-2 flex flex-col z-9999
                         data-closed:opacity-0 data-closed:scale-95
                         data-open:opacity-100 data-open:scale-100

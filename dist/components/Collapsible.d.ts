@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
+import type { UIStyle } from "../tokens";
 export interface CollapsibleProps {
     open?: boolean;
     defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
     disabled?: boolean;
+    surfaceStyle?: UIStyle;
     className?: string;
     children: ReactNode;
 }
-export declare function Collapsible({ open, defaultOpen, onOpenChange, disabled, className, children, }: CollapsibleProps): import("react").JSX.Element;
+export declare function Collapsible({ open, defaultOpen, onOpenChange, disabled, surfaceStyle, className, children, }: CollapsibleProps): import("react").JSX.Element;
 export interface CollapsibleTriggerProps {
     children: ReactNode;
     hideIcon?: boolean;

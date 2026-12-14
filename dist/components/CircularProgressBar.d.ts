@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import type { UIStyle } from "../tokens";
 export interface CircularProgressSegment {
     value: number;
     color?: string;
@@ -24,8 +25,9 @@ export interface CircularProgressBarProps {
     trackClassName?: string;
     trackStrokeWidth?: number;
     children?: ReactNode;
+    surfaceStyle?: UIStyle;
     className?: string;
 }
-export declare function CircularProgressBar({ value, fillColor, fillClassName, segments, total, size, strokeWidth, gap, rounded, showTrack, trackDashed, trackDashArray, trackColor, trackClassName, trackStrokeWidth, children, className, }: CircularProgressBarProps): import("react").JSX.Element;
+export declare function CircularProgressBar({ value, fillColor, fillClassName, segments, total, size, strokeWidth, gap, rounded, showTrack, trackDashed, trackDashArray, trackColor, trackClassName, trackStrokeWidth, children, surfaceStyle, className, }: CircularProgressBarProps): import("react").JSX.Element;
 export default CircularProgressBar;
 //# sourceMappingURL=CircularProgressBar.d.ts.map

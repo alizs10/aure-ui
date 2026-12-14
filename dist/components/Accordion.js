@@ -4,8 +4,9 @@ import { ChevronDownIcon as t } from "lucide-react";
 import { cn as n } from "../lib/cn.js";
 import { jsx as r, jsxs as i } from "react/jsx-runtime";
 // src/components/Accordion.tsx
-function a({ value: t, defaultValue: i, onValueChange: a, multiple: o = !1, disabled: s = !1, keepMounted: c, hiddenUntilFound: l, className: u, children: d }) {
+function a({ value: t, defaultValue: i, onValueChange: a, multiple: o = !1, disabled: s = !1, keepMounted: c, hiddenUntilFound: l, surfaceStyle: u, className: d, children: f }) {
 	return /* @__PURE__ */ r(e.Root, {
+		"data-style": u,
 		value: t,
 		defaultValue: i,
 		onValueChange: (e) => a?.(e),
@@ -13,16 +14,17 @@ function a({ value: t, defaultValue: i, onValueChange: a, multiple: o = !1, disa
 		disabled: s,
 		keepMounted: c,
 		hiddenUntilFound: l,
-		className: n("flex flex-col gap-2 w-full", u),
-		children: d
+		className: n("flex flex-col gap-2 w-full", d),
+		children: f
 	});
 }
-function o({ value: t, disabled: i, className: a, children: o }) {
+function o({ value: t, disabled: i, surfaceStyle: a, className: o, children: s }) {
 	return /* @__PURE__ */ r(e.Item, {
+		"data-style": a,
 		value: t,
 		disabled: i,
-		className: n("rounded-3xl glass overflow-hidden", a),
-		children: o
+		className: n("rounded-3xl glass overflow-hidden", o),
+		children: s
 	});
 }
 function s({ children: a, hideIcon: o = !1, icon: s, className: c }) {

@@ -50,17 +50,18 @@ var a = {
 	ocean: "bg-ocean",
 	orchid: "bg-orchid",
 	golden: "bg-golden"
-}, l = e.forwardRef(({ className: e, variant: o = "default", size: l = "md", withDot: u = !1, children: d, ...f }, p) => {
-	let m = a[l];
+}, l = e.forwardRef(({ className: e, variant: o = "default", size: l = "md", withDot: u = !1, surfaceStyle: d, children: f, ...p }, m) => {
+	let h = a[l];
 	return /* @__PURE__ */ i("div", {
-		ref: p,
-		className: t("inline-flex items-center justify-center rounded-full select-none transition-colors", m.container, s[o], e),
-		...f,
-		children: [u && /* @__PURE__ */ r("span", { className: t("rounded-full shrink-0", m.dot, c[o]) }), /* @__PURE__ */ r(n, {
-			variant: m.typography,
+		ref: m,
+		"data-style": d,
+		className: t("inline-flex items-center justify-center rounded-full select-none transition-colors", h.container, s[o], e),
+		...p,
+		children: [u && /* @__PURE__ */ r("span", { className: t("rounded-full shrink-0", h.dot, c[o]) }), /* @__PURE__ */ r(n, {
+			variant: h.typography,
 			weight: "medium",
 			className: "leading-none tracking-wide whitespace-nowrap",
-			children: d
+			children: f
 		})]
 	});
 });

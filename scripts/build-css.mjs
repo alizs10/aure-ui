@@ -14,7 +14,7 @@ const toaster = readStyle("toaster.css");
 // Unscope [data-style="solid"] selectors so dist/solid.css works standalone on :root/.dark
 const solidStandalone = solid
     .replace(/:root\[data-style="solid"\],\s*\n?\s*\[data-style="solid"\]/g, ":root")
-    .replace(/\.dark\[data-style="solid"\],\s*\n?\s*\[data-style="solid"\] \.dark/g, ".dark")
+    .replace(/\.dark\[data-style="solid"\],\s*\n?\s*\[data-style="solid"\] \.dark,\s*\n?\s*\.dark \[data-style="solid"\]/g, ".dark")
     .replace(/\[data-style="solid"\]\s+/g, "");
 
 const joinBundle = (...parts) => `@source ".";\n\n${parts.join("\n\n")}\n`;

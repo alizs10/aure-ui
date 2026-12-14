@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useToasts, type ToastStatus } from "../toast/toastStore";
+import type { UIStyle } from "../tokens";
 import { Button } from "./Button";
 import { Typography } from "./Typography";
 
@@ -48,7 +49,11 @@ function getZIndex(status: ToastStatus) {
     }
 }
 
-export function Toaster() {
+export interface ToasterProps {
+    surfaceStyle?: UIStyle;
+}
+
+export function Toaster({ surfaceStyle }: ToasterProps = {}) {
     const toasts = useToasts();
     const [mounted, setMounted] = useState(false);
 
@@ -65,6 +70,7 @@ export function Toaster() {
             role="region"
             aria-live="polite"
             aria-label="Notifications"
+            data-style={surfaceStyle}
             className="fixed inset-0 isolate overflow-x-clip mx-auto z-9999 flex flex-col gap-2 pointer-events-none px-5 py-4 items-end"
         >
             {toasts.map((t) => (

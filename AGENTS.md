@@ -101,7 +101,7 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/text-area` | `TextArea`, `TextAreaProps` |
 | `@aure/ui/text-input` | `TextInput`, `TextInputProps` |
 | `@aure/ui/toast` | `toast`, `useToasts`, `addToast`, `exitToast`, `Toast`, `ToastAction`, `ToastOptions`, `ToastStatus` |
-| `@aure/ui/toaster` | `Toaster` |
+| `@aure/ui/toaster` | `Toaster`, `ToasterProps` |
 | `@aure/ui/toggle` | `Toggle`, `ToggleProps`, `ToggleSize` |
 | `@aure/ui/typography` | `Typography`, `TypographyProps`, `TypographyVariant`, `TypographyWeight`, `TypographyPredefinedVariant` |
 | `@aure/ui/cn` | `cn` |
@@ -121,7 +121,8 @@ All theme switches work on `<html>` (`document.documentElement`) or on a scoped 
 1. **Dark Mode** (`@custom-variant dark (&:where(.dark, .dark *));`):
    - Add/remove `.dark` class on `<html>`.
 2. **Surface Style** (when importing `@aure/ui/styles.css`):
-   - `data-style="glass"` (default) or `data-style="solid"`.
+   - `data-style="glass"` (default) or `data-style="solid"` on `<html>` or any container.
+   - Individual components also accept `surfaceStyle?: UIStyle` (`"glass" | "solid"`) to override the global/inherited surface style (including on portaled overlays).
 3. **Accent Color**:
    - `data-accent="<accent>"` where `<accent>` is one of:
      - `"default"` (Lavender, fallback when omitted)
@@ -188,6 +189,8 @@ Use these when building custom containers that must adapt cleanly between Glass/
 ---
 
 ## 5. Component Reference
+
+> **Per-component `surfaceStyle`**: All UI components accept an optional `surfaceStyle?: UIStyle` (`"glass" | "solid"`) prop (when using `@aure/ui/styles.css`) to override the inherited surface style, including on portaled overlays.
 
 ### `UIProvider` & `useUIContext` (`@aure/ui/provider`)
 

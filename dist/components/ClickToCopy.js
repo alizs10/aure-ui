@@ -15,30 +15,31 @@ async function d(e) {
 		return !1;
 	}
 }
-function f({ text: f, label: p, className: m, successMessage: h = "Copied to clipboard!", errorMessage: g = "Failed to copy to clipboard", showToast: _ = !0, onCopy: v }) {
-	let [y, b] = r(!1), x = n(null);
+function f({ text: f, label: p, className: m, successMessage: h = "Copied to clipboard!", errorMessage: g = "Failed to copy to clipboard", showToast: _ = !0, surfaceStyle: v, onCopy: y }) {
+	let [b, x] = r(!1), S = n(null);
 	t(() => () => {
-		x.current !== null && clearTimeout(x.current);
+		S.current !== null && clearTimeout(S.current);
 	}, []);
-	let S = e(async (e) => {
-		e.preventDefault(), e.stopPropagation(), y || (await d(f) ? (b(!0), _ && s.success(h, { duration: 2e3 }), v?.(), x.current = setTimeout(() => {
-			x.current = null, b(!1);
+	let C = e(async (e) => {
+		e.preventDefault(), e.stopPropagation(), b || (await d(f) ? (x(!0), _ && s.success(h, { duration: 2e3 }), y?.(), S.current = setTimeout(() => {
+			S.current = null, x(!1);
 		}, 2e3)) : _ && s.error(g, { duration: 2e3 }));
 	}, [
-		y,
+		b,
 		f,
 		h,
 		g,
 		_,
-		v
+		y
 	]);
 	return /* @__PURE__ */ u(c, {
 		type: "button",
 		size: "xs",
-		onClick: S,
+		onClick: C,
 		title: "Click to copy",
+		surfaceStyle: v,
 		className: o("group px-3", m),
-		rightIcon: y ? /* @__PURE__ */ u(i, { className: "size-3.5 text-success shrink-0 transition-transform duration-150 scale-110" }) : /* @__PURE__ */ u(a, { className: "size-3.5 text-muted-foreground group-hover:text-primary shrink-0 transition-colors duration-150" }),
+		rightIcon: b ? /* @__PURE__ */ u(i, { className: "size-3.5 text-success shrink-0 transition-transform duration-150 scale-110" }) : /* @__PURE__ */ u(a, { className: "size-3.5 text-muted-foreground group-hover:text-primary shrink-0 transition-colors duration-150" }),
 		children: /* @__PURE__ */ u(l, {
 			variant: "xxs",
 			children: p ?? f

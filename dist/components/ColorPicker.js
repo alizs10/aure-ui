@@ -4,9 +4,10 @@ import { cn as t } from "../lib/cn.js";
 import { Button as n } from "./Button.js";
 import { jsx as r } from "react/jsx-runtime";
 // src/components/ColorPicker.tsx
-function i({ options: i, selectedId: a, onSelect: o, className: s }) {
+function i({ options: i, selectedId: a, onSelect: o, surfaceStyle: s, className: c }) {
 	return /* @__PURE__ */ r("div", {
-		className: t("flex gap-1 flex-wrap", s),
+		"data-style": s,
+		className: t("flex gap-1 flex-wrap", c),
 		children: i.map((i) => {
 			let s = a === i.id;
 			return /* @__PURE__ */ r(n, {

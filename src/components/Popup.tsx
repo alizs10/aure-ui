@@ -3,6 +3,7 @@
 import type { HTMLAttributes, ReactElement, ReactNode } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 
 export interface PopupProps {
     /**
@@ -18,6 +19,7 @@ export interface PopupProps {
     side?: "top" | "right" | "bottom" | "left";
     align?: "start" | "center" | "end";
     sideOffset?: number;
+    surfaceStyle?: UIStyle;
     className?: string;
     onOpenChange?: (open: boolean) => void;
 }
@@ -29,6 +31,7 @@ export function Popup({
     side = "bottom",
     align = "end",
     sideOffset = 4,
+    surfaceStyle,
     className,
     onOpenChange,
 }: PopupProps) {
@@ -45,6 +48,7 @@ export function Popup({
                     style={{ zIndex: 9999 }}
                 >
                     <Popover.Popup
+                        data-style={surfaceStyle}
                         className={cn(
                             "relative rounded-3xl glass-overlay",
                             "data-starting-style:opacity-0 data-starting-style:scale-95",

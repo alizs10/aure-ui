@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { CheckIcon } from "lucide-react";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 import { Button } from "./Button";
 
 export interface ColorOption<T extends string = string> {
@@ -17,6 +18,7 @@ export interface ColorPickerProps<T extends string = string> {
     options: readonly ColorOption<T>[];
     selectedId: T;
     onSelect: (id: T) => void;
+    surfaceStyle?: UIStyle;
     className?: string;
 }
 
@@ -24,10 +26,11 @@ export function ColorPicker<T extends string = string>({
     options,
     selectedId,
     onSelect,
+    surfaceStyle,
     className,
 }: ColorPickerProps<T>) {
     return (
-        <div className={cn("flex gap-1 flex-wrap", className)}>
+        <div data-style={surfaceStyle} className={cn("flex gap-1 flex-wrap", className)}>
             {options.map((option) => {
                 const isSelected = selectedId === option.id;
                 return (

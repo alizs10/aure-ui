@@ -3,19 +3,22 @@
 import { Field } from "@base-ui/react/field";
 import React, { forwardRef, type TextareaHTMLAttributes } from "react";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 import { Typography } from "./Typography";
 
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     error?: string;
     wrapperClassName?: string;
+    surfaceStyle?: UIStyle;
     children?: React.ReactNode;
 }
 
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
-    ({ error, wrapperClassName, children, className, ...props }, ref) => {
+    ({ error, wrapperClassName, surfaceStyle, children, className, ...props }, ref) => {
         return (
             <Field.Root
                 invalid={!!error}
+                data-style={surfaceStyle}
                 className="flex flex-col gap-y-0.5 w-full"
             >
                 <div

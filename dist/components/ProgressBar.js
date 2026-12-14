@@ -28,30 +28,31 @@ var i = {
 		labelVariant: "12"
 	}
 };
-function a({ value: a, size: o = "md", fillClassName: s = "bg-(--aure-progress-fill)", fillStyle: c, showThumb: l = !0, className: u }) {
-	let d = Math.max(0, Math.min(100, a)), f = i[o];
+function a({ value: a, size: o = "md", fillClassName: s = "bg-(--aure-progress-fill)", fillStyle: c, showThumb: l = !0, surfaceStyle: u, className: d }) {
+	let f = Math.max(0, Math.min(100, a)), p = i[o];
 	return /* @__PURE__ */ r("div", {
 		dir: "ltr",
-		className: e("relative w-full flex items-center", l ? f.containerWithThumb : f.containerNoThumb, u),
+		"data-style": u,
+		className: e("relative w-full flex items-center", l ? p.containerWithThumb : p.containerNoThumb, d),
 		children: [/* @__PURE__ */ n("div", {
-			className: e("absolute inset-x-0 glass bg-(--aure-inset-background)! overflow-hidden", f.track),
+			className: e("absolute inset-x-0 glass bg-(--aure-inset-background)! overflow-hidden", p.track),
 			children: /* @__PURE__ */ n("div", {
 				className: e("absolute inset-y-0 left-0 rounded-full transition-[width] duration-1000 ease-linear", s),
 				style: {
-					width: `${d}%`,
+					width: `${f}%`,
 					...c
 				}
 			})
 		}), l && /* @__PURE__ */ n("div", {
 			className: "absolute top-1/2 -translate-y-1/2 pointer-events-none z-10 transition-[left] duration-1000 ease-linear",
-			style: { left: `clamp(${f.halfThumb}, ${d}%, calc(100% - ${f.halfThumb}))` },
+			style: { left: `clamp(${p.halfThumb}, ${f}%, calc(100% - ${p.halfThumb}))` },
 			children: /* @__PURE__ */ n("div", {
-				className: e("rounded-full glass flex-center -translate-x-1/2", f.thumb),
+				className: e("rounded-full glass flex-center -translate-x-1/2", p.thumb),
 				children: /* @__PURE__ */ r(t, {
-					variant: f.labelVariant,
+					variant: p.labelVariant,
 					weight: "medium",
 					className: "text-foreground tabular-nums",
-					children: [Math.round(d), "%"]
+					children: [Math.round(f), "%"]
 				})
 			})
 		})]

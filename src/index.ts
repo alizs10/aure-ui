@@ -145,7 +145,7 @@ export {
 } from "./components/Tabs";
 export { TextArea, type TextAreaProps } from "./components/TextArea";
 export { TextInput, type TextInputProps } from "./components/TextInput";
-export { Toaster } from "./components/Toaster";
+export { Toaster, type ToasterProps } from "./components/Toaster";
 export {
     Toggle,
     type ToggleProps,

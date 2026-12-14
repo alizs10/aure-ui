@@ -1,5 +1,6 @@
 import React, { type HTMLAttributes } from "react";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 import { Typography } from "./Typography";
 
 export type BadgeVariant =
@@ -22,6 +23,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLDivElement> {
     variant?: BadgeVariant;
     size?: BadgeSize;
     withDot?: boolean;
+    surfaceStyle?: UIStyle;
     children: React.ReactNode;
 }
 
@@ -93,6 +95,7 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
             variant = "default",
             size = "md",
             withDot = false,
+            surfaceStyle,
             children,
             ...props
         },
@@ -103,6 +106,7 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
         return (
             <div
                 ref={ref}
+                data-style={surfaceStyle}
                 className={cn(
                     "inline-flex items-center justify-center rounded-full select-none transition-colors",
                     config.container,

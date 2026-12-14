@@ -1,5 +1,6 @@
 import type { ChangeEvent, ReactNode } from "react";
 import { type ButtonVariant } from "./Button";
+import type { UIStyle } from "../tokens";
 export interface ConfirmDialogProps {
     open: boolean;
     onClose: () => void;
@@ -18,7 +19,8 @@ export interface ConfirmDialogProps {
         value: string;
         onChange: (e: ChangeEvent<HTMLInputElement>) => void;
     };
+    surfaceStyle?: UIStyle;
 }
-export declare function ConfirmDialog({ open, onClose, title, description, confirmText, cancelText, onConfirm, onCancel, confirmVariant, cancelVariant, confirmIcon, cancelIcon, confirmInput, }: ConfirmDialogProps): import("react").JSX.Element;
+export declare function ConfirmDialog({ open, onClose, title, description, confirmText, cancelText, onConfirm, onCancel, confirmVariant, cancelVariant, confirmIcon, cancelIcon, confirmInput, surfaceStyle, }: ConfirmDialogProps): import("react").JSX.Element;
 export default ConfirmDialog;
 //# sourceMappingURL=Dialog.d.ts.map

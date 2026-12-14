@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 
 export interface SliderProps {
     value: number;
@@ -10,6 +11,7 @@ export interface SliderProps {
     max: number;
     step: number;
     disabled?: boolean;
+    surfaceStyle?: UIStyle;
     className?: string;
     "aria-label"?: string;
 }
@@ -21,6 +23,7 @@ export function Slider({
     max,
     step,
     disabled,
+    surfaceStyle,
     className,
     "aria-label": ariaLabel,
 }: SliderProps) {
@@ -49,6 +52,7 @@ export function Slider({
     return (
         <div
             dir="ltr"
+            data-style={surfaceStyle}
             className={cn(
                 "relative w-full h-5 flex items-center",
                 disabled && "opacity-50 pointer-events-none",
@@ -104,7 +108,7 @@ export function Slider({
                     className={cn(
                         "h-5 w-8 rounded-full -translate-x-1/2 flex-center transition-[transform,scale,background-color] duration-150 ease-out",
                         isDragging
-                            ? "glass bg-(--aure-thumb-background)! shadow-md scale-[1.55]"
+                            ? "glass shadow-md scale-[1.55]"
                             : "bg-(--aure-toggle-thumb) shadow-sm scale-100"
                     )}
                 >

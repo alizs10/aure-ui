@@ -4,18 +4,24 @@ import { Field } from "@base-ui/react/field";
 import { Input as BaseInput } from "@base-ui/react/input";
 import React, { forwardRef, type InputHTMLAttributes } from "react";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 import { Typography } from "./Typography";
 
 export interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
     error?: string;
     wrapperClassName?: string;
+    surfaceStyle?: UIStyle;
     children?: React.ReactNode;
 }
 
 export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
-    ({ error, wrapperClassName, children, className, ...props }, ref) => {
+    ({ error, wrapperClassName, surfaceStyle, children, className, ...props }, ref) => {
         return (
-            <Field.Root invalid={!!error} className="flex h-full flex-col gap-y-0.5">
+            <Field.Root
+                invalid={!!error}
+                data-style={surfaceStyle}
+                className="flex h-full flex-col gap-y-0.5"
+            >
                 <div
                     className={cn(
                         "glass-sm relative h-full flex-1 w-full rounded-3xl overflow-clip",

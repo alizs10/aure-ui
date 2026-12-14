@@ -1,7 +1,9 @@
 import React, { type TextareaHTMLAttributes } from "react";
+import type { UIStyle } from "../tokens";
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     error?: string;
     wrapperClassName?: string;
+    surfaceStyle?: UIStyle;
     children?: React.ReactNode;
 }
 export declare const TextArea: React.ForwardRefExoticComponent<TextAreaProps & React.RefAttributes<HTMLTextAreaElement>>;

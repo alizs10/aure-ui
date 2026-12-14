@@ -1,5 +1,6 @@
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "react";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 
 export type TypographyWeight =
     | "thin"
@@ -27,6 +28,7 @@ export interface TypographyProps extends Omit<HTMLAttributes<HTMLElement>, "colo
     variant?: TypographyVariant;
     weight?: TypographyWeight;
     as?: ElementType;
+    surfaceStyle?: UIStyle;
     className?: string;
     style?: CSSProperties;
     children?: ReactNode;
@@ -88,6 +90,7 @@ export function Typography({
     variant = "md",
     weight,
     as,
+    surfaceStyle,
     className,
     style,
     children,
@@ -106,6 +109,7 @@ export function Typography({
 
     return (
         <Component
+            data-style={surfaceStyle}
             {...props}
             className={cn(
                 "responsive-text",

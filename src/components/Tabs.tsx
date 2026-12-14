@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 import { Button, type ButtonSize } from "./Button";
 
 export type TabsSize = "sm" | "md" | "lg";
@@ -39,6 +40,7 @@ export interface TabsProps<T = string | number> {
     onValueChange?: (value: T) => void;
     orientation?: TabsOrientation;
     size?: TabsSize;
+    surfaceStyle?: UIStyle;
     className?: string;
     children?: ReactNode;
 }
@@ -49,12 +51,14 @@ export function Tabs<T = string | number>({
     onValueChange,
     orientation = "horizontal",
     size = "md",
+    surfaceStyle,
     className,
     children,
 }: TabsProps<T>) {
     return (
         <TabsContext.Provider value={{ size, orientation }}>
             <BaseTabs.Root
+                data-style={surfaceStyle}
                 value={value}
                 defaultValue={defaultValue}
                 onValueChange={(nextValue) => onValueChange?.(nextValue as T)}
@@ -81,6 +85,7 @@ export interface TabsListProps
     leftAction?: ReactNode;
     rightAction?: ReactNode;
     indicatorClassName?: string;
+    surfaceStyle?: UIStyle;
     className?: string;
     children?: ReactNode;
 }
@@ -92,6 +97,7 @@ export function TabsList({
     leftAction,
     rightAction,
     indicatorClassName,
+    surfaceStyle,
     className,
     children,
     ...props
@@ -107,6 +113,7 @@ export function TabsList({
     return (
         <TabsListContext.Provider value={{ fullWidth }}>
             <div
+                data-style={surfaceStyle}
                 className={cn(
                     "p-1 glass-sm bg-(--aure-inset-background)! flex gap-1",
                     isVertical
@@ -179,6 +186,7 @@ export interface TabsTabProps<T = string | number>
     iconOnly?: boolean;
     leftIcon?: ReactNode;
     rightIcon?: ReactNode;
+    surfaceStyle?: UIStyle;
     className?: string;
     children?: ReactNode;
 }
@@ -189,6 +197,7 @@ export function TabsTab<T = string | number>({
     iconOnly = false,
     leftIcon,
     rightIcon,
+    surfaceStyle,
     className,
     children,
     ...props
@@ -207,6 +216,7 @@ export function TabsTab<T = string | number>({
                     variant="ghost"
                     size={iconOnly ? tabIconButtonSize[size] : tabButtonSize[size]}
                     disabled={disabled}
+                    surfaceStyle={surfaceStyle}
                     leftIcon={leftIcon}
                     rightIcon={rightIcon}
                     className={cn(
@@ -230,6 +240,7 @@ export function TabsTab<T = string | number>({
 export interface TabsPanelProps<T = string | number> {
     value: T;
     keepMounted?: boolean;
+    surfaceStyle?: UIStyle;
     className?: string;
     children?: ReactNode;
 }
@@ -237,11 +248,13 @@ export interface TabsPanelProps<T = string | number> {
 export function TabsPanel<T = string | number>({
     value,
     keepMounted,
+    surfaceStyle,
     className,
     children,
 }: TabsPanelProps<T>) {
     return (
         <BaseTabs.Panel
+            data-style={surfaceStyle}
             value={value}
             keepMounted={keepMounted}
             className={cn(

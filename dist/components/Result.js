@@ -9,13 +9,14 @@ var a = {
 	error: "bg-destructive/15 text-destructive",
 	warning: "bg-warning/15 text-warning"
 };
-function o({ variant: o = "default", icon: s, title: c, description: l, loading: u = !1, children: d, className: f, ...p }) {
+function o({ variant: o = "default", icon: s, title: c, description: l, loading: u = !1, children: d, surfaceStyle: f, className: p, ...m }) {
 	return u ? /* @__PURE__ */ i("div", {
 		role: "status",
 		"aria-busy": "true",
 		"aria-label": "Loading",
-		className: e("glass rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center gap-3", f),
-		...p,
+		"data-style": f,
+		className: e("glass rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center gap-3", p),
+		...m,
 		children: [/* @__PURE__ */ r(t, { className: "size-12 rounded-full" }), /* @__PURE__ */ i("div", {
 			className: "flex flex-col items-center gap-2 w-full mt-1",
 			children: [
@@ -25,8 +26,9 @@ function o({ variant: o = "default", icon: s, title: c, description: l, loading:
 			]
 		})]
 	}) : /* @__PURE__ */ i("div", {
-		className: e("glass rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center gap-3", f),
-		...p,
+		"data-style": f,
+		className: e("glass rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center gap-3", p),
+		...m,
 		children: [
 			s != null && /* @__PURE__ */ r("div", {
 				className: e("size-12 rounded-full flex items-center justify-center shrink-0 [&>svg]:size-6", a[o]),

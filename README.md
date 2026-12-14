@@ -37,7 +37,7 @@ In your `src/index.css` (Vite/React) or `app/globals.css` (Next.js), choose the 
 /* @import "@aure/ui/solid.css"; */
 ```
 
-- `@aure/ui/styles.css` — Glass style by default; also supports runtime switching by setting `data-style="solid"` (or `data-style="glass"`) on `<html>`.
+- `@aure/ui/styles.css` — Glass style by default; also supports runtime switching by setting `data-style="solid"` (or `data-style="glass"`) on `<html>`, or per-component via `surfaceStyle="solid"` / `surfaceStyle="glass"`.
 - `@aure/ui/glass.css` — Standalone Glass stylesheet (translucent backgrounds and backdrop blur).
 - `@aure/ui/solid.css` — Standalone Solid stylesheet (opaque solid background colors with no opacity or blur).
 

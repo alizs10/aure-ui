@@ -6,11 +6,12 @@ import { ModalWrapper as r } from "./modal/ModalWrapper.js";
 import { TextInput as i } from "./TextInput.js";
 import { jsx as a, jsxs as o } from "react/jsx-runtime";
 // src/components/Dialog.tsx
-function s({ open: s, onClose: c, title: l, description: u, confirmText: d, cancelText: f, onConfirm: p, onCancel: m, confirmVariant: h = "primary", cancelVariant: g = "ghost-destructive", confirmIcon: _, cancelIcon: v, confirmInput: y }) {
-	let b = y ? y.value.trim().length === 0 : !1;
+function s({ open: s, onClose: c, title: l, description: u, confirmText: d, cancelText: f, onConfirm: p, onCancel: m, confirmVariant: h = "primary", cancelVariant: g = "ghost-destructive", confirmIcon: _, cancelIcon: v, confirmInput: y, surfaceStyle: b }) {
+	let x = y ? y.value.trim().length === 0 : !1;
 	return /* @__PURE__ */ a(r, {
 		open: s,
 		onClose: c,
+		surfaceStyle: b,
 		children: /* @__PURE__ */ o("div", {
 			className: "rounded-3xl glass p-4 md:p-5 flex flex-col w-full",
 			children: [
@@ -50,7 +51,7 @@ function s({ open: s, onClose: c, title: l, description: u, confirmText: d, canc
 						variant: h,
 						className: "flex-1",
 						rightIcon: _,
-						disabled: b,
+						disabled: x,
 						children: /* @__PURE__ */ a(e, {
 							variant: "sm",
 							weight: "semibold",

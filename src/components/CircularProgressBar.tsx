@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from "react";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 
 export interface CircularProgressSegment {
     value: number;
@@ -27,6 +28,7 @@ export interface CircularProgressBarProps {
     trackClassName?: string;
     trackStrokeWidth?: number;
     children?: ReactNode;
+    surfaceStyle?: UIStyle;
     className?: string;
 }
 
@@ -53,6 +55,7 @@ export function CircularProgressBar({
     trackClassName = "text-(--aure-circular-track)",
     trackStrokeWidth,
     children,
+    surfaceStyle,
     className,
 }: CircularProgressBarProps) {
     const normalizedSegments = useMemo<CircularProgressSegment[]>(() => {
@@ -331,6 +334,7 @@ export function CircularProgressBar({
 
     return (
         <div
+            data-style={surfaceStyle}
             className={cn("relative flex-center shrink-0", className)}
             style={{ width: size, height: size }}
         >

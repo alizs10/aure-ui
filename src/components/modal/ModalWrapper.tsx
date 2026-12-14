@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "../../lib/cn";
+import type { UIStyle } from "../../tokens";
 
 export type ModalSize = "sm" | "md" | "lg" | "xl";
 
@@ -11,6 +12,7 @@ export interface ModalProps {
     onClose: () => void;
     open: boolean;
     size?: ModalSize;
+    surfaceStyle?: UIStyle;
     className?: string;
 }
 
@@ -26,6 +28,7 @@ export function Modal({
     open,
     onClose,
     size = "md",
+    surfaceStyle,
     className,
 }: ModalProps) {
     return (
@@ -37,6 +40,7 @@ export function Modal({
         >
             <Dialog.Portal>
                 <Dialog.Backdrop
+                    data-style={surfaceStyle}
                     className="fixed inset-0 bg-(--aure-modal-backdrop) [backdrop-filter:var(--aure-modal-backdrop-filter)] flex-center pointer-events-auto"
                     style={{
                         zIndex: 999,

@@ -6,6 +6,7 @@ import { Button, type ButtonVariant } from "./Button";
 import { ModalHeader } from "./modal/ModalHeader";
 import { ModalWrapper } from "./modal/ModalWrapper";
 import { TextInput } from "./TextInput";
+import type { UIStyle } from "../tokens";
 
 export interface ConfirmDialogProps {
     open: boolean;
@@ -28,6 +29,7 @@ export interface ConfirmDialogProps {
         value: string;
         onChange: (e: ChangeEvent<HTMLInputElement>) => void;
     };
+    surfaceStyle?: UIStyle;
 }
 
 export function ConfirmDialog({
@@ -44,13 +46,14 @@ export function ConfirmDialog({
     confirmIcon,
     cancelIcon,
     confirmInput,
+    surfaceStyle,
 }: ConfirmDialogProps) {
     const isConfirmDisabled = confirmInput
         ? confirmInput.value.trim().length === 0
         : false;
 
     return (
-        <ModalWrapper open={open} onClose={onClose}>
+        <ModalWrapper open={open} onClose={onClose} surfaceStyle={surfaceStyle}>
             <div className="rounded-3xl glass p-4 md:p-5 flex flex-col w-full">
                 <ModalHeader title={title} onClose={onClose} />
 

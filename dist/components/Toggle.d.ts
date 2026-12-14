@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import type { UIStyle } from "../tokens";
 export type ToggleSize = "sm" | "md" | "lg";
 export interface ToggleProps {
     checked?: boolean;
@@ -8,6 +9,7 @@ export interface ToggleProps {
     size?: ToggleSize;
     leftLabel?: ReactNode;
     rightLabel?: ReactNode;
+    surfaceStyle?: UIStyle;
     className?: string;
 }
 export declare const Toggle: import("react").ForwardRefExoticComponent<ToggleProps & import("react").RefAttributes<HTMLButtonElement>>;

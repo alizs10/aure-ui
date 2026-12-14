@@ -78,40 +78,43 @@ function y(n, i) {
 	});
 }
 var b = /^(https?:\/\/|mailto:|tel:|tg:|chrome:|about:|moz-extension:)/i, x = n(function(e, t) {
-	let { leftIcon: n, rightIcon: r, loading: p, variant: m = "primary", size: h = "sm", className: g, children: x, ...S } = e, { linkComponent: C } = s(), w = !!p || "disabled" in e && !!e.disabled, { className: T, isIcon: E } = f[h], D = _(g), O = o("aure-button text-foreground", "transition-[background,box-shadow,transform,opacity] duration-200", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60", "active:scale-97 active:opacity-80", "disabled:pointer-events-none disabled:grayscale disabled:text-foreground/30", w && "pointer-events-none grayscale text-foreground/30", d[m], T, D, g), k = p ? /* @__PURE__ */ l("span", {
+	let { leftIcon: n, rightIcon: r, loading: p, variant: m = "primary", size: h = "sm", surfaceStyle: g, className: x, children: S, ...C } = e, { linkComponent: w } = s(), T = !!p || "disabled" in e && !!e.disabled, { className: E, isIcon: D } = f[h], O = _(x), k = o("aure-button text-foreground", "transition-[background,box-shadow,transform,opacity] duration-200", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60", "active:scale-97 active:opacity-80", "disabled:pointer-events-none disabled:grayscale disabled:text-foreground/30", T && "pointer-events-none grayscale text-foreground/30", d[m], E, O, x), A = p ? /* @__PURE__ */ l("span", {
 		className: "aure-button__icon",
 		children: /* @__PURE__ */ l(i, { className: "size-4 animate-spin" })
 	}) : /* @__PURE__ */ u(c, { children: [
 		v(n),
-		y(x, E),
+		y(S, D),
 		v(r)
 	] });
 	if ("href" in e && e.href) {
-		let { href: e, ...n } = S;
-		return b.test(e) || !C ? /* @__PURE__ */ l("a", {
+		let { href: e, ...n } = C;
+		return b.test(e) || !w ? /* @__PURE__ */ l("a", {
 			ref: t,
 			href: e,
+			"data-style": g,
 			...n,
-			className: O,
-			"aria-disabled": w || void 0,
-			tabIndex: w ? -1 : n.tabIndex,
-			children: k
-		}) : /* @__PURE__ */ l(C, {
+			className: k,
+			"aria-disabled": T || void 0,
+			tabIndex: T ? -1 : n.tabIndex,
+			children: A
+		}) : /* @__PURE__ */ l(w, {
 			href: e,
+			"data-style": g,
 			...n,
-			className: O,
-			"aria-disabled": w || void 0,
-			tabIndex: w ? -1 : n.tabIndex,
-			children: k
+			className: k,
+			"aria-disabled": T || void 0,
+			tabIndex: T ? -1 : n.tabIndex,
+			children: A
 		});
 	}
 	return /* @__PURE__ */ l(a, {
 		ref: t,
-		...S,
+		"data-style": g,
+		...C,
 		disabled: p || e.disabled,
-		className: O,
+		className: k,
 		focusableWhenDisabled: !!p,
-		children: k
+		children: A
 	});
 });
 x.displayName = "Button";

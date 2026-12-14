@@ -4,6 +4,7 @@ import { useMemo, forwardRef, type InputHTMLAttributes } from "react";
 import { Combobox } from "@base-ui/react/combobox";
 import { Field } from "@base-ui/react/field";
 import { cn } from "../lib/cn";
+import type { UIStyle } from "../tokens";
 import { Typography } from "./Typography";
 
 export interface LabelInputProps
@@ -13,6 +14,7 @@ export interface LabelInputProps
     options: string[];
     error?: string;
     wrapperClassName?: string;
+    surfaceStyle?: UIStyle;
 }
 
 export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
@@ -23,6 +25,7 @@ export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
             options,
             error,
             wrapperClassName,
+            surfaceStyle,
             className,
             placeholder,
             ...props
@@ -39,6 +42,7 @@ export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
         return (
             <Field.Root
                 invalid={!!error}
+                data-style={surfaceStyle}
                 className="flex h-full flex-col gap-y-0.5 relative"
             >
                 <Combobox.Root
@@ -77,6 +81,7 @@ export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
                                 className="z-9999"
                             >
                                 <Combobox.Popup
+                                    data-style={surfaceStyle}
                                     className={cn(
                                         "rounded-3xl glass glass-overlay p-1",
                                         "w-(--anchor-width) min-w-40",

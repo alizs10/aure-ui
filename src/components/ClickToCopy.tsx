@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect, useRef, type MouseEvent } from "react
 import { CopyCheckIcon, CopyIcon } from "lucide-react";
 import { cn } from "../lib/cn";
 import { toast } from "../toast/toastStore";
+import type { UIStyle } from "../tokens";
 import { Button } from "./Button";
 import { Typography } from "./Typography";
 
@@ -14,6 +15,7 @@ export interface ClickToCopyProps {
     successMessage?: string;
     errorMessage?: string;
     showToast?: boolean;
+    surfaceStyle?: UIStyle;
     onCopy?: () => void;
 }
 
@@ -36,6 +38,7 @@ export function ClickToCopy({
     successMessage = "Copied to clipboard!",
     errorMessage = "Failed to copy to clipboard",
     showToast = true,
+    surfaceStyle,
     onCopy,
 }: ClickToCopyProps) {
     const [copied, setCopied] = useState(false);
@@ -81,6 +84,7 @@ export function ClickToCopy({
             size="xs"
             onClick={handleCopy}
             title="Click to copy"
+            surfaceStyle={surfaceStyle}
             className={cn("group px-3", className)}
             rightIcon={
                 copied ? (

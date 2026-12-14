@@ -14,6 +14,7 @@ import { Loader2 } from "lucide-react";
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cn } from "../lib/cn";
 import { useUIContext } from "../provider/UIProvider";
+import type { UIStyle } from "../tokens";
 
 export type ButtonVariant =
     | "primary"
@@ -47,6 +48,7 @@ type SharedProps = {
     loading?: boolean;
     leftIcon?: ReactNode;
     rightIcon?: ReactNode;
+    surfaceStyle?: UIStyle;
     className?: string;
     children?: ReactNode;
 };
@@ -171,6 +173,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
         loading,
         variant = "primary",
         size = "sm",
+        surfaceStyle,
         className,
         children,
         ...rest
@@ -219,6 +222,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
                 <a
                     ref={ref as ForwardedRef<HTMLAnchorElement>}
                     href={href}
+                    data-style={surfaceStyle}
                     {...linkProps}
                     className={classes}
                     aria-disabled={isDisabled || undefined}
@@ -232,6 +236,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
         return (
             <LinkComponent
                 href={href}
+                data-style={surfaceStyle}
                 {...linkProps}
                 className={classes}
                 aria-disabled={isDisabled || undefined}
@@ -245,6 +250,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
     return (
         <BaseButton
             ref={ref as ForwardedRef<HTMLButtonElement>}
+            data-style={surfaceStyle}
             {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
             disabled={loading || props.disabled}
             className={classes}
