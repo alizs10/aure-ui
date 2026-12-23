@@ -13,9 +13,12 @@ export { Collapsible, CollapsibleTrigger, CollapsiblePanel, type CollapsibleProp
 export { ColorPicker, type ColorPickerProps, type ColorOption, } from "./components/ColorPicker";
 export { ConfirmDialog, type ConfirmDialogProps, } from "./components/Dialog";
 export { Dropdown, type DropdownProps, type DropdownOption, } from "./components/Dropdown";
+export { FileUpload, type FileUploadProps, type ExistingFile, type FilePreviewKind, } from "./components/FileUpload";
+export { FormField, type FormFieldProps, } from "./components/FormField";
 export { ItemTooltip, type ItemTooltipProps, } from "./components/ItemTooltip";
 export { LabelInput, type LabelInputProps, } from "./components/LabelInput";
 export { Modal, ModalWrapper, ModalHeader, type ModalProps, type ModalSize, type ModalHeaderProps, } from "./components/modal";
+export { PasswordInput, type PasswordInputProps, } from "./components/PasswordInput";
 export { Popup, type PopupProps } from "./components/Popup";
 export { ProgressBar, type ProgressBarProps, type ProgressBarSize, } from "./components/ProgressBar";
 export { Result, type ResultProps, type ResultVariant, } from "./components/Result";

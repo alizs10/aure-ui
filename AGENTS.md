@@ -88,9 +88,12 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/color-picker` | `ColorPicker`, `ColorPickerProps`, `ColorOption` |
 | `@aure/ui/dialog` | `ConfirmDialog`, `ConfirmDialogProps` |
 | `@aure/ui/dropdown` | `Dropdown`, `DropdownProps`, `DropdownOption` |
+| `@aure/ui/file-upload` | `FileUpload`, `FileUploadProps`, `ExistingFile`, `FilePreviewKind` |
+| `@aure/ui/form-field` | `FormField`, `FormFieldProps` |
 | `@aure/ui/item-tooltip` | `ItemTooltip`, `ItemTooltipProps` |
 | `@aure/ui/label-input` | `LabelInput`, `LabelInputProps` |
 | `@aure/ui/modal` | `Modal`, `ModalWrapper`, `ModalHeader`, `ModalProps`, `ModalSize`, `ModalHeaderProps` |
+| `@aure/ui/password-input` | `PasswordInput`, `PasswordInputProps` |
 | `@aure/ui/popup` | `Popup`, `PopupProps` |
 | `@aure/ui/progress-bar` | `ProgressBar`, `ProgressBarProps`, `ProgressBarSize` |
 | `@aure/ui/provider` | `UIProvider`, `useUIContext`, `UIProviderProps`, `UIProviderValue`, `UILinkComponent`, `UILinkProps` |
@@ -286,6 +289,49 @@ Single-line input wrapped in `@base-ui/react/field` (`Field.Root`) and `@base-ui
   - `wrapperClassName?: string` — Classes for the `glass-sm` input container.
   - `children?: ReactNode` — Rendered inside the `glass-sm` wrapper after `<BaseInput>` (useful for trailing icons/actions).
   - Forwards `ref` to `<input>`.
+
+---
+
+### `PasswordInput` (`@aure/ui/password-input`)
+
+Password input built on `TextInput` with an embedded visibility toggle `Button` (`EyeIcon` / `EyeOffIcon`) and `forwardRef` support (`react-hook-form` compatible).
+
+- **Props (`PasswordInputProps`, extends `TextInputProps`)**:
+  - Supports all `TextInputProps` (`error`, `errorClassName`, `wrapperClassName`, `surfaceStyle`, and native `<input>` attributes).
+  - Spreads `...props` before `type={isVisible ? "text" : "password"}` so passing `type="password"` does not break the visibility toggle.
+
+---
+
+### `FormField` (`@aure/ui/form-field`)
+
+Form layout wrapper with label, optional required asterisk, right-aligned helper description, and string or `react-hook-form` `FieldError` error display.
+
+- **Props (`FormFieldProps`, extends `HTMLAttributes<HTMLDivElement>`)**:
+  - `label?: string`
+  - `required?: boolean` (default `false`)
+  - `hideLabel?: boolean` (default `false`)
+  - `description?: string`
+  - `error?: string | { message?: string } | null`
+  - `htmlFor?: string`
+  - `surfaceStyle?: UIStyle`
+  - `children: ReactNode` (required)
+
+---
+
+### `FileUpload` (`@aure/ui/file-upload`)
+
+Drag-and-drop and click-to-browse file uploader supporting single/multi-file modes, existing remote assets (`currentFile`), client-side `accept` and `maxSize` validation, inline previews (image/video/PDF/document), and an expandable `ModalWrapper` preview dialog.
+
+- **Exports**: `FileUpload`, `FileUploadProps`, `ExistingFile`, `FilePreviewKind`
+- **Props (`FileUploadProps`, extends `Omit<HTMLAttributes<HTMLDivElement>, "onChange">`)**:
+  - `files?: File[]`, `onChange?: (files: File[]) => void`
+  - `multiple?: boolean` (default `false`)
+  - `accept?: string`, `maxSize?: number`
+  - `currentFile?: string | ExistingFile | null`, `currentFileLabel?: string`, `onRemoveCurrentFile?: () => void`
+  - `enablePreviewModal?: boolean` (default `true`)
+  - `loading?: boolean`, `disabled?: boolean`
+  - `placeholder?: string`, `dropzoneClassName?: string`, `topRightAction?: ReactNode`
+  - `surfaceStyle?: UIStyle`
 
 ---
 

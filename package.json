@@ -67,6 +67,14 @@
       "types": "./dist/components/Dropdown.d.ts",
       "import": "./dist/components/Dropdown.js"
     },
+    "./file-upload": {
+      "types": "./dist/components/FileUpload.d.ts",
+      "import": "./dist/components/FileUpload.js"
+    },
+    "./form-field": {
+      "types": "./dist/components/FormField.d.ts",
+      "import": "./dist/components/FormField.js"
+    },
     "./item-tooltip": {
       "types": "./dist/components/ItemTooltip.d.ts",
       "import": "./dist/components/ItemTooltip.js"
@@ -78,6 +86,10 @@
     "./modal": {
       "types": "./dist/components/modal/index.d.ts",
       "import": "./dist/components/modal/index.js"
+    },
+    "./password-input": {
+      "types": "./dist/components/PasswordInput.d.ts",
+      "import": "./dist/components/PasswordInput.js"
     },
     "./popup": {
       "types": "./dist/components/Popup.d.ts",

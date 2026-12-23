@@ -103,6 +103,16 @@ export {
     type DropdownOption,
 } from "./components/Dropdown";
 export {
+    FileUpload,
+    type FileUploadProps,
+    type ExistingFile,
+    type FilePreviewKind,
+} from "./components/FileUpload";
+export {
+    FormField,
+    type FormFieldProps,
+} from "./components/FormField";
+export {
     ItemTooltip,
     type ItemTooltipProps,
 } from "./components/ItemTooltip";
@@ -118,6 +128,10 @@ export {
     type ModalSize,
     type ModalHeaderProps,
 } from "./components/modal";
+export {
+    PasswordInput,
+    type PasswordInputProps,
+} from "./components/PasswordInput";
 export { Popup, type PopupProps } from "./components/Popup";
 export {
     ProgressBar,

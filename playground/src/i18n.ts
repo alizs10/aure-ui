@@ -129,6 +129,11 @@ export const translations = {
             popupDesc: "Positioned via Base UI Popover with z-9999.",
             textArea: "TextArea",
             areaPlaceholder: "Write a longer note...",
+            passwordInput: "PasswordInput & FormField",
+            passwordDescription: "Min 8 chars",
+            passwordPlaceholder: "Enter password...",
+            fileUploadSingle: "FileUpload (Single + Current Asset)",
+            fileUploadMultiple: "FileUpload (Multiple)",
         },
         controls: {
             title: "Toggle, Checkbox & Slider",
@@ -354,6 +359,11 @@ export const translations = {
             popupDesc: "موقعیت‌یابی‌شده با Base UI Popover و z-9999.",
             textArea: "ناحیه متن (TextArea)",
             areaPlaceholder: "یک یادداشت طولانی‌تر بنویسید...",
+            passwordInput: "ورودی رمز عبور و فیلد فرم",
+            passwordDescription: "حداقل ۸ کاراکتر",
+            passwordPlaceholder: "رمز عبور را وارد کنید...",
+            fileUploadSingle: "آپلود فایل (تکی + فایل فعلی)",
+            fileUploadMultiple: "آپلود فایل (چندتایی)",
         },
         controls: {
             title: "کلید، چک‌باکس و اسلایدر",

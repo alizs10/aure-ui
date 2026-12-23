@@ -39,10 +39,13 @@ import {
     ColorPicker,
     ConfirmDialog,
     Dropdown,
+    FileUpload,
+    FormField,
     ItemTooltip,
     LabelInput,
     Modal,
     ModalHeader,
+    PasswordInput,
     Popup,
     ProgressBar,
     Result,
@@ -201,7 +204,11 @@ export default function App() {
     const [checkedLg, setCheckedLg] = useState(true);
     const [toggled, setToggled] = useState(true);
     const [textVal, setTextVal] = useState("");
+    const [passwordVal, setPasswordVal] = useState("aure-secret");
     const [areaVal, setAreaVal] = useState("");
+    const [singleFiles, setSingleFiles] = useState<File[]>([]);
+    const [multiFiles, setMultiFiles] = useState<File[]>([]);
+    const [hasCurrentPreview, setHasCurrentPreview] = useState(true);
     const [labelVal, setLabelVal] = useState("Design");
     const [dropdownVal, setDropdownVal] = useState("react");
     const [sliderVal, setSliderVal] = useState(60);
@@ -1418,6 +1425,56 @@ export default function App() {
                                         value={areaVal}
                                         onChange={(e) => setAreaVal(e.target.value)}
                                     />
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <FormField
+                                        label={t.inputs.passwordInput}
+                                        description={t.inputs.passwordDescription}
+                                        required
+                                        error={
+                                            passwordVal.length > 0 && passwordVal.length < 8
+                                                ? { message: "Password must be at least 8 characters" }
+                                                : null
+                                        }
+                                    >
+                                        <PasswordInput
+                                            placeholder={t.inputs.passwordPlaceholder}
+                                            value={passwordVal}
+                                            onChange={(e) => setPasswordVal(e.target.value)}
+                                        />
+                                    </FormField>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <FormField label={t.inputs.fileUploadSingle}>
+                                        <FileUpload
+                                            accept="image/*,.pdf"
+                                            maxSize={5 * 1024 * 1024}
+                                            files={singleFiles}
+                                            onChange={setSingleFiles}
+                                            currentFile={
+                                                hasCurrentPreview
+                                                    ? {
+                                                          src: "/favicon.svg",
+                                                          name: "aure-logo.svg",
+                                                          type: "image",
+                                                      }
+                                                    : null
+                                            }
+                                            onRemoveCurrentFile={() => setHasCurrentPreview(false)}
+                                        />
+                                    </FormField>
+
+                                    <FormField label={t.inputs.fileUploadMultiple}>
+                                        <FileUpload
+                                            multiple
+                                            accept="image/*,video/*,.pdf"
+                                            maxSize={10 * 1024 * 1024}
+                                            files={multiFiles}
+                                            onChange={setMultiFiles}
+                                        />
+                                    </FormField>
                                 </div>
                             </Section>
                         )}
