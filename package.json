@@ -31,6 +31,10 @@
       "types": "./dist/components/Accordion.d.ts",
       "import": "./dist/components/Accordion.js"
     },
+    "./avatar": {
+      "types": "./dist/components/Avatar.d.ts",
+      "import": "./dist/components/Avatar.js"
+    },
     "./badge": {
       "types": "./dist/components/Badge.d.ts",
       "import": "./dist/components/Badge.js"

@@ -4,6 +4,7 @@ export { accentOptions, blurOptions, saturationOptions, glassDefaults, styleOpti
 export { toast, useToasts, addToast, exitToast, type Toast, type ToastAction, type ToastOptions, type ToastStatus, } from "./toast/toastStore";
 export { Typography, type TypographyProps, type TypographyVariant, type TypographyWeight, type TypographyPredefinedVariant, } from "./components/Typography";
 export { Accordion, AccordionItem, AccordionTrigger, AccordionPanel, type AccordionProps, type AccordionItemProps, type AccordionTriggerProps, type AccordionPanelProps, } from "./components/Accordion";
+export { Avatar, AvatarGroup, type AvatarProps, type AvatarGroupProps, type AvatarSize, type AvatarDirection, } from "./components/Avatar";
 export { Badge, type BadgeProps, type BadgeSize, type BadgeVariant, } from "./components/Badge";
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant, type LinkButtonProps, type NativeButtonProps, } from "./components/Button";
 export { Checkbox, type CheckboxProps, type CheckboxSize, } from "./components/Checkbox";

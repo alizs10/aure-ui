@@ -79,6 +79,7 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | --- | --- |
 | `@aure/ui` | All components, `UIProvider`, `useUIContext`, `toast`, `useToasts`, `addToast`, `exitToast`, `cn`, tokens, and all TypeScript types |
 | `@aure/ui/accordion` | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionPanel`, `AccordionProps`, `AccordionItemProps`, `AccordionTriggerProps`, `AccordionPanelProps` |
+| `@aure/ui/avatar` | `Avatar`, `AvatarGroup`, `AvatarProps`, `AvatarGroupProps`, `AvatarSize`, `AvatarDirection` |
 | `@aure/ui/badge` | `Badge`, `BadgeProps`, `BadgeSize`, `BadgeVariant` |
 | `@aure/ui/button` | `Button`, `ButtonProps`, `ButtonSize`, `ButtonVariant`, `LinkButtonProps`, `NativeButtonProps` |
 | `@aure/ui/checkbox` | `Checkbox`, `CheckboxProps`, `CheckboxSize` |
@@ -254,6 +255,37 @@ Pill-shaped button with optical edge spacing, concentric icon support, loading s
   <Settings className="size-4" />
 </Button>
 <Button href="/docs" variant="muted">Docs</Button>
+```
+
+---
+
+### `Avatar` & `AvatarGroup` (`@aure/ui/avatar`)
+
+Circular user/icon avatar built on `@base-ui/react/avatar` (`Avatar.Root`, `Avatar.Image`, `Avatar.Fallback`) with `glass-sm` surface styling, automatic initials/icon fallback, and stacked `AvatarGroup` support.
+
+- **Exports**: `Avatar`, `AvatarGroup`, `AvatarProps`, `AvatarGroupProps`, `AvatarSize`, `AvatarDirection`
+- **`AvatarProps` (extends `HTMLAttributes<HTMLSpanElement>`)**:
+  - `src?: string | null`
+  - `alt?: string` (default `""`) — Used for image `alt` and automatic 1–2 character initials when `fallback` is omitted; empty `alt` falls back to `<User />`.
+  - `fallback?: ReactNode`
+  - `size?: AvatarSize` (`"xs" | "sm" | "md" | "lg" | "xl"`, default `"md"`; inherits from `AvatarGroup` context when omitted)
+  - `fallbackClassName?: string`, `imageClassName?: string`
+  - `imageProps?: Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt">`
+  - `surfaceStyle?: UIStyle`
+- **`AvatarGroupProps` (extends `HTMLAttributes<HTMLDivElement>`)**:
+  - `children: ReactNode` (required)
+  - `max?: number` (default `3`) — Truncates visible avatars and renders a `+N` overflow `Avatar`.
+  - `size?: AvatarSize` (default `"md"`) — Propagated to child `Avatar`s via context and applied to the `+N` indicator.
+  - `direction?: AvatarDirection` (`"horizontal" | "vertical"`, default `"horizontal"`)
+  - `surfaceStyle?: UIStyle`
+  - `overflowClassName?: string`
+
+```tsx
+<AvatarGroup size="sm" max={5}>
+  <Avatar src="/react.svg" alt="React" />
+  <Avatar src="/ts.svg" alt="TypeScript" />
+  <Avatar alt="Tailwind CSS" />
+</AvatarGroup>
 ```
 
 ---

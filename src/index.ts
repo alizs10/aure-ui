@@ -53,6 +53,14 @@ export {
     type AccordionPanelProps,
 } from "./components/Accordion";
 export {
+    Avatar,
+    AvatarGroup,
+    type AvatarProps,
+    type AvatarGroupProps,
+    type AvatarSize,
+    type AvatarDirection,
+} from "./components/Avatar";
+export {
     Badge,
     type BadgeProps,
     type BadgeSize,

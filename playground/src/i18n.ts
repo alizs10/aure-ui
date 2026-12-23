@@ -38,6 +38,7 @@ export const translations = {
             all: "All",
             typography: "Typography",
             actions: "Buttons & Badges",
+            avatars: "Avatars",
             inputs: "Inputs & Pickers",
             controls: "Controls",
             feedback: "Progress & Skeleton",
@@ -101,6 +102,17 @@ export const translations = {
             badgeWithIcons: "Featured",
             badgeVerified: "Verified",
             badgeNext: "Next",
+        },
+        avatars: {
+            title: "Avatar & AvatarGroup",
+            description:
+                "Base UI Avatar with Glass/Solid rim, initials/icon fallbacks, size inheritance, and horizontal/vertical stacked groups.",
+            sizes: "Sizes (xs – xl)",
+            fallbacks: "Image, Initials, Icon & Surface Overrides",
+            brokenImage: "Broken URL",
+            customFallback: "Custom",
+            groupHorizontal: "AvatarGroup (Horizontal, max=3)",
+            groupVertical: "AvatarGroup (Vertical, max=3)",
         },
         inputs: {
             title: "Inputs, Combobox & Pickers",
@@ -268,6 +280,7 @@ export const translations = {
             all: "همه",
             typography: "تایپوگرافی",
             actions: "دکمه‌ها و نشان‌ها",
+            avatars: "آواتارها",
             inputs: "ورودی‌ها و انتخابگرها",
             controls: "کنترل‌ها",
             feedback: "پیشرفت و اسکلت",
@@ -331,6 +344,17 @@ export const translations = {
             badgeWithIcons: "ویژه",
             badgeVerified: "تأییدشده",
             badgeNext: "بعدی",
+        },
+        avatars: {
+            title: "آواتار و گروه آواتار",
+            description:
+                "آواتار Base UI با حاشیه شیشه‌ای/توپر، حروف اول/آیکون جایگزین، وراثت اندازه و چیدمان افقی/عمودی.",
+            sizes: "اندازه‌ها (xs – xl)",
+            fallbacks: "تصویر، حروف اول، آیکون و سبک سطح",
+            brokenImage: "لینک خراب",
+            customFallback: "سفارشی",
+            groupHorizontal: "گروه آواتار (افقی، max=3)",
+            groupVertical: "گروه آواتار (عمودی، max=3)",
         },
         inputs: {
             title: "ورودی‌ها، کمبوباکس و انتخابگرها",
