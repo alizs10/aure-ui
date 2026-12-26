@@ -49,6 +49,8 @@ type SharedProps = {
     loading?: boolean;
     leftIcon?: ReactNode;
     rightIcon?: ReactNode;
+    topIcon?: ReactNode;
+    bottomIcon?: ReactNode;
     surfaceStyle?: UIStyle;
     className?: string;
     children?: ReactNode;
@@ -156,6 +158,8 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
     const {
         leftIcon,
         rightIcon,
+        topIcon,
+        bottomIcon,
         loading,
         variant = "primary",
         size = "sm",
@@ -169,6 +173,9 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
 
     const isDisabled = !!loading || ("disabled" in props && !!props.disabled);
     const { className: sizeClass, isIcon } = sizeConfig[size];
+    const hasVerticalIcons = Boolean(topIcon || bottomIcon);
+    const hasHorizontalIcons = Boolean(leftIcon || rightIcon);
+    const isVertical = !isIcon && hasVerticalIcons;
     const customPaddingClasses = getCustomPaddingClasses(className, "aure-button");
 
     const classes = cn(
@@ -180,9 +187,26 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
         isDisabled && "pointer-events-none grayscale text-foreground/30",
         variantClasses[variant],
         sizeClass,
+        isVertical && "aure-button--vertical",
         customPaddingClasses,
         className
     );
+
+    const renderedChildren = renderButtonChildren(children, isIcon);
+    const middleContent =
+        hasVerticalIcons && hasHorizontalIcons ? (
+            <span className="aure-button__content">
+                {renderButtonIcon(leftIcon)}
+                {renderedChildren}
+                {renderButtonIcon(rightIcon)}
+            </span>
+        ) : (
+            <>
+                {renderButtonIcon(leftIcon)}
+                {renderedChildren}
+                {renderButtonIcon(rightIcon)}
+            </>
+        );
 
     const content = loading ? (
         <span className="aure-button__icon">
@@ -190,9 +214,9 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
         </span>
     ) : (
         <>
-            {renderButtonIcon(leftIcon)}
-            {renderButtonChildren(children, isIcon)}
-            {renderButtonIcon(rightIcon)}
+            {renderButtonIcon(topIcon)}
+            {middleContent}
+            {renderButtonIcon(bottomIcon)}
         </>
     );
 

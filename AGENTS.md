@@ -242,7 +242,7 @@ Pill-shaped button with optical edge spacing, concentric icon support, loading s
     - Text/pill sizes: `"xs"` (`24px` min-h), `"sm"` (`32px`), `"md"` (`40px`), `"lg"` (`48px`)
     - Square icon-only sizes: `"icon-xs"`, `"icon-sm"`, `"icon"`, `"icon-lg"`
   - `loading?: boolean` — Replaces content with a spinning `Loader2`, sets `disabled`/`aria-disabled`, and keeps `focusableWhenDisabled` on native buttons.
-  - `leftIcon?: ReactNode`, `rightIcon?: ReactNode`
+  - `leftIcon?: ReactNode`, `rightIcon?: ReactNode`, `topIcon?: ReactNode`, `bottomIcon?: ReactNode` — Horizontal and/or vertical icon slots. Passing `topIcon` or `bottomIcon` stacks the button vertically (`.aure-button--vertical`) with balanced block/inline spacing and concentric corner curvature; if `leftIcon`/`rightIcon` are also present, the middle row wraps them inside `.aure-button__content`.
   - `href?: string` — Turns the button into a link (`disabled` is disallowed on `LinkButtonProps` by TypeScript). External URLs (`http(s)://`, `mailto:`, `tel:`, `tg:`, `chrome:`, `about:`, `moz-extension:`) always use `<a>`; internal paths use `UIProvider`'s `linkComponent` if provided.
   - All standard `<button>` attributes (when no `href`) or `<a>` attributes (when `href` is set).
 - **Notes**:
@@ -253,6 +253,8 @@ Pill-shaped button with optical edge spacing, concentric icon support, loading s
 <Button variant="primary-active" size="md" leftIcon={<Plus className="size-4" />}>
   Create
 </Button>
+<Button topIcon={<ThumbsUp className="size-4" />}>42</Button>
+<Button bottomIcon={<ThumbsDown className="size-4" />}>3</Button>
 <Button size="icon" variant="ghost" aria-label="Settings">
   <Settings className="size-4" />
 </Button>

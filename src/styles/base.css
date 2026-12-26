@@ -575,30 +575,49 @@
     }
 
     /* Optical edge compensation via logical properties (RTL/LTR agnostic) */
-    .aure-button:not(.aure-button--icon) > :first-child {
+    .aure-button:not(.aure-button--icon):not(.aure-button--vertical) > :first-child {
         margin-inline-start: var(--edge-start);
     }
 
-    .aure-button:not(.aure-button--icon) > :last-child {
+    .aure-button:not(.aure-button--icon):not(.aure-button--vertical) > :last-child {
         margin-inline-end: var(--edge-end);
     }
 
-    .aure-button:not(.aure-button--icon) > .aure-button__icon:first-child {
+    .aure-button:not(.aure-button--icon):not(.aure-button--vertical) > .aure-button__icon:first-child {
         margin-inline-start: var(--edge-icon-start);
     }
 
-    .aure-button:not(.aure-button--icon) > .aure-button__icon:last-child {
+    .aure-button:not(.aure-button--icon):not(.aure-button--vertical) > .aure-button__icon:last-child {
         margin-inline-end: var(--edge-icon-end);
     }
 
-    .aure-button:not(.aure-button--icon) > .aure-button__icon-container:first-child,
-    .aure-button:not(.aure-button--icon) > .aure-button__icon:first-child:has(> .aure-button__icon-container) {
+    .aure-button:not(.aure-button--icon):not(.aure-button--vertical) > .aure-button__icon-container:first-child,
+    .aure-button:not(.aure-button--icon):not(.aure-button--vertical) > .aure-button__icon:first-child:has(> .aure-button__icon-container) {
         margin-inline-start: var(--edge-concentric-start);
     }
 
-    .aure-button:not(.aure-button--icon) > .aure-button__icon-container:last-child,
-    .aure-button:not(.aure-button--icon) > .aure-button__icon:last-child:has(> .aure-button__icon-container) {
+    .aure-button:not(.aure-button--icon):not(.aure-button--vertical) > .aure-button__icon-container:last-child,
+    .aure-button:not(.aure-button--icon):not(.aure-button--vertical) > .aure-button__icon:last-child:has(> .aure-button__icon-container) {
         margin-inline-end: var(--edge-concentric-end);
+    }
+
+    /* Vertical stacked button layout (when topIcon / bottomIcon is used) */
+    .aure-button--vertical {
+        flex-direction: column;
+        padding-block: var(--edge-icon);
+        padding-inline-start: var(--edge-start);
+        padding-inline-end: var(--edge-end);
+        border-radius: calc(var(--button-height) / 2);
+    }
+
+    .aure-button--vertical:has(> .aure-button__icon-container:first-child),
+    .aure-button--vertical:has(> .aure-button__icon:first-child > .aure-button__icon-container) {
+        padding-block-start: var(--edge-concentric);
+    }
+
+    .aure-button--vertical:has(> .aure-button__icon-container:last-child),
+    .aure-button--vertical:has(> .aure-button__icon:last-child > .aure-button__icon-container) {
+        padding-block-end: var(--edge-concentric);
     }
 
     .aure-button__content {

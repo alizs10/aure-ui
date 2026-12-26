@@ -8,6 +8,8 @@ type SharedProps = {
     loading?: boolean;
     leftIcon?: ReactNode;
     rightIcon?: ReactNode;
+    topIcon?: ReactNode;
+    bottomIcon?: ReactNode;
     surfaceStyle?: UIStyle;
     className?: string;
     children?: ReactNode;

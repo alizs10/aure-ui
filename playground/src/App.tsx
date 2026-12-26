@@ -21,6 +21,8 @@ import {
     XCircle,
     Inbox,
     RefreshCw,
+    ThumbsUp,
+    ThumbsDown,
 } from "lucide-react";
 import {
     UIProvider,
@@ -203,6 +205,7 @@ export default function App() {
 
     // Interactive component states
     const [loadingBtn, setLoadingBtn] = useState(false);
+    const [vote, setVote] = useState<"like" | "dislike" | null>(null);
     const [checkedSm, setCheckedSm] = useState(false);
     const [checkedMd, setCheckedMd] = useState(true);
     const [checkedLg, setCheckedLg] = useState(true);
@@ -1218,6 +1221,61 @@ export default function App() {
                                             rightIcon={<ArrowRight className="size-3.5 rtl:rotate-180" />}
                                         >
                                             {t.actions.notifications}
+                                        </Button>
+                                    </div>
+                                    <div className="flex flex-wrap gap-3 items-center pt-1">
+                                        <div className="flex flex-col gap-1.5 w-fit">
+                                            <Button
+                                                variant={vote === "like" ? "success-active" : "primary"}
+                                                size="sm"
+                                                topIcon={<ThumbsUp className="size-4" />}
+                                                onClick={() =>
+                                                    setVote((v) => (v === "like" ? null : "like"))
+                                                }
+                                                aria-pressed={vote === "like"}
+                                                aria-label="Like"
+                                            >
+                                                {42 + (vote === "like" ? 1 : 0)}
+                                            </Button>
+                                            <Button
+                                                variant={
+                                                    vote === "dislike"
+                                                        ? "destructive-active"
+                                                        : "primary"
+                                                }
+                                                size="sm"
+                                                bottomIcon={<ThumbsDown className="size-4" />}
+                                                onClick={() =>
+                                                    setVote((v) =>
+                                                        v === "dislike" ? null : "dislike"
+                                                    )
+                                                }
+                                                aria-pressed={vote === "dislike"}
+                                                aria-label="Dislike"
+                                            >
+                                                {3 + (vote === "dislike" ? 1 : 0)}
+                                            </Button>
+                                        </div>
+                                        <Button
+                                            variant="primary"
+                                            topIcon={<Sparkles className="size-4" />}
+                                        >
+                                            {t.actions.createNew}
+                                        </Button>
+                                        <Button
+                                            variant="primary-active"
+                                            size="md"
+                                            bottomIcon={<ArrowRight className="size-4 rtl:rotate-180" />}
+                                        >
+                                            {t.actions.continue}
+                                        </Button>
+                                        <Button
+                                            variant="muted"
+                                            size="md"
+                                            topIcon={<Download className="size-4" />}
+                                            bottomIcon={<ExternalLink className="size-3.5" />}
+                                        >
+                                            {t.actions.export}
                                         </Button>
                                     </div>
                                 </SubGroup>
