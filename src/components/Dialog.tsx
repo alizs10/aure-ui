@@ -54,31 +54,44 @@ export function ConfirmDialog({
 
     return (
         <ModalWrapper open={open} onClose={onClose} surfaceStyle={surfaceStyle}>
-            <div className="rounded-3xl glass p-4 md:p-5 flex flex-col w-full">
-                <ModalHeader title={title} onClose={onClose} />
+            <div className="relative rounded-3xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-4 md:p-5 flex flex-col w-full overflow-hidden">
+                <div
+                    aria-hidden="true"
+                    className="glass absolute inset-0 -z-10 rounded-[inherit] pointer-events-none"
+                />
+                <ModalHeader
+                    title={title}
+                    onClose={onClose}
+                    surfaceStyle={surfaceStyle}
+                />
 
-                {description && (
-                    <Typography
-                        as="div"
-                        variant="sm"
-                        className="mt-4 text-center text-muted-foreground"
-                    >
-                        {description}
-                    </Typography>
-                )}
+                {(description || confirmInput) && (
+                    <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
+                        {description && (
+                            <Typography
+                                as="div"
+                                variant="sm"
+                                className="mt-4 text-center text-muted-foreground"
+                            >
+                                {description}
+                            </Typography>
+                        )}
 
-                {confirmInput && (
-                    <div className="mt-4">
-                        <TextInput
-                            className="text-xs placeholder:text-xs placeholder:text-muted-foreground"
-                            value={confirmInput.value}
-                            onChange={confirmInput.onChange}
-                            placeholder={confirmInput.placeholder}
-                        />
+                        {confirmInput && (
+                            <div className="mt-4">
+                                <TextInput
+                                    className="text-xs placeholder:text-xs placeholder:text-muted-foreground"
+                                    value={confirmInput.value}
+                                    onChange={confirmInput.onChange}
+                                    placeholder={confirmInput.placeholder}
+                                    surfaceStyle={surfaceStyle}
+                                />
+                            </div>
+                        )}
                     </div>
                 )}
 
-                <div className="mt-6 flex flex-wrap gap-2">
+                <div className="mt-6 flex flex-wrap gap-2 shrink-0">
                     <Button
                         onClick={onCancel}
                         variant={cancelVariant}

@@ -13,29 +13,37 @@ function s({ open: s, onClose: c, title: l, description: u, confirmText: d, canc
 		onClose: c,
 		surfaceStyle: b,
 		children: /* @__PURE__ */ o("div", {
-			className: "rounded-3xl glass p-4 md:p-5 flex flex-col w-full",
+			className: "relative rounded-3xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-4 md:p-5 flex flex-col w-full overflow-hidden",
 			children: [
+				/* @__PURE__ */ a("div", {
+					"aria-hidden": "true",
+					className: "glass absolute inset-0 -z-10 rounded-[inherit] pointer-events-none"
+				}),
 				/* @__PURE__ */ a(n, {
 					title: l,
-					onClose: c
+					onClose: c,
+					surfaceStyle: b
 				}),
-				u && /* @__PURE__ */ a(e, {
-					as: "div",
-					variant: "sm",
-					className: "mt-4 text-center text-muted-foreground",
-					children: u
-				}),
-				y && /* @__PURE__ */ a("div", {
-					className: "mt-4",
-					children: /* @__PURE__ */ a(i, {
-						className: "text-xs placeholder:text-xs placeholder:text-muted-foreground",
-						value: y.value,
-						onChange: y.onChange,
-						placeholder: y.placeholder
-					})
+				(u || y) && /* @__PURE__ */ o("div", {
+					className: "flex-1 min-h-0 overflow-y-auto scrollbar-hide",
+					children: [u && /* @__PURE__ */ a(e, {
+						as: "div",
+						variant: "sm",
+						className: "mt-4 text-center text-muted-foreground",
+						children: u
+					}), y && /* @__PURE__ */ a("div", {
+						className: "mt-4",
+						children: /* @__PURE__ */ a(i, {
+							className: "text-xs placeholder:text-xs placeholder:text-muted-foreground",
+							value: y.value,
+							onChange: y.onChange,
+							placeholder: y.placeholder,
+							surfaceStyle: b
+						})
+					})]
 				}),
 				/* @__PURE__ */ o("div", {
-					className: "mt-6 flex flex-wrap gap-2",
+					className: "mt-6 flex flex-wrap gap-2 shrink-0",
 					children: [/* @__PURE__ */ a(t, {
 						onClick: m,
 						variant: g,

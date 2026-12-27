@@ -14,7 +14,10 @@ export interface ModalHeaderProps {
 
 export function ModalHeader({ onClose, title, hideClose, surfaceStyle }: ModalHeaderProps) {
     return (
-        <div data-style={surfaceStyle} className="relative flex-center-between">
+        <div
+            data-style={surfaceStyle}
+            className="aure-modal-header relative flex-center-between shrink-0"
+        >
             <Typography as="h4" variant="lg">
                 {title}
             </Typography>

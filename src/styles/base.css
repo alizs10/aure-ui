@@ -535,6 +535,68 @@
     .aure-button:active {
         transform: none;
     }
+
+    .aure-modal-backdrop,
+    .aure-modal-drawer,
+    .aure-modal-dialog {
+        transition: none !important;
+    }
+}
+
+/* ==========================================
+   Modal & Bottom Drawer Transitions
+   ========================================== */
+.aure-modal-backdrop {
+    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    transition: opacity 0.2s ease;
+}
+
+.aure-modal-backdrop--drawer {
+    transition: opacity 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.aure-modal-backdrop[data-swiping] {
+    transition: none;
+}
+
+.aure-modal-backdrop[data-starting-style],
+.aure-modal-backdrop[data-ending-style] {
+    opacity: 0;
+}
+
+.aure-modal-backdrop[data-ending-style][data-swipe-dismiss] {
+    transition-duration: calc(350ms * var(--drawer-swipe-strength, 1));
+}
+
+.aure-modal-drawer {
+    transform: translateY(max(0px, var(--drawer-swipe-movement-y, 0px)));
+    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+    will-change: transform;
+}
+
+.aure-modal-drawer[data-swiping] {
+    transform: translateY(max(0px, var(--drawer-swipe-movement-y, 0px))) !important;
+    transition: none;
+    user-select: none;
+}
+
+.aure-modal-drawer[data-starting-style],
+.aure-modal-drawer[data-ending-style] {
+    transform: translateY(100%) !important;
+}
+
+.aure-modal-drawer[data-ending-style][data-swipe-dismiss] {
+    transition-duration: calc(350ms * var(--drawer-swipe-strength, 1));
+}
+
+.aure-modal-drawer > :not(.aure-modal-drawer__handle),
+.aure-modal-dialog > * {
+    min-height: 0;
+    max-height: 100%;
+}
+
+.aure-modal-drawer .aure-modal-header {
+    padding-top: 0.5rem;
 }
 
 /* ==========================================

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode } from "react";
 import type { UIStyle } from "../../tokens";
 export type ModalSize = "sm" | "md" | "lg" | "xl";
 export interface ModalProps {

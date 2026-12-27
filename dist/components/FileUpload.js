@@ -617,7 +617,7 @@ function D({ files: _, onChange: v, multiple: b = !1, accept: C, maxSize: w, cur
 				size: "xl",
 				surfaceStyle: M,
 				children: J && /* @__PURE__ */ g("div", {
-					className: "relative rounded-3xl p-4 md:p-5 flex flex-col gap-4 w-full",
+					className: "relative rounded-3xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-4 md:p-5 flex flex-col gap-4 w-full overflow-hidden",
 					children: [
 						/* @__PURE__ */ h("div", {
 							"aria-hidden": "true",
@@ -629,7 +629,7 @@ function D({ files: _, onChange: v, multiple: b = !1, accept: C, maxSize: w, cur
 							surfaceStyle: M
 						}),
 						/* @__PURE__ */ h("div", {
-							className: "flex-center overflow-hidden rounded-2xl border border-border bg-(--aure-inset-background)",
+							className: "flex-center min-h-0 flex-1 overflow-hidden rounded-2xl border border-border bg-(--aure-inset-background)",
 							children: $ === "image" && J.src ? /* @__PURE__ */ h("img", {
 								src: J.src,
 								alt: J.name,
@@ -663,7 +663,7 @@ function D({ files: _, onChange: v, multiple: b = !1, accept: C, maxSize: w, cur
 							})
 						}),
 						/* @__PURE__ */ g("div", {
-							className: "flex flex-wrap items-center justify-between gap-2",
+							className: "flex flex-wrap items-center justify-between gap-2 shrink-0",
 							children: [/* @__PURE__ */ g("div", {
 								className: "flex flex-wrap items-center gap-1.5",
 								children: [

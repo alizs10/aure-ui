@@ -609,15 +609,15 @@ Standalone animated expand/collapse primitive built on `@base-ui/react/collapsib
 
 ### `Modal` / `ModalWrapper` & `ModalHeader` (`@aure/ui/modal`)
 
-Dialog overlay built on `@base-ui/react/dialog`. `ModalWrapper` is an alias for `Modal`.
+Responsive dialog overlay built on `@base-ui/react/dialog` (desktop `>= 640px`) and `@base-ui/react/drawer` (mobile `< 640px`). On mobile viewports, `Modal` automatically renders as a full-width rounded (`rounded-3xl`, `max-h-[85dvh]`) bottom drawer with a top drag handle, slide-up/down transitions, swipe-down-to-dismiss gesture, and virtual-keyboard-aware bottom inset. `ModalWrapper` is an alias for `Modal`.
 
-> **Important**: `Modal` renders the blurred backdrop (`zIndex: 999`) and a max-width/max-height container (`Dialog.Popup`), **without** background/padding styles. Always wrap your modal content in a styled card (typically `rounded-3xl glass p-4 md:p-5`).
+> **Important**: `Modal` renders the blurred backdrop (`zIndex: 999`) and a responsive popup/drawer container (`Dialog.Popup` / `Drawer.Popup`), **without** background/padding styles. Always wrap your modal content in a styled card (typically `rounded-3xl glass p-4 md:p-5`).
 
 - **`ModalProps`**:
   - `open: boolean` (required)
   - `onClose: () => void` (required)
   - `children: ReactNode` (required)
-  - `size?: "sm" | "md" | "lg" | "xl"` (default `"md"`; maps to `max-w-sm`, `max-w-md`, `max-w-lg`, `max-w-2xl`)
+  - `size?: "sm" | "md" | "lg" | "xl"` (default `"md"`; maps to `max-w-sm`, `max-w-md`, `max-w-lg`, `max-w-2xl` on `>= 640px`; mobile drawers always span full width)
   - `className?: string`
 - **`ModalHeaderProps`**:
   - `title: string` (required)
@@ -637,7 +637,7 @@ Dialog overlay built on `@base-ui/react/dialog`. `ModalWrapper` is an alias for 
 
 ### `ConfirmDialog` (`@aure/ui/dialog`)
 
-Ready-to-use confirmation modal built with `ModalWrapper`, `ModalHeader`, `TextInput`, and two action `Button`s.
+Ready-to-use confirmation modal built with `ModalWrapper`, `ModalHeader`, `TextInput`, and two action `Button`s. Automatically renders as a bottom drawer on mobile viewports (`< 640px`) with safe-area bottom padding and a scrollable body area.
 
 - **Props (`ConfirmDialogProps`)**:
   - `open: boolean` (required)

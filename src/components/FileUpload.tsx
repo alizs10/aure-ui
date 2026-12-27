@@ -1122,7 +1122,7 @@ export function FileUpload({
                     surfaceStyle={surfaceStyle}
                 >
                     {previewItem && (
-                        <div className="relative rounded-3xl p-4 md:p-5 flex flex-col gap-4 w-full">
+                        <div className="relative rounded-3xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-4 md:p-5 flex flex-col gap-4 w-full overflow-hidden">
                             <div
                                 aria-hidden="true"
                                 className="glass absolute inset-0 -z-10 rounded-[inherit] pointer-events-none"
@@ -1133,7 +1133,7 @@ export function FileUpload({
                                 surfaceStyle={surfaceStyle}
                             />
 
-                            <div className="flex-center overflow-hidden rounded-2xl border border-border bg-(--aure-inset-background)">
+                            <div className="flex-center min-h-0 flex-1 overflow-hidden rounded-2xl border border-border bg-(--aure-inset-background)">
                                 {previewModalKind === "image" && previewItem.src ? (
                                     <img
                                         src={previewItem.src}
@@ -1171,7 +1171,7 @@ export function FileUpload({
                                 )}
                             </div>
 
-                            <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
                                 <div className="flex flex-wrap items-center gap-1.5">
                                     <Badge
                                         variant={
