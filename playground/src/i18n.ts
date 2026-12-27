@@ -44,6 +44,8 @@ export const translations = {
             feedback: "Progress & Skeleton",
             result: "Result",
             overlays: "Overlays & Toasts",
+            navigation: "Navigation",
+            table: "Tables & Data",
         },
         typography: {
             title: "Typography",
@@ -242,6 +244,27 @@ export const translations = {
             placeholder: "Type DELETE to confirm",
             deletedToast: "Deleted!",
         },
+        navigation: {
+            title: "Breadcrumbs & Pagination",
+            description:
+                "Accessible breadcrumb trails with glass/ghost pills and ellipsis collapsing, paired with range pagination.",
+            breadcrumbsGlass: "Breadcrumbs (Glass & Sizes)",
+            breadcrumbsCollapsed: "Collapsed (maxItems=3) & Custom Separator",
+            paginationVariants: "Pagination (Glass, Ghost & Compact)",
+        },
+        table: {
+            title: "Table & DataTable",
+            description:
+                "Composable Glass/Solid table primitives, toolbar, pagination bar, and typed DataTable with sorting, search, and selection.",
+            dataTableLabel: "Interactive DataTable (Search, Sort, Selection & Pagination)",
+            composableLabel: "Composable Table (Striped, Compact & Footer Totals)",
+            loadingToggle: "Loading",
+            emptyToggle: "Empty",
+            searchPlaceholder: "Search team members...",
+            bulkArchive: "Archive",
+            emptyTitle: "No matching members",
+            emptyDesc: "Try clearing the search query or toggling the empty preview off.",
+        },
     },
     fa: {
         header: {
@@ -286,6 +309,8 @@ export const translations = {
             feedback: "پیشرفت و اسکلت",
             result: "نتیجه",
             overlays: "پنجره‌ها و اعلان‌ها",
+            navigation: "مسیریابی",
+            table: "جدول و داده",
         },
         typography: {
             title: "تایپوگرافی",
@@ -483,6 +508,27 @@ export const translations = {
             cancelText: "انصراف",
             placeholder: "برای تأیید عبارت حذف را بنویسید",
             deletedToast: "حذف شد!",
+        },
+        navigation: {
+            title: "مسیر راهنما و صفحه‌بندی",
+            description:
+                "مسیرهای Breadcrumbs با ظاهر شیشه‌ای/شفاف و جمع‌شدن خودکار، همراه با کنترل صفحه‌بندی.",
+            breadcrumbsGlass: "مسیر راهنما (شیشه‌ای و اندازه‌ها)",
+            breadcrumbsCollapsed: "حالت خلاصه‌شده (maxItems=3) و جداکننده سفارشی",
+            paginationVariants: "صفحه‌بندی (شیشه‌ای، شفاف و فشرده)",
+        },
+        table: {
+            title: "جدول و جدول داده",
+            description:
+                "کامپوننت‌های ترکیبی جدول، نوار ابزار، صفحه‌بندی جدول و DataTable با مرتب‌سازی، جستجو و انتخاب ردیف.",
+            dataTableLabel: "جدول داده تعاملی (جستجو، مرتب‌سازی، انتخاب و صفحه‌بندی)",
+            composableLabel: "جدول ترکیبی (راه‌راه، فشرده و جمع ستون)",
+            loadingToggle: "بارگذاری",
+            emptyToggle: "حالت خالی",
+            searchPlaceholder: "جستجوی اعضای تیم...",
+            bulkArchive: "بایگانی",
+            emptyTitle: "عضوی یافت نشد",
+            emptyDesc: "عبارت جستجو را پاک کنید یا حالت خالی را غیرفعال نمایید.",
         },
     },
 } as const;

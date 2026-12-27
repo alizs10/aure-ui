@@ -39,6 +39,10 @@
       "types": "./dist/components/Badge.d.ts",
       "import": "./dist/components/Badge.js"
     },
+    "./breadcrumbs": {
+      "types": "./dist/components/Breadcrumbs.d.ts",
+      "import": "./dist/components/Breadcrumbs.js"
+    },
     "./button": {
       "types": "./dist/components/Button.d.ts",
       "import": "./dist/components/Button.js"
@@ -91,6 +95,10 @@
       "types": "./dist/components/modal/index.d.ts",
       "import": "./dist/components/modal/index.js"
     },
+    "./pagination": {
+      "types": "./dist/components/Pagination.d.ts",
+      "import": "./dist/components/Pagination.js"
+    },
     "./password-input": {
       "types": "./dist/components/PasswordInput.d.ts",
       "import": "./dist/components/PasswordInput.js"
@@ -118,6 +126,10 @@
     "./slider": {
       "types": "./dist/components/Slider.d.ts",
       "import": "./dist/components/Slider.js"
+    },
+    "./table": {
+      "types": "./dist/components/table/index.d.ts",
+      "import": "./dist/components/table/index.js"
     },
     "./tabs": {
       "types": "./dist/components/Tabs.d.ts",

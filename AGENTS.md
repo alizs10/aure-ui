@@ -81,6 +81,7 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/accordion` | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionPanel`, `AccordionProps`, `AccordionItemProps`, `AccordionTriggerProps`, `AccordionPanelProps` |
 | `@aure/ui/avatar` | `Avatar`, `AvatarGroup`, `AvatarProps`, `AvatarGroupProps`, `AvatarSize`, `AvatarDirection` |
 | `@aure/ui/badge` | `Badge`, `BadgeProps`, `BadgeSize`, `BadgeVariant` |
+| `@aure/ui/breadcrumbs` | `Breadcrumbs`, `BreadcrumbsList`, `BreadcrumbsItem`, `BreadcrumbsLink`, `BreadcrumbsPage`, `BreadcrumbsSeparator`, `BreadcrumbsEllipsis`, `BreadcrumbsProps`, `BreadcrumbsListProps`, `BreadcrumbsItemProps`, `BreadcrumbsLinkProps`, `BreadcrumbsPageProps`, `BreadcrumbsSeparatorProps`, `BreadcrumbsEllipsisProps`, `BreadcrumbsSize`, `BreadcrumbsVariant`, `BreadcrumbItemData` |
 | `@aure/ui/button` | `Button`, `ButtonProps`, `ButtonSize`, `ButtonVariant`, `LinkButtonProps`, `NativeButtonProps` |
 | `@aure/ui/checkbox` | `Checkbox`, `CheckboxProps`, `CheckboxSize` |
 | `@aure/ui/circular-progress-bar` | `CircularProgressBar`, `CircularProgressBarProps`, `CircularProgressSegment` |
@@ -94,6 +95,7 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/item-tooltip` | `ItemTooltip`, `ItemTooltipProps` |
 | `@aure/ui/label-input` | `LabelInput`, `LabelInputProps` |
 | `@aure/ui/modal` | `Modal`, `ModalWrapper`, `ModalHeader`, `ModalProps`, `ModalSize`, `ModalHeaderProps` |
+| `@aure/ui/pagination` | `Pagination`, `getPaginationItems`, `PaginationProps`, `PaginationSize`, `PaginationVariant`, `PaginationItem` |
 | `@aure/ui/password-input` | `PasswordInput`, `PasswordInputProps` |
 | `@aure/ui/popup` | `Popup`, `PopupProps` |
 | `@aure/ui/progress-bar` | `ProgressBar`, `ProgressBarProps`, `ProgressBarSize` |
@@ -101,6 +103,7 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/result` | `Result`, `ResultProps`, `ResultVariant` |
 | `@aure/ui/skeleton` | `Skeleton`, `SkeletonProps` |
 | `@aure/ui/slider` | `Slider`, `SliderProps` |
+| `@aure/ui/table` | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableEmpty`, `TableLoading`, `TableToolbar`, `TablePagination`, `DataTable`, and all table/data-table TypeScript types |
 | `@aure/ui/tabs` | `Tabs`, `TabsList`, `TabsTab`, `TabsPanel`, `TabsProps`, `TabsListProps`, `TabsTabProps`, `TabsPanelProps`, `TabsSize`, `TabsOrientation` |
 | `@aure/ui/text-area` | `TextArea`, `TextAreaProps` |
 | `@aure/ui/text-input` | `TextInput`, `TextInputProps` |
@@ -584,6 +587,38 @@ Glass loading placeholder with horizontal shimmer animation.
 
 ---
 
+### `Breadcrumbs` (`@aure/ui/breadcrumbs`)
+
+Accessible navigation breadcrumb trail (`<nav aria-label="Breadcrumb">`) with `UIProvider` link adapter support, RTL-aware separators, optional `glass` pill container (`variant="glass" | "ghost"`), and either composable JSX or data-driven `items` with `maxItems` ellipsis collapsing.
+
+- **Exports**: `Breadcrumbs`, `BreadcrumbsList`, `BreadcrumbsItem`, `BreadcrumbsLink`, `BreadcrumbsPage`, `BreadcrumbsSeparator`, `BreadcrumbsEllipsis`
+- **`BreadcrumbsProps`**: `size?: "sm" | "md" | "lg"` (default `"md"`), `variant?: "glass" | "ghost"` (default `"glass"`), `separator?: ReactNode`, `items?: readonly BreadcrumbItemData[]`, `maxItems?: number`, `itemsBeforeCollapse?: number` (default `1`), `itemsAfterCollapse?: number` (default `2`), `listClassName?`, `surfaceStyle?`
+- **`BreadcrumbsLinkProps`**: `href?` (uses `UIProvider`'s `linkComponent` for internal routes, `<button type="button">` when omitted), `leftIcon?`, `rightIcon?`, `disabled?`, `active?`, `surfaceStyle?`
+
+---
+
+### `Pagination` (`@aure/ui/pagination`)
+
+Accessible range pagination bar (`<nav aria-label="Pagination">`) using `Button` controls with smart ellipsis collapsing, controlled or uncontrolled page state, RTL-aware arrows, and `compact` mode.
+
+- **Exports**: `Pagination`, `getPaginationItems`
+- **`PaginationProps`**: `page?`, `defaultPage?: number` (default `1`), `totalPages: number` (required), `onPageChange?: (page: number) => void`, `siblingCount?: number` (default `1`), `boundaryCount?: number` (default `1`), `size?: "xs" | "sm" | "md" | "lg"` (default `"sm"`), `variant?: "glass" | "ghost"` (default `"glass"`), `showFirstLast?: boolean` (default `false`), `showPrevNext?: boolean` (default `true`), `compact?: boolean` (default `false`), `disabled?`, `surfaceStyle?`
+
+---
+
+### `Table`, `TableToolbar`, `TablePagination` & `DataTable` (`@aure/ui/table`)
+
+Composable Glass/Solid table primitives and a full-featured generic `DataTable<T>` supporting sorting, search filtering, `Checkbox` row selection with bulk actions, loading skeletons, empty state, and `TablePagination` (`Dropdown` rows-per-page + `Pagination`).
+
+- **Table Primitives**: `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableEmpty`, `TableLoading`
+- **`TableProps`**: `size?: "sm" | "md" | "lg"` (default `"md"`), `variant?: "glass" | "ghost"` (default `"glass"`), `striped?: boolean` (default `false`), `hoverable?: boolean` (default `true`), `stickyHeader?: boolean` (default `false`), `wrapperClassName?`, `scrollClassName?`, `surfaceStyle?`
+- **`TableHeadProps`**: `align?: "start" | "center" | "end"`, `sortable?: boolean`, `sortDirection?: "asc" | "desc" | false`, `onSort?: () => void`
+- **`TableToolbarProps`**: `searchValue?`, `onSearchChange?`, `searchPlaceholder?`, `showSearch?`, `selectedCount?`, `selectedLabel?`, `onClearSelection?`, `bulkActions?`, `leftContent?`, `rightContent?`, `variant?: "glass" | "ghost"`, `surfaceStyle?`
+- **`TablePaginationProps`**: `page`, `totalPages?`, `totalItems?`, `pageSize?`, `pageSizeOptions?`, `onPageChange`, `onPageSizeChange?`, `formatSummary?`, `pageSizeLabel?`, `showPageSizeSelector?`, `size?`, `paginationVariant?`, `variant?: "glass" | "ghost"`, `showFirstLast?`, `compact?`, `disabled?`, `surfaceStyle?`
+- **`DataTableProps<T>`**: `data`, `columns: DataTableColumn<T>[]`, `getRowId?`, `size?`, `variant?`, `striped?`, `hoverable?`, `stickyHeader?`, `loading?`, `loadingRows?`, `emptyIcon?`, `emptyTitle?`, `emptyDescription?`, `emptyAction?`, `sort?`, `defaultSort?`, `onSortChange?`, `manualSorting?`, `searchable?`, `searchValue?`, `onSearchChange?`, `searchPlaceholder?`, `manualFiltering?`, `toolbarLeft?`, `toolbarRight?`, `selectable?`, `selectedRowIds?`, `defaultSelectedRowIds?`, `onSelectedRowIdsChange?`, `bulkActions?`, `paginated?`, `page?`, `defaultPage?`, `pageSize?`, `defaultPageSize?`, `pageSizeOptions?`, `totalItems?`, `onPageChange?`, `onPageSizeChange?`, `manualPagination?`, `onRowClick?`, `surfaceStyle?`
+
+---
+
 ### `Accordion` (`@aure/ui/accordion`)
 
 Animated multi-item disclosure built on `@base-ui/react/accordion` with `glass` item surfaces and rotating `ChevronDownIcon` triggers.
@@ -749,7 +784,7 @@ src/
     glass.css               # Glass light & dark semantic tokens
     solid.css               # [data-style="solid"] light & dark semantic tokens
     toaster.css             # Toast keyframe animations
-  components/               # React components + modal/ subdirectory
+  components/               # React components + modal/ and table/ subdirectories
 scripts/build-css.mjs       # Generates dist/styles.css, dist/glass.css, dist/solid.css
 playground/                 # Interactive Vite app testing all components, themes, accents, blurs
 ```

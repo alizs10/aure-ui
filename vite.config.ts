@@ -46,6 +46,10 @@ export default defineConfig({
           rootDir,
           "src/components/modal/index.ts"
         ),
+        "components/table/index": resolve(
+          rootDir,
+          "src/components/table/index.ts"
+        ),
       },
       formats: ["es"],
     },

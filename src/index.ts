@@ -67,6 +67,25 @@ export {
     type BadgeVariant,
 } from "./components/Badge";
 export {
+    Breadcrumbs,
+    BreadcrumbsList,
+    BreadcrumbsItem,
+    BreadcrumbsLink,
+    BreadcrumbsPage,
+    BreadcrumbsSeparator,
+    BreadcrumbsEllipsis,
+    type BreadcrumbsProps,
+    type BreadcrumbsListProps,
+    type BreadcrumbsItemProps,
+    type BreadcrumbsLinkProps,
+    type BreadcrumbsPageProps,
+    type BreadcrumbsSeparatorProps,
+    type BreadcrumbsEllipsisProps,
+    type BreadcrumbsSize,
+    type BreadcrumbsVariant,
+    type BreadcrumbItemData,
+} from "./components/Breadcrumbs";
+export {
     Button,
     type ButtonProps,
     type ButtonSize,
@@ -137,6 +156,14 @@ export {
     type ModalHeaderProps,
 } from "./components/modal";
 export {
+    Pagination,
+    getPaginationItems,
+    type PaginationProps,
+    type PaginationSize,
+    type PaginationVariant,
+    type PaginationItem,
+} from "./components/Pagination";
+export {
     PasswordInput,
     type PasswordInputProps,
 } from "./components/PasswordInput";
@@ -153,6 +180,43 @@ export {
 } from "./components/Result";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
+export {
+    Table,
+    TableHeader,
+    TableBody,
+    TableFooter,
+    TableRow,
+    TableHead,
+    TableCell,
+    TableCaption,
+    TableEmpty,
+    TableLoading,
+    TableToolbar,
+    TablePagination,
+    DataTable,
+    type TableProps,
+    type TableSize,
+    type TableVariant,
+    type TableAlign,
+    type SortDirection,
+    type TableHeaderProps,
+    type TableBodyProps,
+    type TableFooterProps,
+    type TableRowProps,
+    type TableHeadProps,
+    type TableCellProps,
+    type TableCaptionProps,
+    type TableEmptyProps,
+    type TableLoadingProps,
+    type TableToolbarProps,
+    type TableToolbarVariant,
+    type TablePaginationProps,
+    type TablePaginationSummary,
+    type TablePaginationVariant,
+    type DataTableProps,
+    type DataTableColumn,
+    type DataTableSortState,
+} from "./components/table";
 export {
     Tabs,
     TabsList,

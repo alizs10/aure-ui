@@ -23,6 +23,9 @@ import {
     RefreshCw,
     ThumbsUp,
     ThumbsDown,
+    Home,
+    Folder,
+    Archive,
 } from "lucide-react";
 import {
     UIProvider,
@@ -33,6 +36,12 @@ import {
     Avatar,
     AvatarGroup,
     Badge,
+    Breadcrumbs,
+    BreadcrumbsList,
+    BreadcrumbsItem,
+    BreadcrumbsLink,
+    BreadcrumbsPage,
+    BreadcrumbsSeparator,
     Button,
     Checkbox,
     CircularProgressBar,
@@ -42,6 +51,7 @@ import {
     CollapsiblePanel,
     ColorPicker,
     ConfirmDialog,
+    DataTable,
     Dropdown,
     FileUpload,
     FormField,
@@ -49,12 +59,20 @@ import {
     LabelInput,
     Modal,
     ModalHeader,
+    Pagination,
     PasswordInput,
     Popup,
     ProgressBar,
     Result,
     Skeleton,
     Slider,
+    Table,
+    TableHeader,
+    TableBody,
+    TableFooter,
+    TableRow,
+    TableHead,
+    TableCell,
     Tabs,
     TabsList,
     TabsTab,
@@ -69,6 +87,7 @@ import {
     type Accent,
     type UIStyle,
     type ColorOption,
+    type DataTableColumn,
 } from "../../src";
 import { translations, type Lang } from "./i18n";
 
@@ -81,7 +100,9 @@ type Category =
     | "controls"
     | "feedback"
     | "result"
-    | "overlays";
+    | "overlays"
+    | "navigation"
+    | "table";
 
 const CATEGORY_IDS: Category[] = [
     "all",
@@ -93,6 +114,28 @@ const CATEGORY_IDS: Category[] = [
     "feedback",
     "result",
     "overlays",
+    "navigation",
+    "table",
+];
+
+interface DemoMember {
+    id: string;
+    name: string;
+    role: string;
+    status: "Active" | "Pending" | "Idle";
+    commits: number;
+    avatar?: string;
+}
+
+const DEMO_MEMBERS: DemoMember[] = [
+    { id: "1", name: "Ada Lovelace", role: "Principal Architect", status: "Active", commits: 412 },
+    { id: "2", name: "Grace Hopper", role: "Compiler Lead", status: "Active", commits: 389 },
+    { id: "3", name: "Alan Turing", role: "Systems Researcher", status: "Pending", commits: 275 },
+    { id: "4", name: "Margaret Hamilton", role: "Flight Software", status: "Active", commits: 518 },
+    { id: "5", name: "Linus Torvalds", role: "Kernel Maintainer", status: "Active", commits: 640 },
+    { id: "6", name: "Ken Thompson", role: "Unix Engineer", status: "Idle", commits: 194 },
+    { id: "7", name: "Barbara Liskov", role: "Distributed Systems", status: "Active", commits: 302 },
+    { id: "8", name: "Donald Knuth", role: "Algorithms Lead", status: "Pending", commits: 221 },
 ];
 
 function Section({
@@ -227,6 +270,62 @@ export default function App() {
     const [modalOpen, setModalOpen] = useState(false);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [confirmTextInput, setConfirmTextInput] = useState("");
+    const [demoPage, setDemoPage] = useState(3);
+    const [tableLoading, setTableLoading] = useState(false);
+    const [tableEmpty, setTableEmpty] = useState(false);
+
+    const memberColumns: DataTableColumn<DemoMember>[] = [
+        {
+            id: "name",
+            header: "Member",
+            accessorKey: "name",
+            sortable: true,
+            cell: (row) => (
+                <div className="flex items-center gap-2.5">
+                    <Avatar size="xs" alt={row.name} />
+                    <span className="font-medium">{row.name}</span>
+                </div>
+            ),
+        },
+        {
+            id: "role",
+            header: "Role",
+            accessorKey: "role",
+            sortable: true,
+            cell: (row) => (
+                <span className="text-muted-foreground">{row.role}</span>
+            ),
+        },
+        {
+            id: "status",
+            header: "Status",
+            accessorKey: "status",
+            sortable: true,
+            cell: (row) => (
+                <Badge
+                    size="xs"
+                    withDot
+                    variant={
+                        row.status === "Active"
+                            ? "success"
+                            : row.status === "Pending"
+                              ? "warning"
+                              : "secondary"
+                    }
+                >
+                    {row.status}
+                </Badge>
+            ),
+        },
+        {
+            id: "commits",
+            header: "Commits",
+            accessorKey: "commits",
+            sortable: true,
+            align: "end",
+            numeric: true,
+        },
+    ];
 
     useEffect(() => {
         document.documentElement.lang = lang;
@@ -2209,6 +2308,227 @@ export default function App() {
                                         </Tabs>
                                     </SubGroup>
                                 </div>
+                            </Section>
+                        )}
+
+                        {/* Breadcrumbs & Pagination */}
+                        {show("navigation") && (
+                            <Section
+                                title={t.navigation.title}
+                                description={t.navigation.description}
+                                className="lg:col-span-2"
+                            >
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <SubGroup label={t.navigation.breadcrumbsGlass}>
+                                        <div className="flex flex-col gap-3 items-start">
+                                            <Breadcrumbs size="sm">
+                                                <BreadcrumbsList>
+                                                    <BreadcrumbsItem>
+                                                        <BreadcrumbsLink
+                                                            href="#home"
+                                                            leftIcon={<Home className="size-3" />}
+                                                            onClick={(e) => e.preventDefault()}
+                                                        >
+                                                            Home
+                                                        </BreadcrumbsLink>
+                                                    </BreadcrumbsItem>
+                                                    <BreadcrumbsSeparator />
+                                                    <BreadcrumbsItem>
+                                                        <BreadcrumbsLink
+                                                            href="#docs"
+                                                            onClick={(e) => e.preventDefault()}
+                                                        >
+                                                            Docs
+                                                        </BreadcrumbsLink>
+                                                    </BreadcrumbsItem>
+                                                    <BreadcrumbsSeparator />
+                                                    <BreadcrumbsItem>
+                                                        <BreadcrumbsPage>Breadcrumbs</BreadcrumbsPage>
+                                                    </BreadcrumbsItem>
+                                                </BreadcrumbsList>
+                                            </Breadcrumbs>
+
+                                            <Breadcrumbs
+                                                size="md"
+                                                items={[
+                                                    { label: "Workspace", href: "#ws", icon: <Folder className="size-3.5" />, onClick: (e) => e.preventDefault() },
+                                                    { label: "Aure UI", href: "#aure", onClick: (e) => e.preventDefault() },
+                                                    { label: "Components" },
+                                                ]}
+                                            />
+
+                                            <Breadcrumbs
+                                                size="lg"
+                                                variant="ghost"
+                                                items={[
+                                                    { label: "Root", href: "#root", onClick: (e) => e.preventDefault() },
+                                                    { label: "Settings", href: "#settings", onClick: (e) => e.preventDefault() },
+                                                    { label: "Disabled", href: "#disabled", disabled: true },
+                                                    { label: "Billing" },
+                                                ]}
+                                            />
+                                        </div>
+                                    </SubGroup>
+
+                                    <SubGroup label={t.navigation.breadcrumbsCollapsed}>
+                                        <div className="flex flex-col gap-3 items-start">
+                                            <Breadcrumbs
+                                                maxItems={3}
+                                                itemsBeforeCollapse={1}
+                                                itemsAfterCollapse={2}
+                                                items={[
+                                                    { label: "Home", href: "#home", onClick: (e) => e.preventDefault() },
+                                                    { label: "Projects", href: "#projects", onClick: (e) => e.preventDefault() },
+                                                    { label: "Aure UI", href: "#aure", onClick: (e) => e.preventDefault() },
+                                                    { label: "Packages", href: "#packages", onClick: (e) => e.preventDefault() },
+                                                    { label: "Table" },
+                                                ]}
+                                            />
+
+                                            <Breadcrumbs
+                                                separator={<span className="text-xs px-1">/</span>}
+                                                items={[
+                                                    { label: "src", href: "#src", onClick: (e) => e.preventDefault() },
+                                                    { label: "components", href: "#comp", onClick: (e) => e.preventDefault() },
+                                                    { label: "table", href: "#tbl", onClick: (e) => e.preventDefault() },
+                                                    { label: "DataTable.tsx" },
+                                                ]}
+                                            />
+                                        </div>
+                                    </SubGroup>
+
+                                    <div className="md:col-span-2">
+                                        <SubGroup label={t.navigation.paginationVariants}>
+                                            <div className="flex flex-col gap-3 items-start">
+                                                <Pagination
+                                                    page={demoPage}
+                                                    totalPages={12}
+                                                    onPageChange={setDemoPage}
+                                                    showFirstLast
+                                                />
+                                                <div className="flex flex-wrap items-center gap-3">
+                                                    <Pagination
+                                                        page={demoPage}
+                                                        totalPages={12}
+                                                        onPageChange={setDemoPage}
+                                                        variant="ghost"
+                                                        size="xs"
+                                                    />
+                                                    <Pagination
+                                                        page={demoPage}
+                                                        totalPages={12}
+                                                        onPageChange={setDemoPage}
+                                                        compact
+                                                        size="sm"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </SubGroup>
+                                    </div>
+                                </div>
+                            </Section>
+                        )}
+
+                        {/* Table & DataTable */}
+                        {show("table") && (
+                            <Section
+                                title={t.table.title}
+                                description={t.table.description}
+                                className="lg:col-span-2"
+                            >
+                                <SubGroup label={t.table.dataTableLabel}>
+                                    <DataTable
+                                        data={tableEmpty ? [] : DEMO_MEMBERS}
+                                        columns={memberColumns}
+                                        searchable
+                                        searchPlaceholder={t.table.searchPlaceholder}
+                                        selectable
+                                        paginated
+                                        defaultPageSize={5}
+                                        pageSizeOptions={[5, 8, 10]}
+                                        showFirstLast
+                                        loading={tableLoading}
+                                        loadingRows={5}
+                                        emptyTitle={t.table.emptyTitle}
+                                        emptyDescription={t.table.emptyDesc}
+                                        bulkActions={(rows, clear) => (
+                                            <Button
+                                                size="xs"
+                                                variant="destructive"
+                                                leftIcon={<Archive className="size-3.5" />}
+                                                onClick={() => {
+                                                    toast.info(`Archived ${rows.length} member(s)`);
+                                                    clear();
+                                                }}
+                                            >
+                                                {t.table.bulkArchive}
+                                            </Button>
+                                        )}
+                                        toolbarRight={
+                                            <div className="flex items-center gap-2">
+                                                <Button
+                                                    size="xs"
+                                                    variant={tableLoading ? "primary-active" : "primary"}
+                                                    onClick={() => setTableLoading((v) => !v)}
+                                                >
+                                                    {t.table.loadingToggle}
+                                                </Button>
+                                                <Button
+                                                    size="xs"
+                                                    variant={tableEmpty ? "warning-active" : "primary"}
+                                                    onClick={() => setTableEmpty((v) => !v)}
+                                                >
+                                                    {t.table.emptyToggle}
+                                                </Button>
+                                            </div>
+                                        }
+                                    />
+                                </SubGroup>
+
+                                <SubGroup label={t.table.composableLabel}>
+                                    <Table size="sm" striped>
+                                        <TableHeader>
+                                            <TableRow hoverable={false}>
+                                                <TableHead>Invoice</TableHead>
+                                                <TableHead>Status</TableHead>
+                                                <TableHead>Method</TableHead>
+                                                <TableHead align="end">Amount</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            <TableRow>
+                                                <TableCell className="font-medium">INV-001</TableCell>
+                                                <TableCell>
+                                                    <Badge size="xs" variant="success">Paid</Badge>
+                                                </TableCell>
+                                                <TableCell className="text-muted-foreground">Card</TableCell>
+                                                <TableCell align="end" numeric>$250.00</TableCell>
+                                            </TableRow>
+                                            <TableRow selected>
+                                                <TableCell className="font-medium">INV-002</TableCell>
+                                                <TableCell>
+                                                    <Badge size="xs" variant="warning">Pending</Badge>
+                                                </TableCell>
+                                                <TableCell className="text-muted-foreground">Wire</TableCell>
+                                                <TableCell align="end" numeric>$150.00</TableCell>
+                                            </TableRow>
+                                            <TableRow>
+                                                <TableCell className="font-medium">INV-003</TableCell>
+                                                <TableCell>
+                                                    <Badge size="xs" variant="success">Paid</Badge>
+                                                </TableCell>
+                                                <TableCell className="text-muted-foreground">Card</TableCell>
+                                                <TableCell align="end" numeric>$350.00</TableCell>
+                                            </TableRow>
+                                        </TableBody>
+                                        <TableFooter>
+                                            <TableRow hoverable={false}>
+                                                <TableCell colSpan={3}>Total</TableCell>
+                                                <TableCell align="end" numeric>$750.00</TableCell>
+                                            </TableRow>
+                                        </TableFooter>
+                                    </Table>
+                                </SubGroup>
                             </Section>
                         )}
                     </main>
