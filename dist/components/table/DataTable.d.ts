@@ -2,6 +2,8 @@ import { type ReactNode } from "react";
 import type { UIStyle } from "../../tokens";
 import { type TableAlign, type TableSize, type TableVariant } from "./Table";
 import { type TablePaginationSummary } from "./TablePagination";
+import { type TableFilter, type TableFilterValues, type TableSortField } from "./TableToolbar";
+export type DataTableLayout = "contained" | "detached";
 export interface DataTableColumn<T> {
     /** Unique column key. */
     id: string;
@@ -43,6 +45,8 @@ export interface DataTableProps<T> {
     size?: TableSize;
     /** Outer container surface style. */
     variant?: TableVariant;
+    /** `"contained"` wraps toolbar, table, and pagination in one `rounded-3xl` surface; `"detached"` stacks them separately with `gap-4`. */
+    layout?: DataTableLayout;
     /** Zebra-stripe alternating rows. */
     striped?: boolean;
     /** Highlight rows on hover. */
@@ -51,7 +55,7 @@ export interface DataTableProps<T> {
     stickyHeader?: boolean;
     /** Table caption text. */
     caption?: ReactNode;
-    /** Render skeleton loading rows instead of data rows. */
+    /** Render skeleton loading rows and pagination skeleton instead of data. */
     loading?: boolean;
     /** Number of skeleton rows displayed when `loading` is true. */
     loadingRows?: number;
@@ -71,6 +75,17 @@ export interface DataTableProps<T> {
     onSortChange?: (sort: DataTableSortState | null) => void;
     /** Disable built-in client sorting when sorting server-side. */
     manualSorting?: boolean;
+    /** Sortable field options rendered as toolbar sort dropdowns (useful for fields not shown as table columns). */
+    sortFields?: readonly TableSortField[];
+    /** Explicitly show/hide toolbar sort dropdowns (defaults to true when `sortFields` is non-empty). */
+    showToolbarSort?: boolean;
+    /** Placeholder label for the toolbar sort-by dropdown. */
+    sortPlaceholder?: string;
+    /** Custom labels for `"asc"` and `"desc"` in the toolbar sort-direction dropdown. */
+    sortDirectionLabels?: {
+        asc?: string;
+        desc?: string;
+    };
     /** Show built-in search input in the toolbar. */
     searchable?: boolean;
     /** Controlled search query string. */
@@ -79,8 +94,24 @@ export interface DataTableProps<T> {
     onSearchChange?: (value: string) => void;
     /** Search input placeholder. */
     searchPlaceholder?: string;
+    /** Delay in milliseconds before `onSearchChange` / filtering runs while typing (0 = immediate). */
+    searchDebounceMs?: number;
     /** Disable built-in client filtering when filtering server-side. */
     manualFiltering?: boolean;
+    /** Structured filter dropdown definitions rendered in the toolbar. */
+    filters?: readonly TableFilter[];
+    /** Controlled structured filter values keyed by `TableFilter.key`. */
+    filterValues?: TableFilterValues;
+    /** Initial structured filter values for uncontrolled mode. */
+    defaultFilterValues?: TableFilterValues;
+    /** Called when any structured filter changes. */
+    onFiltersChange?: (values: TableFilterValues) => void;
+    /** Explicitly show/hide the toolbar Reset button (auto-shown when search/filters/sort are active). */
+    showReset?: boolean;
+    /** Callback invoked after the toolbar Reset button clears search, filters, and sort. */
+    onReset?: () => void;
+    /** Label for the toolbar Reset button. */
+    resetLabel?: string;
     /** Custom left toolbar slot. */
     toolbarLeft?: ReactNode;
     /** Custom right toolbar slot. */
@@ -134,6 +165,6 @@ export interface DataTableProps<T> {
     /** Optional per-component surface style override ("glass" | "solid"). */
     surfaceStyle?: UIStyle;
 }
-export declare function DataTable<T>({ data, columns, getRowId, size, variant, striped, hoverable, stickyHeader, caption, loading, loadingRows, emptyIcon, emptyTitle, emptyDescription, emptyAction, sort, defaultSort, onSortChange, manualSorting, searchable, searchValue, onSearchChange, searchPlaceholder, manualFiltering, toolbarLeft, toolbarRight, selectable, selectedRowIds, defaultSelectedRowIds, onSelectedRowIdsChange, bulkActions, selectedLabel, paginated, page, defaultPage, pageSize, defaultPageSize, pageSizeOptions, totalItems, onPageChange, onPageSizeChange, manualPagination, formatPaginationSummary, pageSizeLabel, showFirstLast, onRowClick, className, wrapperClassName, tableClassName, surfaceStyle, }: DataTableProps<T>): import("react").JSX.Element;
+export declare function DataTable<T>({ data, columns, getRowId, size, variant, layout, striped, hoverable, stickyHeader, caption, loading, loadingRows, emptyIcon, emptyTitle, emptyDescription, emptyAction, sort, defaultSort, onSortChange, manualSorting, sortFields, showToolbarSort, sortPlaceholder, sortDirectionLabels, searchable, searchValue, onSearchChange, searchPlaceholder, searchDebounceMs, manualFiltering, filters, filterValues, defaultFilterValues, onFiltersChange, showReset, onReset, resetLabel, toolbarLeft, toolbarRight, selectable, selectedRowIds, defaultSelectedRowIds, onSelectedRowIdsChange, bulkActions, selectedLabel, paginated, page, defaultPage, pageSize, defaultPageSize, pageSizeOptions, totalItems, onPageChange, onPageSizeChange, manualPagination, formatPaginationSummary, pageSizeLabel, showFirstLast, onRowClick, className, wrapperClassName, tableClassName, surfaceStyle, }: DataTableProps<T>): import("react").JSX.Element;
 export default DataTable;
 //# sourceMappingURL=DataTable.d.ts.map

@@ -44,6 +44,8 @@ export interface TablePaginationProps extends Omit<HTMLAttributes<HTMLDivElement
     boundaryCount?: number;
     /** Compact `page / totalPages` pagination layout. */
     compact?: boolean;
+    /** Render skeleton placeholders for summary and pagination controls while fetching. */
+    loading?: boolean;
     /** Disable pagination and page-size controls. */
     disabled?: boolean;
     /** Optional per-component surface style override ("glass" | "solid"). */

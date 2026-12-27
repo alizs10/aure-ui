@@ -38,7 +38,7 @@ var p = e({
 		},
 		children: /* @__PURE__ */ f("div", {
 			"data-style": c,
-			className: s("relative flex flex-col w-full rounded-3xl", a),
+			className: s("relative flex flex-col w-full min-w-0 rounded-3xl", a),
 			children: [t === "glass" && /* @__PURE__ */ d("div", {
 				"aria-hidden": "true",
 				className: "glass absolute inset-0 rounded-[inherit] pointer-events-none"

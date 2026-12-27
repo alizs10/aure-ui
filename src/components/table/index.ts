@@ -28,6 +28,11 @@ export {
     TableToolbar,
     type TableToolbarProps,
     type TableToolbarVariant,
+    type TableFilter,
+    type TableFilterOption,
+    type TableFilterValue,
+    type TableFilterValues,
+    type TableSortField,
 } from "./TableToolbar";
 export {
     TablePagination,
@@ -40,4 +45,5 @@ export {
     type DataTableProps,
     type DataTableColumn,
     type DataTableSortState,
+    type DataTableLayout,
 } from "./DataTable";

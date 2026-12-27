@@ -89,7 +89,7 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/collapsible` | `Collapsible`, `CollapsibleTrigger`, `CollapsiblePanel`, `CollapsibleProps`, `CollapsibleTriggerProps`, `CollapsiblePanelProps` |
 | `@aure/ui/color-picker` | `ColorPicker`, `ColorPickerProps`, `ColorOption` |
 | `@aure/ui/dialog` | `ConfirmDialog`, `ConfirmDialogProps` |
-| `@aure/ui/dropdown` | `Dropdown`, `DropdownProps`, `DropdownOption` |
+| `@aure/ui/dropdown` | `Dropdown`, `DropdownProps`, `DropdownOption`, `DropdownValue` |
 | `@aure/ui/file-upload` | `FileUpload`, `FileUploadProps`, `ExistingFile`, `FilePreviewKind` |
 | `@aure/ui/form-field` | `FormField`, `FormFieldProps` |
 | `@aure/ui/item-tooltip` | `ItemTooltip`, `ItemTooltipProps` |
@@ -411,9 +411,9 @@ Autocomplete / combobox text input built on `@base-ui/react/combobox` and `@base
 
 ### `Dropdown` (`@aure/ui/dropdown`)
 
-Generic select menu built on `@base-ui/react/select` (`modal={false}`), using `Button` for trigger/items and a `glass` popup at `z-9999`.
+Generic select menu built on `@base-ui/react/select` (`modal={false}`), using `Button` for trigger/items and a sibling `glass` popup at `z-9999`.
 
-- **Props (`DropdownProps<T extends string | number>`)**:
+- **Props (`DropdownProps<T extends DropdownValue = DropdownValue>`, where `DropdownValue = string | number | boolean | undefined`)**:
   - `value: T` (required)
   - `options: readonly DropdownOption<T>[]` (required — `{ label: string; value: T }`)
   - `onValueChange?: (value: T) => void`
@@ -421,11 +421,13 @@ Generic select menu built on `@base-ui/react/select` (`modal={false}`), using `B
   - `triggerVariant?: "primary" | "ghost"` (default `"primary"`)
   - `hideLabel?: boolean` (default `false` — renders an `"icon-sm"` trigger button)
   - `icon?: ReactNode` — Replaces default animated `ChevronDownIcon`.
+  - `leftIcon?: ReactNode` — Optional leading icon inside the trigger button.
   - `triggerClassName?: string`
   - `labelVariant?: TypographyVariant` (default `"xxs"`)
   - `side?: "top" | "right" | "bottom" | "left"` (default `"bottom"`)
   - `align?: "start" | "center" | "end"` (default `"end"`)
   - `sideOffset?: number` (default `4`)
+  - `collisionPadding?: number` (default `8`)
   - `title?: string`
   - `disabled?: boolean` (default `false`)
 
@@ -613,9 +615,9 @@ Composable Glass/Solid table primitives and a full-featured generic `DataTable<T
 - **Table Primitives**: `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableEmpty`, `TableLoading`
 - **`TableProps`**: `size?: "sm" | "md" | "lg"` (default `"md"`), `variant?: "glass" | "ghost"` (default `"glass"`), `striped?: boolean` (default `false`), `hoverable?: boolean` (default `true`), `stickyHeader?: boolean` (default `false`), `wrapperClassName?`, `scrollClassName?`, `surfaceStyle?`
 - **`TableHeadProps`**: `align?: "start" | "center" | "end"`, `sortable?: boolean`, `sortDirection?: "asc" | "desc" | false`, `onSort?: () => void`
-- **`TableToolbarProps`**: `searchValue?`, `onSearchChange?`, `searchPlaceholder?`, `showSearch?`, `selectedCount?`, `selectedLabel?`, `onClearSelection?`, `bulkActions?`, `leftContent?`, `rightContent?`, `variant?: "glass" | "ghost"`, `surfaceStyle?`
-- **`TablePaginationProps`**: `page`, `totalPages?`, `totalItems?`, `pageSize?`, `pageSizeOptions?`, `onPageChange`, `onPageSizeChange?`, `formatSummary?`, `pageSizeLabel?`, `showPageSizeSelector?`, `size?`, `paginationVariant?`, `variant?: "glass" | "ghost"`, `showFirstLast?`, `compact?`, `disabled?`, `surfaceStyle?`
-- **`DataTableProps<T>`**: `data`, `columns: DataTableColumn<T>[]`, `getRowId?`, `size?`, `variant?`, `striped?`, `hoverable?`, `stickyHeader?`, `loading?`, `loadingRows?`, `emptyIcon?`, `emptyTitle?`, `emptyDescription?`, `emptyAction?`, `sort?`, `defaultSort?`, `onSortChange?`, `manualSorting?`, `searchable?`, `searchValue?`, `onSearchChange?`, `searchPlaceholder?`, `manualFiltering?`, `toolbarLeft?`, `toolbarRight?`, `selectable?`, `selectedRowIds?`, `defaultSelectedRowIds?`, `onSelectedRowIdsChange?`, `bulkActions?`, `paginated?`, `page?`, `defaultPage?`, `pageSize?`, `defaultPageSize?`, `pageSizeOptions?`, `totalItems?`, `onPageChange?`, `onPageSizeChange?`, `manualPagination?`, `onRowClick?`, `surfaceStyle?`
+- **`TableToolbarProps`**: `searchValue?`, `onSearchChange?`, `searchPlaceholder?`, `searchDebounceMs?` (default `0`), `showSearch?`, `filters?: TableFilter[]`, `filterValues?`, `onFiltersChange?`, `sortFields?: TableSortField[]`, `sortBy?`, `sortDirection?`, `onSortByChange?`, `onSortDirectionChange?`, `sortPlaceholder?`, `sortDirectionLabels?`, `defaultSortBy?`, `defaultSortDirection?`, `showReset?`, `onReset?`, `resetLabel?`, `selectedCount?`, `selectedLabel?`, `onClearSelection?`, `bulkActions?`, `leftContent?`, `rightContent?`, `variant?: "glass" | "ghost"`, `surfaceStyle?`
+- **`TablePaginationProps`**: `page`, `totalPages?`, `totalItems?`, `pageSize?`, `pageSizeOptions?`, `onPageChange`, `onPageSizeChange?`, `formatSummary?`, `pageSizeLabel?`, `showPageSizeSelector?`, `size?`, `paginationVariant?`, `variant?: "glass" | "ghost"`, `showFirstLast?`, `compact?`, `loading?`, `disabled?`, `surfaceStyle?`
+- **`DataTableProps<T>`**: `data`, `columns: DataTableColumn<T>[]`, `getRowId?`, `size?`, `variant?`, `layout?: "contained" | "detached"` (default `"contained"`), `striped?`, `hoverable?`, `stickyHeader?`, `loading?`, `loadingRows?`, `emptyIcon?`, `emptyTitle?`, `emptyDescription?`, `emptyAction?`, `sort?`, `defaultSort?`, `onSortChange?`, `manualSorting?`, `sortFields?`, `showToolbarSort?`, `sortPlaceholder?`, `sortDirectionLabels?`, `searchable?`, `searchValue?`, `onSearchChange?`, `searchPlaceholder?`, `searchDebounceMs?`, `manualFiltering?`, `filters?`, `filterValues?`, `defaultFilterValues?`, `onFiltersChange?`, `showReset?`, `onReset?`, `resetLabel?`, `toolbarLeft?`, `toolbarRight?`, `selectable?`, `selectedRowIds?`, `defaultSelectedRowIds?`, `onSelectedRowIdsChange?`, `bulkActions?`, `paginated?`, `page?`, `defaultPage?`, `pageSize?`, `defaultPageSize?`, `pageSizeOptions?`, `totalItems?`, `onPageChange?`, `onPageSizeChange?`, `manualPagination?`, `onRowClick?`, `surfaceStyle?`
 
 ---
 

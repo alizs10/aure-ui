@@ -102,7 +102,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
             <div
                 data-style={surfaceStyle}
                 className={cn(
-                    "relative flex flex-col w-full rounded-3xl",
+                    "relative flex flex-col w-full min-w-0 rounded-3xl",
                     wrapperClassName
                 )}
             >

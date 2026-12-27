@@ -202,7 +202,7 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
                     ref={ref}
                     aria-label={ariaLabel}
                     data-style={surfaceStyle}
-                    className={cn("max-w-full", className)}
+                    className={cn("max-w-full min-w-0", className)}
                     {...props}
                 >
                     {Children.count(children) > 0 ? children : renderItems()}

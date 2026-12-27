@@ -86,16 +86,19 @@ var h = {
 		}), /* @__PURE__ */ f("ul", {
 			className: "relative flex items-center gap-1 list-none m-0 p-0",
 			children: [
-				S && /* @__PURE__ */ d("li", { children: /* @__PURE__ */ d(l, {
-					type: "button",
-					variant: "ghost",
-					size: B.icon,
-					surfaceStyle: A,
-					disabled: T || U,
-					"aria-label": O,
-					onClick: () => V(1),
-					children: /* @__PURE__ */ d(a, { className: c(B.iconSize, "rtl:rotate-180") })
-				}) }),
+				S && /* @__PURE__ */ d("li", {
+					className: c(!w && "hidden sm:block"),
+					children: /* @__PURE__ */ d(l, {
+						type: "button",
+						variant: "ghost",
+						size: B.icon,
+						surfaceStyle: A,
+						disabled: T || U,
+						"aria-label": O,
+						onClick: () => V(1),
+						children: /* @__PURE__ */ d(a, { className: c(B.iconSize, "rtl:rotate-180") })
+					})
+				}),
 				C && /* @__PURE__ */ d("li", { children: /* @__PURE__ */ d(l, {
 					type: "button",
 					variant: "ghost",
@@ -106,8 +109,8 @@ var h = {
 					onClick: () => V(z - 1),
 					children: /* @__PURE__ */ d(r, { className: c(B.iconSize, "rtl:rotate-180") })
 				}) }),
-				w ? /* @__PURE__ */ d("li", {
-					className: "px-2.5 select-none",
+				/* @__PURE__ */ d("li", {
+					className: c("px-2.5 select-none", !w && "sm:hidden"),
 					children: /* @__PURE__ */ f(u, {
 						variant: B.text,
 						weight: "medium",
@@ -118,25 +121,29 @@ var h = {
 							F
 						]
 					})
-				}) : H.map((e) => {
+				}),
+				!w && H.map((e) => {
 					if (e.type === "ellipsis") return /* @__PURE__ */ d("li", {
 						"aria-hidden": "true",
-						className: "inline-flex items-center justify-center px-1.5 text-muted-foreground select-none",
+						className: "hidden sm:inline-flex items-center justify-center px-1.5 text-muted-foreground select-none",
 						children: /* @__PURE__ */ d(s, { className: B.iconSize })
 					}, e.key);
 					let t = e.page === z;
-					return /* @__PURE__ */ d("li", { children: /* @__PURE__ */ d(l, {
-						type: "button",
-						variant: t ? "primary-active" : "ghost",
-						size: B.icon,
-						surfaceStyle: A,
-						disabled: T,
-						"aria-label": `Page ${e.page}`,
-						"aria-current": t ? "page" : void 0,
-						onClick: () => V(e.page),
-						className: c("tabular-nums", !t && "text-muted-foreground hover:text-foreground", t && "font-semibold"),
-						children: e.page
-					}) }, e.page);
+					return /* @__PURE__ */ d("li", {
+						className: "hidden sm:block",
+						children: /* @__PURE__ */ d(l, {
+							type: "button",
+							variant: t ? "primary-active" : "ghost",
+							size: B.icon,
+							surfaceStyle: A,
+							disabled: T,
+							"aria-label": `Page ${e.page}`,
+							"aria-current": t ? "page" : void 0,
+							onClick: () => V(e.page),
+							className: c("tabular-nums", !t && "text-muted-foreground hover:text-foreground", t && "font-semibold"),
+							children: e.page
+						})
+					}, e.page);
 				}),
 				C && /* @__PURE__ */ d("li", { children: /* @__PURE__ */ d(l, {
 					type: "button",
@@ -148,16 +155,19 @@ var h = {
 					onClick: () => V(z + 1),
 					children: /* @__PURE__ */ d(i, { className: c(B.iconSize, "rtl:rotate-180") })
 				}) }),
-				S && /* @__PURE__ */ d("li", { children: /* @__PURE__ */ d(l, {
-					type: "button",
-					variant: "ghost",
-					size: B.icon,
-					surfaceStyle: A,
-					disabled: T || W,
-					"aria-label": k,
-					onClick: () => V(F),
-					children: /* @__PURE__ */ d(o, { className: c(B.iconSize, "rtl:rotate-180") })
-				}) })
+				S && /* @__PURE__ */ d("li", {
+					className: c(!w && "hidden sm:block"),
+					children: /* @__PURE__ */ d(l, {
+						type: "button",
+						variant: "ghost",
+						size: B.icon,
+						surfaceStyle: A,
+						disabled: T || W,
+						"aria-label": k,
+						onClick: () => V(F),
+						children: /* @__PURE__ */ d(o, { className: c(B.iconSize, "rtl:rotate-180") })
+					})
+				})
 			]
 		})]
 	});

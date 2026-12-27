@@ -9,6 +9,7 @@ import {
     type PaginationSize,
     type PaginationVariant,
 } from "../Pagination";
+import { Skeleton } from "../Skeleton";
 import { Typography } from "../Typography";
 
 export type TablePaginationVariant = "glass" | "ghost";
@@ -57,6 +58,8 @@ export interface TablePaginationProps
     boundaryCount?: number;
     /** Compact `page / totalPages` pagination layout. */
     compact?: boolean;
+    /** Render skeleton placeholders for summary and pagination controls while fetching. */
+    loading?: boolean;
     /** Disable pagination and page-size controls. */
     disabled?: boolean;
     /** Optional per-component surface style override ("glass" | "solid"). */
@@ -83,6 +86,7 @@ export const TablePagination = forwardRef<HTMLDivElement, TablePaginationProps>(
             siblingCount = 1,
             boundaryCount = 1,
             compact = false,
+            loading = false,
             disabled = false,
             surfaceStyle,
             className,
@@ -132,7 +136,7 @@ export const TablePagination = forwardRef<HTMLDivElement, TablePaginationProps>(
                 ref={ref}
                 data-style={surfaceStyle}
                 className={cn(
-                    "relative w-full",
+                    "relative w-full min-w-0",
                     variant === "glass" && "rounded-3xl px-4 py-3",
                     className
                 )}
@@ -145,54 +149,92 @@ export const TablePagination = forwardRef<HTMLDivElement, TablePaginationProps>(
                     />
                 )}
                 <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-3">
-                        <Typography
-                            variant="xs"
-                            className="text-muted-foreground tabular-nums"
-                        >
-                            {formatSummary
-                                ? formatSummary(summaryInfo)
-                                : defaultSummary}
-                        </Typography>
-
-                        {hasPageSizeSelector && onPageSizeChange && (
-                            <div className="flex items-center gap-1.5">
+                    {loading ? (
+                        <>
+                            <div
+                                role="status"
+                                aria-busy="true"
+                                aria-label="Loading pagination"
+                                className="flex flex-wrap items-center justify-between sm:justify-start gap-3 w-full sm:w-auto"
+                            >
+                                <Skeleton
+                                    surfaceStyle={surfaceStyle}
+                                    className="h-4 w-36 rounded-full"
+                                />
+                                {hasPageSizeSelector && (
+                                    <Skeleton
+                                        surfaceStyle={surfaceStyle}
+                                        className="h-8 w-20 rounded-full"
+                                    />
+                                )}
+                            </div>
+                            <div className="flex items-center justify-center sm:justify-end gap-1.5 w-full sm:w-auto">
+                                <Skeleton
+                                    surfaceStyle={surfaceStyle}
+                                    className="size-8 rounded-full"
+                                />
+                                <Skeleton
+                                    surfaceStyle={surfaceStyle}
+                                    className="h-8 w-28 rounded-full"
+                                />
+                                <Skeleton
+                                    surfaceStyle={surfaceStyle}
+                                    className="size-8 rounded-full"
+                                />
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div className="flex flex-wrap items-center justify-between sm:justify-start gap-3 w-full sm:w-auto">
                                 <Typography
                                     variant="xs"
-                                    className="text-muted-foreground"
+                                    className="text-muted-foreground tabular-nums"
                                 >
-                                    {pageSizeLabel}
+                                    {formatSummary
+                                        ? formatSummary(summaryInfo)
+                                        : defaultSummary}
                                 </Typography>
-                                <Dropdown
-                                    value={safePageSize}
-                                    options={dropdownOptions}
-                                    onValueChange={(nextSize) => {
-                                        onPageSizeChange(Number(nextSize));
-                                    }}
-                                    side="top"
-                                    align="start"
+
+                                {hasPageSizeSelector && onPageSizeChange && (
+                                    <div className="flex items-center gap-1.5">
+                                        <Typography
+                                            variant="xs"
+                                            className="text-muted-foreground"
+                                        >
+                                            {pageSizeLabel}
+                                        </Typography>
+                                        <Dropdown
+                                            value={safePageSize}
+                                            options={dropdownOptions}
+                                            onValueChange={(nextSize) => {
+                                                onPageSizeChange(Number(nextSize));
+                                            }}
+                                            side="top"
+                                            align="end"
+                                            disabled={disabled}
+                                            surfaceStyle={surfaceStyle}
+                                        />
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="flex items-center justify-center sm:justify-end w-full sm:w-auto overflow-x-auto scrollbar-hide">
+                                <Pagination
+                                    page={safePage}
+                                    totalPages={resolvedTotalPages}
+                                    onPageChange={onPageChange}
+                                    size={size}
+                                    variant={paginationVariant}
+                                    showFirstLast={showFirstLast}
+                                    siblingCount={siblingCount}
+                                    boundaryCount={boundaryCount}
+                                    compact={compact}
                                     disabled={disabled}
                                     surfaceStyle={surfaceStyle}
                                 />
                             </div>
-                        )}
-                    </div>
-
-                    <div className="flex items-center justify-end overflow-x-auto scrollbar-hide">
-                        <Pagination
-                            page={safePage}
-                            totalPages={resolvedTotalPages}
-                            onPageChange={onPageChange}
-                            size={size}
-                            variant={paginationVariant}
-                            showFirstLast={showFirstLast}
-                            siblingCount={siblingCount}
-                            boundaryCount={boundaryCount}
-                            compact={compact}
-                            disabled={disabled}
-                            surfaceStyle={surfaceStyle}
-                        />
-                    </div>
+                        </>
+                    )}
                 </div>
             </div>
         );

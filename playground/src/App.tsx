@@ -123,19 +123,21 @@ interface DemoMember {
     name: string;
     role: string;
     status: "Active" | "Pending" | "Idle";
+    isLead: boolean;
     commits: number;
+    joinedAt: string;
     avatar?: string;
 }
 
 const DEMO_MEMBERS: DemoMember[] = [
-    { id: "1", name: "Ada Lovelace", role: "Principal Architect", status: "Active", commits: 412 },
-    { id: "2", name: "Grace Hopper", role: "Compiler Lead", status: "Active", commits: 389 },
-    { id: "3", name: "Alan Turing", role: "Systems Researcher", status: "Pending", commits: 275 },
-    { id: "4", name: "Margaret Hamilton", role: "Flight Software", status: "Active", commits: 518 },
-    { id: "5", name: "Linus Torvalds", role: "Kernel Maintainer", status: "Active", commits: 640 },
-    { id: "6", name: "Ken Thompson", role: "Unix Engineer", status: "Idle", commits: 194 },
-    { id: "7", name: "Barbara Liskov", role: "Distributed Systems", status: "Active", commits: 302 },
-    { id: "8", name: "Donald Knuth", role: "Algorithms Lead", status: "Pending", commits: 221 },
+    { id: "1", name: "Ada Lovelace", role: "Principal Architect", status: "Active", isLead: true, commits: 412, joinedAt: "2023-01-12" },
+    { id: "2", name: "Grace Hopper", role: "Compiler Lead", status: "Active", isLead: true, commits: 389, joinedAt: "2023-03-04" },
+    { id: "3", name: "Alan Turing", role: "Systems Researcher", status: "Pending", isLead: false, commits: 275, joinedAt: "2023-06-19" },
+    { id: "4", name: "Margaret Hamilton", role: "Flight Software", status: "Active", isLead: true, commits: 518, joinedAt: "2022-11-28" },
+    { id: "5", name: "Linus Torvalds", role: "Kernel Maintainer", status: "Active", isLead: true, commits: 640, joinedAt: "2022-09-01" },
+    { id: "6", name: "Ken Thompson", role: "Unix Engineer", status: "Idle", isLead: false, commits: 194, joinedAt: "2024-02-10" },
+    { id: "7", name: "Barbara Liskov", role: "Distributed Systems", status: "Active", isLead: false, commits: 302, joinedAt: "2023-08-22" },
+    { id: "8", name: "Donald Knuth", role: "Algorithms Lead", status: "Pending", isLead: true, commits: 221, joinedAt: "2024-01-15" },
 ];
 
 function Section({
@@ -151,7 +153,7 @@ function Section({
 }) {
     return (
         <section
-            className={`relative rounded-3xl p-5 md:p-6 flex flex-col gap-5 ${className}`}
+            className={`relative rounded-3xl p-5 md:p-6 flex flex-col gap-5 min-w-0 ${className}`}
         >
             <div
                 aria-hidden="true"
@@ -273,6 +275,7 @@ export default function App() {
     const [demoPage, setDemoPage] = useState(3);
     const [tableLoading, setTableLoading] = useState(false);
     const [tableEmpty, setTableEmpty] = useState(false);
+    const [tableDetached, setTableDetached] = useState(false);
 
     const memberColumns: DataTableColumn<DemoMember>[] = [
         {
@@ -2440,8 +2443,37 @@ export default function App() {
                                     <DataTable
                                         data={tableEmpty ? [] : DEMO_MEMBERS}
                                         columns={memberColumns}
+                                        layout={tableDetached ? "detached" : "contained"}
                                         searchable
+                                        searchDebounceMs={300}
                                         searchPlaceholder={t.table.searchPlaceholder}
+                                        filters={[
+                                            {
+                                                key: "status",
+                                                label: "Status",
+                                                options: [
+                                                    { label: "All Statuses", value: undefined },
+                                                    { label: "Active", value: "Active" },
+                                                    { label: "Pending", value: "Pending" },
+                                                    { label: "Idle", value: "Idle" },
+                                                ],
+                                            },
+                                            {
+                                                key: "isLead",
+                                                label: "Role Level",
+                                                options: [
+                                                    { label: "All Roles", value: undefined },
+                                                    { label: "Team Lead", value: true },
+                                                    { label: "Contributor", value: false },
+                                                ],
+                                            },
+                                        ]}
+                                        sortFields={[
+                                            { label: "Commits", value: "commits" },
+                                            { label: "Name", value: "name" },
+                                            { label: "Joined Date", value: "joinedAt" },
+                                        ]}
+                                        defaultSort={{ columnId: "commits", direction: "desc" }}
                                         selectable
                                         paginated
                                         defaultPageSize={5}
@@ -2466,6 +2498,13 @@ export default function App() {
                                         )}
                                         toolbarRight={
                                             <div className="flex items-center gap-2">
+                                                <Button
+                                                    size="xs"
+                                                    variant={tableDetached ? "primary-active" : "primary"}
+                                                    onClick={() => setTableDetached((v) => !v)}
+                                                >
+                                                    {t.table.detachedToggle}
+                                                </Button>
                                                 <Button
                                                     size="xs"
                                                     variant={tableLoading ? "primary-active" : "primary"}

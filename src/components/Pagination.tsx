@@ -224,7 +224,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
 
                 <ul className="relative flex items-center gap-1 list-none m-0 p-0">
                     {showFirstLast && (
-                        <li>
+                        <li className={cn(!compact && "hidden sm:block")}>
                             <Button
                                 type="button"
                                 variant="ghost"
@@ -259,24 +259,29 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
                         </li>
                     )}
 
-                    {compact ? (
-                        <li className="px-2.5 select-none">
-                            <Typography
-                                variant={sizeCfg.text}
-                                weight="medium"
-                                className="tabular-nums text-foreground whitespace-nowrap"
-                            >
-                                {currentPage} / {safeTotal}
-                            </Typography>
-                        </li>
-                    ) : (
+                    <li
+                        className={cn(
+                            "px-2.5 select-none",
+                            !compact && "sm:hidden"
+                        )}
+                    >
+                        <Typography
+                            variant={sizeCfg.text}
+                            weight="medium"
+                            className="tabular-nums text-foreground whitespace-nowrap"
+                        >
+                            {currentPage} / {safeTotal}
+                        </Typography>
+                    </li>
+
+                    {!compact &&
                         items.map((item) => {
                             if (item.type === "ellipsis") {
                                 return (
                                     <li
                                         key={item.key}
                                         aria-hidden="true"
-                                        className="inline-flex items-center justify-center px-1.5 text-muted-foreground select-none"
+                                        className="hidden sm:inline-flex items-center justify-center px-1.5 text-muted-foreground select-none"
                                     >
                                         <MoreHorizontal className={sizeCfg.iconSize} />
                                     </li>
@@ -286,7 +291,10 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
                             const isActive = item.page === currentPage;
 
                             return (
-                                <li key={item.page}>
+                                <li
+                                    key={item.page}
+                                    className="hidden sm:block"
+                                >
                                     <Button
                                         type="button"
                                         variant={isActive ? "primary-active" : "ghost"}
@@ -307,8 +315,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
                                     </Button>
                                 </li>
                             );
-                        })
-                    )}
+                        })}
 
                     {showPrevNext && (
                         <li>
@@ -329,7 +336,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
                     )}
 
                     {showFirstLast && (
-                        <li>
+                        <li className={cn(!compact && "hidden sm:block")}>
                             <Button
                                 type="button"
                                 variant="ghost"

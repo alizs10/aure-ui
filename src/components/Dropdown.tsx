@@ -8,12 +8,14 @@ import type { UIStyle } from "../tokens";
 import { Button } from "./Button";
 import { Typography, type TypographyVariant } from "./Typography";
 
-export interface DropdownOption<T extends string | number> {
+export type DropdownValue = string | number | boolean | undefined;
+
+export interface DropdownOption<T extends DropdownValue = DropdownValue> {
     label: string;
     value: T;
 }
 
-export interface DropdownProps<T extends string | number> {
+export interface DropdownProps<T extends DropdownValue = DropdownValue> {
     value: T;
     options: readonly DropdownOption<T>[];
     onValueChange?: (value: T) => void;
@@ -21,17 +23,28 @@ export interface DropdownProps<T extends string | number> {
     triggerVariant?: "primary" | "ghost";
     hideLabel?: boolean;
     icon?: ReactNode;
+    leftIcon?: ReactNode;
     triggerClassName?: string;
     labelVariant?: TypographyVariant;
     side?: "top" | "right" | "bottom" | "left";
     align?: "start" | "center" | "end";
     sideOffset?: number;
+    collisionPadding?: number;
     title?: string;
     disabled?: boolean;
     surfaceStyle?: UIStyle;
 }
 
-export function Dropdown<T extends string | number>({
+function isSameDropdownValue(a: DropdownValue, b: DropdownValue): boolean {
+    if (a === b) return true;
+    if (a === undefined || b === undefined) return false;
+    if (typeof a === "boolean" || typeof b === "boolean") {
+        return a === b;
+    }
+    return String(a) === String(b);
+}
+
+export function Dropdown<T extends DropdownValue = DropdownValue>({
     value,
     options,
     onValueChange,
@@ -39,32 +52,38 @@ export function Dropdown<T extends string | number>({
     triggerVariant = "primary",
     hideLabel = false,
     icon,
+    leftIcon,
     triggerClassName,
     labelVariant = "xxs",
     side = "bottom",
     align = "end",
     sideOffset = 4,
+    collisionPadding = 8,
     title,
     disabled = false,
     surfaceStyle,
 }: DropdownProps<T>) {
-    const selectedOption = options.find(
-        (opt) => String(opt.value) === String(value)
+    const selectedIndex = options.findIndex((opt) =>
+        isSameDropdownValue(opt.value, value)
     );
+    const selectedOption =
+        selectedIndex >= 0 ? options[selectedIndex] : undefined;
+    const selectedKey = selectedIndex >= 0 ? String(selectedIndex) : null;
 
     const displayLabel = selectedOption ? selectedOption.label : placeholder;
 
     return (
-        <Select.Root<T>
+        <Select.Root<string>
             modal={false}
-            value={value}
+            value={selectedKey}
             disabled={disabled}
-            onValueChange={(newValue) => {
-                if (newValue === null) return;
+            onValueChange={(newKey) => {
+                if (newKey === null) return;
 
-                const matchedOption = options.find(
-                    (opt) => String(opt.value) === String(newValue)
-                );
+                const idx = Number(newKey);
+                const matchedOption = Number.isInteger(idx)
+                    ? options[idx]
+                    : undefined;
 
                 if (matchedOption) {
                     onValueChange?.(matchedOption.value);
@@ -80,6 +99,7 @@ export function Dropdown<T extends string | number>({
                         disabled={disabled}
                         surfaceStyle={surfaceStyle}
                         className={cn("active:scale-100!", triggerClassName)}
+                        leftIcon={leftIcon}
                         rightIcon={
                             !icon ? (
                                 <Select.Icon className="transition-transform duration-200 data-popup-open:rotate-180">
@@ -96,7 +116,7 @@ export function Dropdown<T extends string | number>({
                     <Typography
                         variant={labelVariant}
                         weight="medium"
-                        className="text-nowrap"
+                        className="whitespace-nowrap truncate"
                     >
                         {displayLabel}
                     </Typography>
@@ -108,6 +128,7 @@ export function Dropdown<T extends string | number>({
                     side={side}
                     align={align}
                     sideOffset={sideOffset}
+                    collisionPadding={collisionPadding}
                     alignItemWithTrigger={false}
                     className="z-9999"
                     style={{ zIndex: 9999 }}
@@ -115,51 +136,56 @@ export function Dropdown<T extends string | number>({
                     <Select.Popup
                         data-style={surfaceStyle}
                         className="
+                            relative
                             w-fit
                             min-w-30
-                            max-h-60
-                            overflow-y-auto
-                            scrollbar-hide
-                            glass
-                            glass-overlay
-                            p-1.5
-                            gap-0.5
                             rounded-3xl
+                            glass-overlay
                             border-none
-                            flex
-                            flex-col
                             data-starting-style:scale-0 data-ending-style:scale-0
                             data-open:scale-100
                             transition-transform duration-200 origin-(--transform-origin)
                         "
                     >
-                        {options.map((option) => (
-                            <Select.Item
-                                key={String(option.value)}
-                                value={option.value}
-                                render={
-                                    <Button
-                                        variant={
-                                            String(value) === String(option.value)
-                                                ? "primary-active"
-                                                : "ghost"
-                                        }
-                                        size="sm"
-                                        className="h-auto py-1 px-4 gap-x-1 min-w-0 justify-start w-full"
-                                    >
-                                        <Select.ItemText>
-                                            <Typography
-                                                variant="xs"
-                                                weight="medium"
-                                                className="w-full text-start text-nowrap"
+                        <div
+                            aria-hidden="true"
+                            className="glass absolute inset-0 -z-10 rounded-[inherit] pointer-events-none"
+                        />
+                        <div className="max-h-60 overflow-y-auto scrollbar-hide p-1.5 gap-0.5 flex flex-col">
+                            {options.map((option, index) => {
+                                const optionKey = String(index);
+                                const isSelected = index === selectedIndex;
+
+                                return (
+                                    <Select.Item
+                                        key={optionKey}
+                                        value={optionKey}
+                                        render={
+                                            <Button
+                                                variant={
+                                                    isSelected
+                                                        ? "primary-active"
+                                                        : "ghost"
+                                                }
+                                                size="sm"
+                                                surfaceStyle={surfaceStyle}
+                                                className="h-auto py-1 px-4 gap-x-1 min-w-0 justify-start w-full"
                                             >
-                                                {option.label}
-                                            </Typography>
-                                        </Select.ItemText>
-                                    </Button>
-                                }
-                            />
-                        ))}
+                                                <Select.ItemText>
+                                                    <Typography
+                                                        variant="xs"
+                                                        weight="medium"
+                                                        className="w-full text-start text-nowrap"
+                                                    >
+                                                        {option.label}
+                                                    </Typography>
+                                                </Select.ItemText>
+                                            </Button>
+                                        }
+                                    />
+                                );
+                            })}
+                        </div>
                     </Select.Popup>
                 </Select.Positioner>
             </Select.Portal>

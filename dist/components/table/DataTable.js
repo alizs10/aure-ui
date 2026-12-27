@@ -11,208 +11,257 @@ function d(e, t) {
 	if (t.accessorFn) return t.accessorFn(e);
 	if (t.accessorKey !== void 0) return e[t.accessorKey];
 }
+function f(e, t, n) {
+	let r = t.find((e) => e.id === n || String(e.accessorKey) === n);
+	if (r) return d(e, r);
+	if (typeof e == "object" && e && n in e) return e[n];
+}
 function oe(e, t) {
+	return e === t ? !0 : e == null || t == null ? !1 : typeof t == "boolean" ? typeof e == "boolean" ? e === t : String(e).toLowerCase() === String(t) : String(e) === String(t);
+}
+function se(e, t) {
 	return e == null && t == null ? 0 : e == null ? -1 : t == null ? 1 : typeof e == "number" && typeof t == "number" ? e - t : e instanceof Date && t instanceof Date ? e.getTime() - t.getTime() : typeof e == "boolean" && typeof t == "boolean" ? Number(e) - Number(t) : String(e).localeCompare(String(t), void 0, {
 		numeric: !0,
 		sensitivity: "base"
 	});
 }
-function se(e, t) {
+function ce(e, t) {
 	return typeof e == "object" && e && "id" in e && (typeof e.id == "string" || typeof e.id == "number") ? e.id : t;
 }
-function f({ data: f, columns: p, getRowId: m = se, size: ce = "md", variant: le = "glass", striped: ue = !1, hoverable: de = !0, stickyHeader: fe = !1, caption: h, loading: g = !1, loadingRows: pe = 5, emptyIcon: me, emptyTitle: he = "No results found", emptyDescription: ge, emptyAction: _e, sort: _, defaultSort: ve = null, onSortChange: ye, manualSorting: v = !1, searchable: y = !1, searchValue: b, onSearchChange: be, searchPlaceholder: xe = "Search...", manualFiltering: x = !1, toolbarLeft: S, toolbarRight: C, selectable: w = !1, selectedRowIds: T, defaultSelectedRowIds: Se = [], onSelectedRowIdsChange: Ce, bulkActions: E, selectedLabel: we, paginated: Te = !1, page: D, defaultPage: Ee = 1, pageSize: O, defaultPageSize: De = 10, pageSizeOptions: Oe = [
+function p({ data: p, columns: m, getRowId: h = ce, size: le = "md", variant: ue = "glass", layout: de = "contained", striped: fe = !1, hoverable: pe = !0, stickyHeader: me = !1, caption: he, loading: g = !1, loadingRows: ge = 5, emptyIcon: _e, emptyTitle: ve = "No results found", emptyDescription: ye, emptyAction: be, sort: _, defaultSort: v = null, onSortChange: xe, manualSorting: Se = !1, sortFields: y, showToolbarSort: Ce, sortPlaceholder: we, sortDirectionLabels: Te, searchable: b = !1, searchValue: x, onSearchChange: Ee, searchPlaceholder: De = "Search...", searchDebounceMs: Oe = 0, manualFiltering: ke = !1, filters: S, filterValues: C, defaultFilterValues: w = {}, onFiltersChange: Ae, showReset: je, onReset: Me, resetLabel: Ne, toolbarLeft: Pe, toolbarRight: Fe, selectable: T = !1, selectedRowIds: E, defaultSelectedRowIds: Ie = [], onSelectedRowIdsChange: Le, bulkActions: D, selectedLabel: Re, paginated: ze = !1, page: O, defaultPage: Be = 1, pageSize: k, defaultPageSize: Ve = 10, pageSizeOptions: He = [
 	5,
 	10,
 	20,
 	50
-], totalItems: k, onPageChange: A, onPageSizeChange: ke, manualPagination: j = !1, formatPaginationSummary: Ae, pageSizeLabel: je, showFirstLast: Me = !1, onRowClick: M, className: Ne, wrapperClassName: Pe, tableClassName: Fe, surfaceStyle: N }) {
-	let [Ie, Le] = t(ve), P = _ === void 0 ? Ie : _, [Re, ze] = t(""), F = b === void 0 ? Re : b, [Be, I] = t(Ee), Ve = D === void 0 ? Be : D, [He, Ue] = t(De), L = O === void 0 ? He : O, [We, Ge] = t(Se), R = T === void 0 ? We : T, z = e(() => new Set(R), [R]), Ke = (e) => {
-		b === void 0 && ze(e), be?.(e), j || (D === void 0 && I(1), A?.(1));
-	}, qe = (e) => {
+], totalItems: A, onPageChange: j, onPageSizeChange: Ue, manualPagination: M = !1, formatPaginationSummary: We, pageSizeLabel: Ge, showFirstLast: Ke = !1, onRowClick: N, className: qe, wrapperClassName: Je, tableClassName: Ye, surfaceStyle: P }) {
+	let [Xe, Ze] = t(v), F = _ === void 0 ? Xe : _, [Qe, $e] = t(""), I = x === void 0 ? Qe : x, [et, L] = t(w), R = C === void 0 ? et : C, [tt, z] = t(Be), nt = O === void 0 ? tt : O, [rt, it] = t(Ve), B = k === void 0 ? rt : k, [at, ot] = t(Ie), V = E === void 0 ? at : E, H = e(() => new Set(V), [V]), U = ze || O !== void 0 || j !== void 0 || M, W = () => {
+		U && (O === void 0 && z(1), j?.(1));
+	}, st = (e) => {
+		x === void 0 && $e(e), Ee?.(e), W();
+	}, ct = (e) => {
+		C === void 0 && L(e), Ae?.(e), W();
+	}, G = (e) => {
+		_ === void 0 && Ze(e), xe?.(e), W();
+	}, lt = (e) => {
 		let t;
-		t = !P || P.columnId !== e ? {
+		t = !F || F.columnId !== e ? {
 			columnId: e,
 			direction: "asc"
-		} : P.direction === "asc" ? {
+		} : F.direction === "asc" ? {
 			columnId: e,
 			direction: "desc"
-		} : null, _ === void 0 && Le(t), ye?.(t);
-	}, B = e(() => f.map((e, t) => ({
+		} : null, G(t);
+	}, ut = () => {
+		x === void 0 && $e(""), C === void 0 && L(w), _ === void 0 && Ze(v), W(), Ee?.(""), Ae?.(w), xe?.(v), Me?.();
+	}, K = e(() => p.map((e, t) => ({
 		row: e,
-		id: m(e, t)
-	})), [f, m]), V = e(() => {
-		if (x || !y || !F.trim()) return B;
-		let e = F.trim().toLowerCase();
-		return B.filter(({ row: t }) => p.some((n) => {
-			let r = d(t, n);
+		id: h(e, t)
+	})), [p, h]), q = e(() => {
+		if (ke) return K;
+		let e = b && I.trim() ? I.trim().toLowerCase() : "", t = Object.entries(R).filter(([, e]) => e !== void 0);
+		return !e && t.length === 0 ? K : K.filter(({ row: n }) => t.length > 0 && !t.every(([e, t]) => oe(f(n, m, e), t)) ? !1 : !e || m.some((t) => {
+			let r = d(n, t);
 			return r != null && String(r).toLowerCase().includes(e);
 		}));
 	}, [
-		B,
-		p,
-		x,
-		y,
-		F
-	]), H = e(() => {
-		if (v || !P) return V;
-		let e = p.find((e) => e.id === P.columnId);
-		if (!e) return V;
-		let t = P.direction === "asc" ? 1 : -1;
-		return [...V].sort((n, r) => (e.sortFn ? e.sortFn(n.row, r.row) : oe(d(n.row, e), d(r.row, e))) * t);
+		K,
+		m,
+		ke,
+		b,
+		I,
+		R
+	]), J = e(() => {
+		if (Se || !F) return q;
+		let e = m.find((e) => e.id === F.columnId || String(e.accessorKey) === F.columnId), t = F.direction === "asc" ? 1 : -1;
+		return [...q].sort((n, r) => (e?.sortFn ? e.sortFn(n.row, r.row) : se(f(n.row, m, F.columnId), f(r.row, m, F.columnId))) * t);
 	}, [
-		V,
-		p,
-		v,
-		P
-	]), U = Te || D !== void 0 || A !== void 0 || j, W = k === void 0 ? H.length : k, G = Math.max(1, Math.ceil(W / Math.max(1, L))), K = Math.min(Math.max(1, Ve), G), q = e(() => {
-		if (!U || j) return H;
-		let e = (K - 1) * L;
-		return H.slice(e, e + L);
+		q,
+		m,
+		Se,
+		F
+	]), dt = A === void 0 ? J.length : A, ft = Math.max(1, Math.ceil(dt / Math.max(1, B))), Y = Math.min(Math.max(1, nt), ft), X = e(() => {
+		if (!U || M) return J;
+		let e = (Y - 1) * B;
+		return J.slice(e, e + B);
 	}, [
 		U,
-		j,
-		H,
-		K,
-		L
-	]), J = e(() => q.map((e) => e.id), [q]), Y = J.length > 0 && J.every((e) => z.has(e)), X = (e) => {
-		T === void 0 && Ge(e), Ce?.(e);
-	}, Je = (e) => {
-		z.has(e) ? X(R.filter((t) => t !== e)) : X([...R, e]);
-	}, Ye = () => {
-		if (Y) {
-			let e = new Set(J);
-			X(R.filter((t) => !e.has(t)));
+		M,
+		J,
+		Y,
+		B
+	]), Z = e(() => X.map((e) => e.id), [X]), pt = Z.length > 0 && Z.every((e) => H.has(e)), Q = (e) => {
+		E === void 0 && ot(e), Le?.(e);
+	}, mt = (e) => {
+		H.has(e) ? Q(V.filter((t) => t !== e)) : Q([...V, e]);
+	}, ht = () => {
+		if (pt) {
+			let e = new Set(Z);
+			Q(V.filter((t) => !e.has(t)));
 		} else {
-			let e = new Set(R);
-			for (let t of J) e.add(t);
-			X(Array.from(e));
+			let e = new Set(V);
+			for (let t of Z) e.add(t);
+			Q(Array.from(e));
 		}
-	}, Xe = e(() => B.filter((e) => z.has(e.id)).map((e) => e.row), [B, z]), Z = () => X([]), Q = typeof E == "function" ? E(Xe, Z) : E, Ze = y || !!S || !!C || w && R.length > 0 && !!Q, $ = p.length + +!!w;
-	return /* @__PURE__ */ u("div", {
-		"data-style": N,
-		className: n("relative flex flex-col w-full rounded-3xl", Ne),
+	}, gt = e(() => K.filter((e) => H.has(e.id)).map((e) => e.row), [K, H]), _t = () => Q([]), vt = typeof D == "function" ? D(gt, _t) : D, yt = Ce ?? !!(y && y.length > 0), bt = !!(S && S.length > 0), xt = b || bt || yt || !!je || !!Pe || !!Fe || T && V.length > 0 && !!vt, St = m.length + +!!T, $ = de === "detached", Ct = xt ? /* @__PURE__ */ l(ae, {
+		variant: "ghost",
+		surfaceStyle: P,
+		showSearch: b,
+		searchValue: I,
+		onSearchChange: st,
+		searchPlaceholder: De,
+		searchDebounceMs: Oe,
+		filters: S,
+		filterValues: R,
+		onFiltersChange: ct,
+		sortFields: yt ? y : void 0,
+		sortBy: F?.columnId,
+		sortDirection: F?.direction ?? v?.direction,
+		onSortByChange: (e) => G({
+			columnId: e,
+			direction: F?.direction ?? v?.direction ?? "desc"
+		}),
+		onSortDirectionChange: (e) => {
+			let t = F?.columnId ?? v?.columnId ?? y?.[0]?.value;
+			t && G({
+				columnId: t,
+				direction: e
+			});
+		},
+		sortPlaceholder: we,
+		sortDirectionLabels: Te,
+		defaultSortBy: v?.columnId,
+		defaultSortDirection: v?.direction,
+		showReset: je,
+		onReset: ut,
+		resetLabel: Ne,
+		selectedCount: T ? V.length : 0,
+		selectedLabel: Re,
+		onClearSelection: _t,
+		bulkActions: vt,
+		leftContent: Pe,
+		rightContent: Fe,
+		className: $ ? void 0 : "relative px-4 py-3 border-b border-border/30"
+	}) : null, wt = /* @__PURE__ */ u(i, {
+		variant: $ ? ue : "ghost",
+		size: le,
+		striped: fe,
+		hoverable: pe,
+		stickyHeader: me,
+		surfaceStyle: P,
+		wrapperClassName: n(!$ && "rounded-[inherit]", !$ && xt && "rounded-t-none", !$ && U && "rounded-b-none", Je),
+		className: Ye,
 		children: [
-			le === "glass" && /* @__PURE__ */ l("div", {
+			he && /* @__PURE__ */ l(ee, { children: he }),
+			/* @__PURE__ */ l(ne, { children: /* @__PURE__ */ u(c, {
+				hoverable: !1,
+				children: [T && /* @__PURE__ */ l(s, {
+					className: "w-11 text-center",
+					children: /* @__PURE__ */ l("div", {
+						className: "flex items-center justify-center",
+						children: /* @__PURE__ */ l(r, {
+							size: "sm",
+							surfaceStyle: P,
+							checked: pt,
+							onChange: ht,
+							disabled: g || X.length === 0,
+							"aria-label": "Select all visible rows"
+						})
+					})
+				}), m.map((e) => {
+					let t = F?.columnId === e.id && F.direction;
+					return /* @__PURE__ */ l(s, {
+						align: e.align,
+						sortable: e.sortable,
+						sortDirection: t,
+						onSort: e.sortable ? () => lt(e.id) : void 0,
+						style: e.width === void 0 ? void 0 : { width: e.width },
+						className: e.headerClassName,
+						children: e.header
+					}, e.id);
+				})]
+			}) }),
+			/* @__PURE__ */ l(a, { children: g ? /* @__PURE__ */ l(re, {
+				columns: St,
+				rows: ge
+			}) : X.length === 0 ? /* @__PURE__ */ l(te, {
+				colSpan: St,
+				icon: _e,
+				title: ve,
+				description: ye,
+				children: be
+			}) : X.map(({ row: e, id: t }, i) => {
+				let a = T && H.has(t);
+				return /* @__PURE__ */ u(c, {
+					selected: a,
+					onClick: N ? () => N(e, i) : void 0,
+					className: n(N && "cursor-pointer"),
+					children: [T && /* @__PURE__ */ l(o, {
+						className: "w-11 text-center",
+						children: /* @__PURE__ */ l("div", {
+							className: "flex items-center justify-center",
+							children: /* @__PURE__ */ l(r, {
+								size: "sm",
+								surfaceStyle: P,
+								checked: a,
+								onChange: () => mt(t),
+								"aria-label": `Select row ${i + 1}`
+							})
+						})
+					}), m.map((t) => {
+						let n = t.cell ? t.cell(e, i) : d(e, t);
+						return /* @__PURE__ */ l(o, {
+							align: t.align,
+							numeric: t.numeric,
+							className: t.cellClassName,
+							children: n
+						}, t.id);
+					})]
+				}, String(t));
+			}) })
+		]
+	}), Tt = U ? /* @__PURE__ */ l(ie, {
+		variant: "ghost",
+		surfaceStyle: P,
+		page: Y,
+		totalPages: ft,
+		totalItems: dt,
+		pageSize: B,
+		pageSizeOptions: He,
+		onPageChange: (e) => {
+			O === void 0 && z(e), j?.(e);
+		},
+		onPageSizeChange: (e) => {
+			k === void 0 && it(e), O === void 0 && z(1), Ue?.(e), j?.(1);
+		},
+		formatSummary: We,
+		pageSizeLabel: Ge,
+		showFirstLast: Ke,
+		loading: g,
+		disabled: g,
+		className: $ ? void 0 : "relative px-4 py-3 border-t border-border/30"
+	}) : null;
+	return $ ? /* @__PURE__ */ u("div", {
+		"data-style": P,
+		className: n("flex flex-col gap-4 w-full min-w-0", qe),
+		children: [
+			Ct,
+			wt,
+			Tt
+		]
+	}) : /* @__PURE__ */ u("div", {
+		"data-style": P,
+		className: n("relative flex flex-col w-full min-w-0 rounded-3xl", qe),
+		children: [
+			ue === "glass" && /* @__PURE__ */ l("div", {
 				"aria-hidden": "true",
 				className: "glass absolute inset-0 rounded-[inherit] pointer-events-none"
 			}),
-			Ze && /* @__PURE__ */ l(ae, {
-				variant: "ghost",
-				surfaceStyle: N,
-				showSearch: y,
-				searchValue: F,
-				onSearchChange: Ke,
-				searchPlaceholder: xe,
-				selectedCount: w ? R.length : 0,
-				selectedLabel: we,
-				onClearSelection: Z,
-				bulkActions: Q,
-				leftContent: S,
-				rightContent: C,
-				className: "relative px-4 py-3 border-b border-border/30"
-			}),
-			/* @__PURE__ */ u(i, {
-				variant: "ghost",
-				size: ce,
-				striped: ue,
-				hoverable: de,
-				stickyHeader: fe,
-				surfaceStyle: N,
-				wrapperClassName: n("rounded-[inherit]", Ze && "rounded-t-none", U && "rounded-b-none", Pe),
-				className: Fe,
-				children: [
-					h && /* @__PURE__ */ l(ee, { children: h }),
-					/* @__PURE__ */ l(ne, { children: /* @__PURE__ */ u(c, {
-						hoverable: !1,
-						children: [w && /* @__PURE__ */ l(s, {
-							className: "w-11 text-center",
-							children: /* @__PURE__ */ l("div", {
-								className: "flex items-center justify-center",
-								children: /* @__PURE__ */ l(r, {
-									size: "sm",
-									surfaceStyle: N,
-									checked: Y,
-									onChange: Ye,
-									disabled: g || q.length === 0,
-									"aria-label": "Select all visible rows"
-								})
-							})
-						}), p.map((e) => {
-							let t = P?.columnId === e.id && P.direction;
-							return /* @__PURE__ */ l(s, {
-								align: e.align,
-								sortable: e.sortable,
-								sortDirection: t,
-								onSort: e.sortable ? () => qe(e.id) : void 0,
-								style: e.width === void 0 ? void 0 : { width: e.width },
-								className: e.headerClassName,
-								children: e.header
-							}, e.id);
-						})]
-					}) }),
-					/* @__PURE__ */ l(a, { children: g ? /* @__PURE__ */ l(re, {
-						columns: $,
-						rows: pe
-					}) : q.length === 0 ? /* @__PURE__ */ l(te, {
-						colSpan: $,
-						icon: me,
-						title: he,
-						description: ge,
-						children: _e
-					}) : q.map(({ row: e, id: t }, i) => {
-						let a = w && z.has(t);
-						return /* @__PURE__ */ u(c, {
-							selected: a,
-							onClick: M ? () => M(e, i) : void 0,
-							className: n(M && "cursor-pointer"),
-							children: [w && /* @__PURE__ */ l(o, {
-								className: "w-11 text-center",
-								children: /* @__PURE__ */ l("div", {
-									className: "flex items-center justify-center",
-									children: /* @__PURE__ */ l(r, {
-										size: "sm",
-										surfaceStyle: N,
-										checked: a,
-										onChange: () => Je(t),
-										"aria-label": `Select row ${i + 1}`
-									})
-								})
-							}), p.map((t) => {
-								let n = t.cell ? t.cell(e, i) : d(e, t);
-								return /* @__PURE__ */ l(o, {
-									align: t.align,
-									numeric: t.numeric,
-									className: t.cellClassName,
-									children: n
-								}, t.id);
-							})]
-						}, String(t));
-					}) })
-				]
-			}),
-			U && /* @__PURE__ */ l(ie, {
-				variant: "ghost",
-				surfaceStyle: N,
-				page: K,
-				totalPages: G,
-				totalItems: W,
-				pageSize: L,
-				pageSizeOptions: Oe,
-				onPageChange: (e) => {
-					D === void 0 && I(e), A?.(e);
-				},
-				onPageSizeChange: (e) => {
-					O === void 0 && Ue(e), D === void 0 && I(1), ke?.(e), A?.(1);
-				},
-				formatSummary: Ae,
-				pageSizeLabel: je,
-				showFirstLast: Me,
-				disabled: g,
-				className: "relative px-4 py-3 border-t border-border/30"
-			})
+			Ct,
+			wt,
+			Tt
 		]
 	});
 }
-export { f as DataTable, f as default };
+export { p as DataTable, p as default };
 
 //# sourceMappingURL=DataTable.js.map

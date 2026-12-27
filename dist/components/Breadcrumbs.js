@@ -77,7 +77,7 @@ var p = n({
 			ref: E,
 			"aria-label": v,
 			"data-style": h,
-			className: c("max-w-full", g),
+			className: c("max-w-full min-w-0", g),
 			...T,
 			children: e.count(_) > 0 ? _ : k()
 		})

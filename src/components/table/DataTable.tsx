@@ -24,7 +24,14 @@ import {
     type TableVariant,
 } from "./Table";
 import { TablePagination, type TablePaginationSummary } from "./TablePagination";
-import { TableToolbar } from "./TableToolbar";
+import {
+    TableToolbar,
+    type TableFilter,
+    type TableFilterValues,
+    type TableSortField,
+} from "./TableToolbar";
+
+export type DataTableLayout = "contained" | "detached";
 
 export interface DataTableColumn<T> {
     /** Unique column key. */
@@ -69,6 +76,8 @@ export interface DataTableProps<T> {
     size?: TableSize;
     /** Outer container surface style. */
     variant?: TableVariant;
+    /** `"contained"` wraps toolbar, table, and pagination in one `rounded-3xl` surface; `"detached"` stacks them separately with `gap-4`. */
+    layout?: DataTableLayout;
     /** Zebra-stripe alternating rows. */
     striped?: boolean;
     /** Highlight rows on hover. */
@@ -77,7 +86,7 @@ export interface DataTableProps<T> {
     stickyHeader?: boolean;
     /** Table caption text. */
     caption?: ReactNode;
-    /** Render skeleton loading rows instead of data rows. */
+    /** Render skeleton loading rows and pagination skeleton instead of data. */
     loading?: boolean;
     /** Number of skeleton rows displayed when `loading` is true. */
     loadingRows?: number;
@@ -98,6 +107,14 @@ export interface DataTableProps<T> {
     onSortChange?: (sort: DataTableSortState | null) => void;
     /** Disable built-in client sorting when sorting server-side. */
     manualSorting?: boolean;
+    /** Sortable field options rendered as toolbar sort dropdowns (useful for fields not shown as table columns). */
+    sortFields?: readonly TableSortField[];
+    /** Explicitly show/hide toolbar sort dropdowns (defaults to true when `sortFields` is non-empty). */
+    showToolbarSort?: boolean;
+    /** Placeholder label for the toolbar sort-by dropdown. */
+    sortPlaceholder?: string;
+    /** Custom labels for `"asc"` and `"desc"` in the toolbar sort-direction dropdown. */
+    sortDirectionLabels?: { asc?: string; desc?: string };
 
     /** Show built-in search input in the toolbar. */
     searchable?: boolean;
@@ -107,8 +124,27 @@ export interface DataTableProps<T> {
     onSearchChange?: (value: string) => void;
     /** Search input placeholder. */
     searchPlaceholder?: string;
+    /** Delay in milliseconds before `onSearchChange` / filtering runs while typing (0 = immediate). */
+    searchDebounceMs?: number;
     /** Disable built-in client filtering when filtering server-side. */
     manualFiltering?: boolean;
+
+    /** Structured filter dropdown definitions rendered in the toolbar. */
+    filters?: readonly TableFilter[];
+    /** Controlled structured filter values keyed by `TableFilter.key`. */
+    filterValues?: TableFilterValues;
+    /** Initial structured filter values for uncontrolled mode. */
+    defaultFilterValues?: TableFilterValues;
+    /** Called when any structured filter changes. */
+    onFiltersChange?: (values: TableFilterValues) => void;
+
+    /** Explicitly show/hide the toolbar Reset button (auto-shown when search/filters/sort are active). */
+    showReset?: boolean;
+    /** Callback invoked after the toolbar Reset button clears search, filters, and sort. */
+    onReset?: () => void;
+    /** Label for the toolbar Reset button. */
+    resetLabel?: string;
+
     /** Custom left toolbar slot. */
     toolbarLeft?: ReactNode;
     /** Custom right toolbar slot. */
@@ -177,6 +213,31 @@ function getColumnRawValue<T>(row: T, col: DataTableColumn<T>): unknown {
     return undefined;
 }
 
+function getRowFieldValue<T>(
+    row: T,
+    columns: readonly DataTableColumn<T>[],
+    field: string
+): unknown {
+    const col = columns.find(
+        (c) => c.id === field || String(c.accessorKey) === field
+    );
+    if (col) return getColumnRawValue(row, col);
+    if (row != null && typeof row === "object" && field in row) {
+        return (row as Record<string, unknown>)[field];
+    }
+    return undefined;
+}
+
+function matchesFilterValue(raw: unknown, expected: unknown): boolean {
+    if (raw === expected) return true;
+    if (raw == null || expected == null) return false;
+    if (typeof expected === "boolean") {
+        if (typeof raw === "boolean") return raw === expected;
+        return String(raw).toLowerCase() === String(expected);
+    }
+    return String(raw) === String(expected);
+}
+
 function compareValues(a: unknown, b: unknown): number {
     if (a == null && b == null) return 0;
     if (a == null) return -1;
@@ -211,6 +272,7 @@ export function DataTable<T>({
     getRowId = defaultGetRowId,
     size = "md",
     variant = "glass",
+    layout = "contained",
     striped = false,
     hoverable = true,
     stickyHeader = false,
@@ -225,11 +287,23 @@ export function DataTable<T>({
     defaultSort = null,
     onSortChange,
     manualSorting = false,
+    sortFields,
+    showToolbarSort,
+    sortPlaceholder,
+    sortDirectionLabels,
     searchable = false,
     searchValue,
     onSearchChange,
     searchPlaceholder = "Search...",
+    searchDebounceMs = 0,
     manualFiltering = false,
+    filters,
+    filterValues,
+    defaultFilterValues = {},
+    onFiltersChange,
+    showReset,
+    onReset,
+    resetLabel,
     toolbarLeft,
     toolbarRight,
     selectable = false,
@@ -266,6 +340,11 @@ export function DataTable<T>({
     const activeSearch =
         searchValue !== undefined ? searchValue : internalSearch;
 
+    const [internalFilters, setInternalFilters] =
+        useState<TableFilterValues>(defaultFilterValues);
+    const activeFilters =
+        filterValues !== undefined ? filterValues : internalFilters;
+
     const [internalPage, setInternalPage] = useState(defaultPage);
     const activePage = page !== undefined ? page : internalPage;
 
@@ -282,13 +361,34 @@ export function DataTable<T>({
         [activeSelectedIds]
     );
 
+    const isPaginated =
+        paginated ||
+        page !== undefined ||
+        onPageChange !== undefined ||
+        manualPagination;
+
+    const resetToFirstPage = () => {
+        if (!isPaginated) return;
+        if (page === undefined) setInternalPage(1);
+        onPageChange?.(1);
+    };
+
     const handleSearchChange = (next: string) => {
         if (searchValue === undefined) setInternalSearch(next);
         onSearchChange?.(next);
-        if (!manualPagination) {
-            if (page === undefined) setInternalPage(1);
-            onPageChange?.(1);
-        }
+        resetToFirstPage();
+    };
+
+    const handleFiltersChange = (next: TableFilterValues) => {
+        if (filterValues === undefined) setInternalFilters(next);
+        onFiltersChange?.(next);
+        resetToFirstPage();
+    };
+
+    const applySortChange = (nextSort: DataTableSortState | null) => {
+        if (sort === undefined) setInternalSort(nextSort);
+        onSortChange?.(nextSort);
+        resetToFirstPage();
     };
 
     const handleSortToggle = (colId: string) => {
@@ -300,8 +400,18 @@ export function DataTable<T>({
         } else {
             nextSort = null;
         }
-        if (sort === undefined) setInternalSort(nextSort);
-        onSortChange?.(nextSort);
+        applySortChange(nextSort);
+    };
+
+    const handleResetAll = () => {
+        if (searchValue === undefined) setInternalSearch("");
+        if (filterValues === undefined) setInternalFilters(defaultFilterValues);
+        if (sort === undefined) setInternalSort(defaultSort);
+        resetToFirstPage();
+        onSearchChange?.("");
+        onFiltersChange?.(defaultFilterValues);
+        onSortChange?.(defaultSort);
+        onReset?.();
     };
 
     const indexedData = useMemo(
@@ -314,40 +424,69 @@ export function DataTable<T>({
     );
 
     const filteredData = useMemo(() => {
-        if (manualFiltering || !searchable || !activeSearch.trim()) {
+        if (manualFiltering) {
             return indexedData;
         }
-        const query = activeSearch.trim().toLowerCase();
-        return indexedData.filter(({ row }) =>
-            columns.some((col) => {
-                const raw = getColumnRawValue(row, col);
-                if (raw == null) return false;
-                return String(raw).toLowerCase().includes(query);
-            })
+        const query =
+            searchable && activeSearch.trim()
+                ? activeSearch.trim().toLowerCase()
+                : "";
+        const activeFilterEntries = Object.entries(activeFilters).filter(
+            ([, val]) => val !== undefined
         );
-    }, [indexedData, columns, manualFiltering, searchable, activeSearch]);
+
+        if (!query && activeFilterEntries.length === 0) {
+            return indexedData;
+        }
+
+        return indexedData.filter(({ row }) => {
+            if (activeFilterEntries.length > 0) {
+                const matchesAllFilters = activeFilterEntries.every(
+                    ([key, expected]) => {
+                        const raw = getRowFieldValue(row, columns, key);
+                        return matchesFilterValue(raw, expected);
+                    }
+                );
+                if (!matchesAllFilters) return false;
+            }
+
+            if (query) {
+                return columns.some((col) => {
+                    const raw = getColumnRawValue(row, col);
+                    if (raw == null) return false;
+                    return String(raw).toLowerCase().includes(query);
+                });
+            }
+
+            return true;
+        });
+    }, [
+        indexedData,
+        columns,
+        manualFiltering,
+        searchable,
+        activeSearch,
+        activeFilters,
+    ]);
 
     const sortedData = useMemo(() => {
         if (manualSorting || !activeSort) return filteredData;
-        const col = columns.find((c) => c.id === activeSort.columnId);
-        if (!col) return filteredData;
+        const col = columns.find(
+            (c) =>
+                c.id === activeSort.columnId ||
+                String(c.accessorKey) === activeSort.columnId
+        );
         const factor = activeSort.direction === "asc" ? 1 : -1;
         return [...filteredData].sort((a, b) => {
-            const cmp = col.sortFn
+            const cmp = col?.sortFn
                 ? col.sortFn(a.row, b.row)
                 : compareValues(
-                      getColumnRawValue(a.row, col),
-                      getColumnRawValue(b.row, col)
+                      getRowFieldValue(a.row, columns, activeSort.columnId),
+                      getRowFieldValue(b.row, columns, activeSort.columnId)
                   );
             return cmp * factor;
         });
     }, [filteredData, columns, manualSorting, activeSort]);
-
-    const isPaginated =
-        paginated ||
-        page !== undefined ||
-        onPageChange !== undefined ||
-        manualPagination;
 
     const resolvedTotalItems =
         totalItems !== undefined ? totalItems : sortedData.length;
@@ -413,19 +552,269 @@ export function DataTable<T>({
             ? bulkActions(selectedRows, clearSelection)
             : bulkActions;
 
+    const hasToolbarSort =
+        showToolbarSort ?? Boolean(sortFields && sortFields.length > 0);
+    const hasFilters = Boolean(filters && filters.length > 0);
+
     const showToolbar =
         searchable ||
+        hasFilters ||
+        hasToolbarSort ||
+        Boolean(showReset) ||
         Boolean(toolbarLeft) ||
         Boolean(toolbarRight) ||
-        (selectable && activeSelectedIds.length > 0 && Boolean(resolvedBulkActions));
+        (selectable &&
+            activeSelectedIds.length > 0 &&
+            Boolean(resolvedBulkActions));
 
     const totalColumnCount = columns.length + (selectable ? 1 : 0);
+    const isDetached = layout === "detached";
+
+    const toolbarNode = showToolbar ? (
+        <TableToolbar
+            variant="ghost"
+            surfaceStyle={surfaceStyle}
+            showSearch={searchable}
+            searchValue={activeSearch}
+            onSearchChange={handleSearchChange}
+            searchPlaceholder={searchPlaceholder}
+            searchDebounceMs={searchDebounceMs}
+            filters={filters}
+            filterValues={activeFilters}
+            onFiltersChange={handleFiltersChange}
+            sortFields={hasToolbarSort ? sortFields : undefined}
+            sortBy={activeSort?.columnId}
+            sortDirection={activeSort?.direction ?? defaultSort?.direction}
+            onSortByChange={(nextField) =>
+                applySortChange({
+                    columnId: nextField,
+                    direction:
+                        activeSort?.direction ??
+                        defaultSort?.direction ??
+                        "desc",
+                })
+            }
+            onSortDirectionChange={(nextDir) => {
+                const targetField =
+                    activeSort?.columnId ??
+                    defaultSort?.columnId ??
+                    sortFields?.[0]?.value;
+                if (targetField) {
+                    applySortChange({
+                        columnId: targetField,
+                        direction: nextDir,
+                    });
+                }
+            }}
+            sortPlaceholder={sortPlaceholder}
+            sortDirectionLabels={sortDirectionLabels}
+            defaultSortBy={defaultSort?.columnId}
+            defaultSortDirection={defaultSort?.direction}
+            showReset={showReset}
+            onReset={handleResetAll}
+            resetLabel={resetLabel}
+            selectedCount={selectable ? activeSelectedIds.length : 0}
+            selectedLabel={selectedLabel}
+            onClearSelection={clearSelection}
+            bulkActions={resolvedBulkActions}
+            leftContent={toolbarLeft}
+            rightContent={toolbarRight}
+            className={
+                isDetached
+                    ? undefined
+                    : "relative px-4 py-3 border-b border-border/30"
+            }
+        />
+    ) : null;
+
+    const tableNode = (
+        <Table
+            variant={isDetached ? variant : "ghost"}
+            size={size}
+            striped={striped}
+            hoverable={hoverable}
+            stickyHeader={stickyHeader}
+            surfaceStyle={surfaceStyle}
+            wrapperClassName={cn(
+                !isDetached && "rounded-[inherit]",
+                !isDetached && showToolbar && "rounded-t-none",
+                !isDetached && isPaginated && "rounded-b-none",
+                wrapperClassName
+            )}
+            className={tableClassName}
+        >
+            {caption && <TableCaption>{caption}</TableCaption>}
+            <TableHeader>
+                <TableRow hoverable={false}>
+                    {selectable && (
+                        <TableHead className="w-11 text-center">
+                            <div className="flex items-center justify-center">
+                                <Checkbox
+                                    size="sm"
+                                    surfaceStyle={surfaceStyle}
+                                    checked={allVisibleSelected}
+                                    onChange={toggleAllVisible}
+                                    disabled={
+                                        loading || visibleEntries.length === 0
+                                    }
+                                    aria-label="Select all visible rows"
+                                />
+                            </div>
+                        </TableHead>
+                    )}
+                    {columns.map((col) => {
+                        const sortDir: SortDirection =
+                            activeSort?.columnId === col.id
+                                ? activeSort.direction
+                                : false;
+
+                        return (
+                            <TableHead
+                                key={col.id}
+                                align={col.align}
+                                sortable={col.sortable}
+                                sortDirection={sortDir}
+                                onSort={
+                                    col.sortable
+                                        ? () => handleSortToggle(col.id)
+                                        : undefined
+                                }
+                                style={
+                                    col.width !== undefined
+                                        ? { width: col.width }
+                                        : undefined
+                                }
+                                className={col.headerClassName}
+                            >
+                                {col.header}
+                            </TableHead>
+                        );
+                    })}
+                </TableRow>
+            </TableHeader>
+
+            <TableBody>
+                {loading ? (
+                    <TableLoading
+                        columns={totalColumnCount}
+                        rows={loadingRows}
+                    />
+                ) : visibleEntries.length === 0 ? (
+                    <TableEmpty
+                        colSpan={totalColumnCount}
+                        icon={emptyIcon}
+                        title={emptyTitle}
+                        description={emptyDescription}
+                    >
+                        {emptyAction}
+                    </TableEmpty>
+                ) : (
+                    visibleEntries.map(({ row, id: rowId }, rowIdx) => {
+                        const isSelected = selectable && selectedSet.has(rowId);
+
+                        return (
+                            <TableRow
+                                key={String(rowId)}
+                                selected={isSelected}
+                                onClick={
+                                    onRowClick
+                                        ? () => onRowClick(row, rowIdx)
+                                        : undefined
+                                }
+                                className={cn(onRowClick && "cursor-pointer")}
+                            >
+                                {selectable && (
+                                    <TableCell className="w-11 text-center">
+                                        <div className="flex items-center justify-center">
+                                            <Checkbox
+                                                size="sm"
+                                                surfaceStyle={surfaceStyle}
+                                                checked={isSelected}
+                                                onChange={() =>
+                                                    toggleRowSelection(rowId)
+                                                }
+                                                aria-label={`Select row ${rowIdx + 1}`}
+                                            />
+                                        </div>
+                                    </TableCell>
+                                )}
+                                {columns.map((col) => {
+                                    const content = col.cell
+                                        ? col.cell(row, rowIdx)
+                                        : (getColumnRawValue(
+                                              row,
+                                              col
+                                          ) as ReactNode);
+
+                                    return (
+                                        <TableCell
+                                            key={col.id}
+                                            align={col.align}
+                                            numeric={col.numeric}
+                                            className={col.cellClassName}
+                                        >
+                                            {content}
+                                        </TableCell>
+                                    );
+                                })}
+                            </TableRow>
+                        );
+                    })
+                )}
+            </TableBody>
+        </Table>
+    );
+
+    const paginationNode = isPaginated ? (
+        <TablePagination
+            variant="ghost"
+            surfaceStyle={surfaceStyle}
+            page={clampedPage}
+            totalPages={totalPages}
+            totalItems={resolvedTotalItems}
+            pageSize={activePageSize}
+            pageSizeOptions={pageSizeOptions}
+            onPageChange={(nextPage) => {
+                if (page === undefined) setInternalPage(nextPage);
+                onPageChange?.(nextPage);
+            }}
+            onPageSizeChange={(nextSize) => {
+                if (pageSize === undefined) setInternalPageSize(nextSize);
+                if (page === undefined) setInternalPage(1);
+                onPageSizeChange?.(nextSize);
+                onPageChange?.(1);
+            }}
+            formatSummary={formatPaginationSummary}
+            pageSizeLabel={pageSizeLabel}
+            showFirstLast={showFirstLast}
+            loading={loading}
+            disabled={loading}
+            className={
+                isDetached
+                    ? undefined
+                    : "relative px-4 py-3 border-t border-border/30"
+            }
+        />
+    ) : null;
+
+    if (isDetached) {
+        return (
+            <div
+                data-style={surfaceStyle}
+                className={cn("flex flex-col gap-4 w-full min-w-0", className)}
+            >
+                {toolbarNode}
+                {tableNode}
+                {paginationNode}
+            </div>
+        );
+    }
 
     return (
         <div
             data-style={surfaceStyle}
             className={cn(
-                "relative flex flex-col w-full rounded-3xl",
+                "relative flex flex-col w-full min-w-0 rounded-3xl",
                 className
             )}
         >
@@ -436,184 +825,9 @@ export function DataTable<T>({
                 />
             )}
 
-            {showToolbar && (
-                <TableToolbar
-                    variant="ghost"
-                    surfaceStyle={surfaceStyle}
-                    showSearch={searchable}
-                    searchValue={activeSearch}
-                    onSearchChange={handleSearchChange}
-                    searchPlaceholder={searchPlaceholder}
-                    selectedCount={selectable ? activeSelectedIds.length : 0}
-                    selectedLabel={selectedLabel}
-                    onClearSelection={clearSelection}
-                    bulkActions={resolvedBulkActions}
-                    leftContent={toolbarLeft}
-                    rightContent={toolbarRight}
-                    className="relative px-4 py-3 border-b border-border/30"
-                />
-            )}
-
-            <Table
-                variant="ghost"
-                size={size}
-                striped={striped}
-                hoverable={hoverable}
-                stickyHeader={stickyHeader}
-                surfaceStyle={surfaceStyle}
-                wrapperClassName={cn(
-                    "rounded-[inherit]",
-                    showToolbar && "rounded-t-none",
-                    isPaginated && "rounded-b-none",
-                    wrapperClassName
-                )}
-                className={tableClassName}
-            >
-                {caption && <TableCaption>{caption}</TableCaption>}
-                <TableHeader>
-                    <TableRow hoverable={false}>
-                        {selectable && (
-                            <TableHead className="w-11 text-center">
-                                <div className="flex items-center justify-center">
-                                    <Checkbox
-                                        size="sm"
-                                        surfaceStyle={surfaceStyle}
-                                        checked={allVisibleSelected}
-                                        onChange={toggleAllVisible}
-                                        disabled={loading || visibleEntries.length === 0}
-                                        aria-label="Select all visible rows"
-                                    />
-                                </div>
-                            </TableHead>
-                        )}
-                        {columns.map((col) => {
-                            const sortDir: SortDirection =
-                                activeSort?.columnId === col.id
-                                    ? activeSort.direction
-                                    : false;
-
-                            return (
-                                <TableHead
-                                    key={col.id}
-                                    align={col.align}
-                                    sortable={col.sortable}
-                                    sortDirection={sortDir}
-                                    onSort={
-                                        col.sortable
-                                            ? () => handleSortToggle(col.id)
-                                            : undefined
-                                    }
-                                    style={
-                                        col.width !== undefined
-                                            ? { width: col.width }
-                                            : undefined
-                                    }
-                                    className={col.headerClassName}
-                                >
-                                    {col.header}
-                                </TableHead>
-                            );
-                        })}
-                    </TableRow>
-                </TableHeader>
-
-                <TableBody>
-                    {loading ? (
-                        <TableLoading
-                            columns={totalColumnCount}
-                            rows={loadingRows}
-                        />
-                    ) : visibleEntries.length === 0 ? (
-                        <TableEmpty
-                            colSpan={totalColumnCount}
-                            icon={emptyIcon}
-                            title={emptyTitle}
-                            description={emptyDescription}
-                        >
-                            {emptyAction}
-                        </TableEmpty>
-                    ) : (
-                        visibleEntries.map(({ row, id: rowId }, rowIdx) => {
-                            const isSelected = selectable && selectedSet.has(rowId);
-
-                            return (
-                                <TableRow
-                                    key={String(rowId)}
-                                    selected={isSelected}
-                                    onClick={
-                                        onRowClick
-                                            ? () => onRowClick(row, rowIdx)
-                                            : undefined
-                                    }
-                                    className={cn(onRowClick && "cursor-pointer")}
-                                >
-                                    {selectable && (
-                                        <TableCell className="w-11 text-center">
-                                            <div className="flex items-center justify-center">
-                                                <Checkbox
-                                                    size="sm"
-                                                    surfaceStyle={surfaceStyle}
-                                                    checked={isSelected}
-                                                    onChange={() =>
-                                                        toggleRowSelection(rowId)
-                                                    }
-                                                    aria-label={`Select row ${rowIdx + 1}`}
-                                                />
-                                            </div>
-                                        </TableCell>
-                                    )}
-                                    {columns.map((col) => {
-                                        const content = col.cell
-                                            ? col.cell(row, rowIdx)
-                                            : (getColumnRawValue(
-                                                  row,
-                                                  col
-                                              ) as ReactNode);
-
-                                        return (
-                                            <TableCell
-                                                key={col.id}
-                                                align={col.align}
-                                                numeric={col.numeric}
-                                                className={col.cellClassName}
-                                            >
-                                                {content}
-                                            </TableCell>
-                                        );
-                                    })}
-                                </TableRow>
-                            );
-                        })
-                    )}
-                </TableBody>
-            </Table>
-
-            {isPaginated && (
-                <TablePagination
-                    variant="ghost"
-                    surfaceStyle={surfaceStyle}
-                    page={clampedPage}
-                    totalPages={totalPages}
-                    totalItems={resolvedTotalItems}
-                    pageSize={activePageSize}
-                    pageSizeOptions={pageSizeOptions}
-                    onPageChange={(nextPage) => {
-                        if (page === undefined) setInternalPage(nextPage);
-                        onPageChange?.(nextPage);
-                    }}
-                    onPageSizeChange={(nextSize) => {
-                        if (pageSize === undefined) setInternalPageSize(nextSize);
-                        if (page === undefined) setInternalPage(1);
-                        onPageSizeChange?.(nextSize);
-                        onPageChange?.(1);
-                    }}
-                    formatSummary={formatPaginationSummary}
-                    pageSizeLabel={pageSizeLabel}
-                    showFirstLast={showFirstLast}
-                    disabled={loading}
-                    className="relative px-4 py-3 border-t border-border/30"
-                />
-            )}
+            {toolbarNode}
+            {tableNode}
+            {paginationNode}
         </div>
     );
 }

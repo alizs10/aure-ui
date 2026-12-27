@@ -128,6 +128,7 @@ export {
     Dropdown,
     type DropdownProps,
     type DropdownOption,
+    type DropdownValue,
 } from "./components/Dropdown";
 export {
     FileUpload,
@@ -210,12 +211,18 @@ export {
     type TableLoadingProps,
     type TableToolbarProps,
     type TableToolbarVariant,
+    type TableFilter,
+    type TableFilterOption,
+    type TableFilterValue,
+    type TableFilterValues,
+    type TableSortField,
     type TablePaginationProps,
     type TablePaginationSummary,
     type TablePaginationVariant,
     type DataTableProps,
     type DataTableColumn,
     type DataTableSortState,
+    type DataTableLayout,
 } from "./components/table";
 export {
     Tabs,
