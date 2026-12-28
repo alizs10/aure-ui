@@ -26,31 +26,34 @@ function d({ value: e, defaultValue: t, onValueChange: n, orientation: a = "hori
 		})
 	});
 }
-function f({ activateOnFocus: t = !1, loopFocus: a = !0, fullWidth: d = !1, leftAction: f, rightAction: p, indicatorClassName: m, surfaceStyle: h, className: g, children: _, ...v }) {
-	let { orientation: y } = n(l), b = y === "vertical", x = e.toArray(_).length > 0, S = i("shrink-0 bg-border/60", b ? "h-px w-full my-0.5" : "w-px h-4 mx-0.5");
+function f({ activateOnFocus: t = !1, loopFocus: a = !0, fullWidth: d = !1, leftAction: f, rightAction: p, indicatorClassName: m, renderBeforeHydration: h = !0, surfaceStyle: g, className: _, children: v, ...y }) {
+	let { orientation: b } = n(l), x = b === "vertical", S = e.toArray(v).length > 0, C = i("shrink-0 bg-border/60", x ? "h-px w-full my-0.5" : "w-px h-4 mx-0.5");
 	return /* @__PURE__ */ s(u.Provider, {
 		value: { fullWidth: d },
 		children: /* @__PURE__ */ c("div", {
-			"data-style": h,
-			className: i("p-1 glass-sm bg-(--aure-inset-background)! flex gap-1", b ? "flex-col items-stretch rounded-3xl" : "items-center rounded-full", d ? "w-full" : "w-fit max-w-full", g),
+			"data-style": g,
+			className: i("p-1 glass-sm bg-(--aure-inset-background)! flex gap-1", x ? "flex-col items-stretch rounded-3xl" : "items-center rounded-full", d ? "w-full" : "w-fit max-w-full", _),
 			children: [
 				f && /* @__PURE__ */ c(o, { children: [/* @__PURE__ */ s("div", {
 					className: "shrink-0 flex items-center",
 					children: f
-				}), x && /* @__PURE__ */ s("span", {
+				}), S && /* @__PURE__ */ s("span", {
 					"aria-hidden": "true",
-					className: S
+					className: C
 				})] }),
-				x && /* @__PURE__ */ c(r.List, {
-					...v,
+				S && /* @__PURE__ */ c(r.List, {
+					...y,
 					activateOnFocus: t,
 					loopFocus: a,
-					className: i("relative z-0 gap-1 min-w-0", b ? "flex flex-col items-stretch rounded-2xl" : "flex items-center overflow-x-auto scrollbar-hide rounded-full", d && "flex-1"),
-					children: [_, /* @__PURE__ */ s(r.Indicator, { className: i("absolute z-0 pointer-events-none transition-[left,top,width,height] duration-200 ease-out", "left-(--active-tab-left) top-(--active-tab-top) w-(--active-tab-width) h-(--active-tab-height)", "glass-sm bg-(--aure-btn-primary-active)!", b ? "rounded-2xl" : "rounded-full", m) })]
+					className: i("relative z-0 gap-1 min-w-0", x ? "flex flex-col items-stretch rounded-2xl" : "flex items-center overflow-x-auto scrollbar-hide rounded-full", d && "flex-1"),
+					children: [v, /* @__PURE__ */ s(r.Indicator, {
+						renderBeforeHydration: h,
+						className: i("absolute z-0 pointer-events-none", "data-[activation-direction=left]:transition-[left,top,width,height]", "data-[activation-direction=right]:transition-[left,top,width,height]", "data-[activation-direction=up]:transition-[left,top,width,height]", "data-[activation-direction=down]:transition-[left,top,width,height]", "duration-200 ease-out", "left-(--active-tab-left) top-(--active-tab-top) w-(--active-tab-width) h-(--active-tab-height)", "glass-sm bg-(--aure-btn-primary-active)!", x ? "rounded-2xl" : "rounded-full", m)
+					})]
 				}),
-				p && /* @__PURE__ */ c(o, { children: [(x || !!f) && /* @__PURE__ */ s("span", {
+				p && /* @__PURE__ */ c(o, { children: [(S || !!f) && /* @__PURE__ */ s("span", {
 					"aria-hidden": "true",
-					className: S
+					className: C
 				}), /* @__PURE__ */ s("div", {
 					className: "shrink-0 flex items-center",
 					children: p

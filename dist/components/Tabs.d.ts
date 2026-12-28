@@ -20,11 +20,12 @@ export interface TabsListProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
     leftAction?: ReactNode;
     rightAction?: ReactNode;
     indicatorClassName?: string;
+    renderBeforeHydration?: boolean;
     surfaceStyle?: UIStyle;
     className?: string;
     children?: ReactNode;
 }
-export declare function TabsList({ activateOnFocus, loopFocus, fullWidth, leftAction, rightAction, indicatorClassName, surfaceStyle, className, children, ...props }: TabsListProps): import("react").JSX.Element;
+export declare function TabsList({ activateOnFocus, loopFocus, fullWidth, leftAction, rightAction, indicatorClassName, renderBeforeHydration, surfaceStyle, className, children, ...props }: TabsListProps): import("react").JSX.Element;
 export interface TabsTabProps<T = string | number> extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "children"> {
     value: T;
     disabled?: boolean;

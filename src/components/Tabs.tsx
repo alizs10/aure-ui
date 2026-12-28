@@ -85,6 +85,7 @@ export interface TabsListProps
     leftAction?: ReactNode;
     rightAction?: ReactNode;
     indicatorClassName?: string;
+    renderBeforeHydration?: boolean;
     surfaceStyle?: UIStyle;
     className?: string;
     children?: ReactNode;
@@ -97,6 +98,7 @@ export function TabsList({
     leftAction,
     rightAction,
     indicatorClassName,
+    renderBeforeHydration = true,
     surfaceStyle,
     className,
     children,
@@ -144,8 +146,14 @@ export function TabsList({
                     >
                         {children}
                         <BaseTabs.Indicator
+                            renderBeforeHydration={renderBeforeHydration}
                             className={cn(
-                                "absolute z-0 pointer-events-none transition-[left,top,width,height] duration-200 ease-out",
+                                "absolute z-0 pointer-events-none",
+                                "data-[activation-direction=left]:transition-[left,top,width,height]",
+                                "data-[activation-direction=right]:transition-[left,top,width,height]",
+                                "data-[activation-direction=up]:transition-[left,top,width,height]",
+                                "data-[activation-direction=down]:transition-[left,top,width,height]",
+                                "duration-200 ease-out",
                                 "left-(--active-tab-left) top-(--active-tab-top) w-(--active-tab-width) h-(--active-tab-height)",
                                 "glass-sm bg-(--aure-btn-primary-active)!",
                                 isVertical ? "rounded-2xl" : "rounded-full",
