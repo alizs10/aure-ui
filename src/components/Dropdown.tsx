@@ -5,9 +5,10 @@ import { Select } from "@base-ui/react/select";
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "../lib/cn";
 import type { UIStyle } from "../tokens";
-import { Button } from "./Button";
+import { Button, type ButtonSize } from "./Button";
 import { Typography, type TypographyVariant } from "./Typography";
 
+export type DropdownSize = "xs" | "sm" | "md" | "lg";
 export type DropdownValue = string | number | boolean | undefined;
 
 export interface DropdownOption<T extends DropdownValue = DropdownValue> {
@@ -20,6 +21,7 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
     options: readonly DropdownOption<T>[];
     onValueChange?: (value: T) => void;
     placeholder?: string;
+    size?: DropdownSize;
     triggerVariant?: "primary" | "ghost";
     hideLabel?: boolean;
     icon?: ReactNode;
@@ -35,6 +37,13 @@ export interface DropdownProps<T extends DropdownValue = DropdownValue> {
     surfaceStyle?: UIStyle;
 }
 
+const ICON_SIZE_MAP: Record<DropdownSize, ButtonSize> = {
+    xs: "icon-xs",
+    sm: "icon-sm",
+    md: "icon",
+    lg: "icon-lg",
+};
+
 function isSameDropdownValue(a: DropdownValue, b: DropdownValue): boolean {
     if (a === b) return true;
     if (a === undefined || b === undefined) return false;
@@ -49,12 +58,13 @@ export function Dropdown<T extends DropdownValue = DropdownValue>({
     options,
     onValueChange,
     placeholder = "Select...",
+    size = "sm",
     triggerVariant = "primary",
     hideLabel = false,
     icon,
     leftIcon,
     triggerClassName,
-    labelVariant = "xxs",
+    labelVariant,
     side = "bottom",
     align = "end",
     sideOffset = 4,
@@ -95,7 +105,7 @@ export function Dropdown<T extends DropdownValue = DropdownValue>({
                     <Button
                         title={title ?? (hideLabel ? displayLabel : undefined)}
                         variant={triggerVariant}
-                        size={hideLabel ? "icon-sm" : "sm"}
+                        size={hideLabel ? ICON_SIZE_MAP[size] : size}
                         disabled={disabled}
                         surfaceStyle={surfaceStyle}
                         className={cn("active:scale-100!", triggerClassName)}
@@ -112,15 +122,20 @@ export function Dropdown<T extends DropdownValue = DropdownValue>({
                     />
                 }
             >
-                {!hideLabel && (
-                    <Typography
-                        variant={labelVariant}
-                        weight="medium"
-                        className="whitespace-nowrap truncate"
-                    >
-                        {displayLabel}
-                    </Typography>
-                )}
+                {!hideLabel &&
+                    (labelVariant ? (
+                        <Typography
+                            variant={labelVariant}
+                            weight="medium"
+                            className="whitespace-nowrap truncate"
+                        >
+                            {displayLabel}
+                        </Typography>
+                    ) : (
+                        <span className="whitespace-nowrap truncate">
+                            {displayLabel}
+                        </span>
+                    ))}
             </Select.Trigger>
 
             <Select.Portal>

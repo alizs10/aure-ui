@@ -129,6 +129,7 @@ export {
     type DropdownProps,
     type DropdownOption,
     type DropdownValue,
+    type DropdownSize,
 } from "./components/Dropdown";
 export {
     FileUpload,
@@ -147,6 +148,7 @@ export {
 export {
     LabelInput,
     type LabelInputProps,
+    type LabelInputSize,
 } from "./components/LabelInput";
 export {
     Modal,
@@ -211,6 +213,7 @@ export {
     type TableLoadingProps,
     type TableToolbarProps,
     type TableToolbarVariant,
+    type TableToolbarSize,
     type TableFilter,
     type TableFilterOption,
     type TableFilterValue,
@@ -237,7 +240,11 @@ export {
     type TabsOrientation,
 } from "./components/Tabs";
 export { TextArea, type TextAreaProps } from "./components/TextArea";
-export { TextInput, type TextInputProps } from "./components/TextInput";
+export {
+    TextInput,
+    type TextInputProps,
+    type TextInputSize,
+} from "./components/TextInput";
 export { Toaster, type ToasterProps } from "./components/Toaster";
 export {
     Toggle,

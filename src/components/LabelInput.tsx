@@ -1,22 +1,50 @@
 "use client";
 
-import { useMemo, forwardRef, type InputHTMLAttributes } from "react";
+import { useMemo, forwardRef, type InputHTMLAttributes, type ReactNode } from "react";
 import { Combobox } from "@base-ui/react/combobox";
 import { Field } from "@base-ui/react/field";
 import { cn } from "../lib/cn";
 import type { UIStyle } from "../tokens";
 import { Typography } from "./Typography";
 
+export type LabelInputSize = "xs" | "sm" | "md" | "lg";
+
 export interface LabelInputProps
-    extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value"> {
+    extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value" | "size"> {
     value: string;
     onChange: (value: string) => void;
     options: string[];
+    size?: LabelInputSize;
+    leftIcon?: ReactNode;
+    rightIcon?: ReactNode;
+    leftAction?: ReactNode;
+    rightAction?: ReactNode;
     error?: string;
     errorClassName?: string;
     wrapperClassName?: string;
     surfaceStyle?: UIStyle;
 }
+
+const WRAPPER_SIZE_CLASSES: Record<LabelInputSize, string> = {
+    xs: "h-6 px-2.5 gap-1",
+    sm: "h-8 px-3 gap-1.5",
+    md: "h-10 px-3.5 gap-2",
+    lg: "h-12 px-4 gap-2",
+};
+
+const INPUT_SIZE_CLASSES: Record<LabelInputSize, string> = {
+    xs: "text-xs",
+    sm: "text-xs",
+    md: "text-sm",
+    lg: "text-base",
+};
+
+const ICON_SIZE_CLASSES: Record<LabelInputSize, string> = {
+    xs: "[&>svg]:size-3",
+    sm: "[&>svg]:size-3.5",
+    md: "[&>svg]:size-4",
+    lg: "[&>svg]:size-4.5",
+};
 
 export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
     (
@@ -24,6 +52,11 @@ export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
             value,
             onChange,
             options,
+            size = "md",
+            leftIcon,
+            rightIcon,
+            leftAction,
+            rightAction,
             error,
             errorClassName,
             wrapperClassName,
@@ -56,23 +89,58 @@ export const LabelInput = forwardRef<HTMLInputElement, LabelInputProps>(
                 >
                     <div
                         className={cn(
-                            "glass bg-(--aure-inset-background)! relative flex-1 w-full rounded-3xl",
+                            "glass bg-(--aure-inset-background)! relative flex items-center w-full rounded-3xl overflow-clip",
+                            WRAPPER_SIZE_CLASSES[size],
+                            Boolean(leftAction) && "ps-1",
+                            Boolean(rightAction) && "pe-1",
                             wrapperClassName
                         )}
                     >
+                        {leftAction && (
+                            <span className="inline-flex shrink-0 items-center">
+                                {leftAction}
+                            </span>
+                        )}
+                        {leftIcon && (
+                            <span
+                                aria-hidden="true"
+                                className={cn(
+                                    "inline-flex shrink-0 items-center text-muted-foreground pointer-events-none",
+                                    ICON_SIZE_CLASSES[size]
+                                )}
+                            >
+                                {leftIcon}
+                            </span>
+                        )}
                         <Combobox.Input
                             ref={ref}
                             {...props}
                             placeholder={placeholder}
                             className={cn(
-                                "w-full bg-transparent rounded-3xl px-4 py-2 md:py-2.5 text-left",
-                                "text-xs md:text-sm lg:text-base text-foreground",
-                                "placeholder:text-muted-foreground",
+                                "min-w-0 flex-1 h-full bg-transparent py-0 text-left",
+                                "text-foreground placeholder:text-muted-foreground",
                                 "focus:outline-none focus:ring-0",
                                 "data-invalid:text-destructive",
+                                INPUT_SIZE_CLASSES[size],
                                 className
                             )}
                         />
+                        {rightIcon && (
+                            <span
+                                aria-hidden="true"
+                                className={cn(
+                                    "inline-flex shrink-0 items-center text-muted-foreground pointer-events-none",
+                                    ICON_SIZE_CLASSES[size]
+                                )}
+                            >
+                                {rightIcon}
+                            </span>
+                        )}
+                        {rightAction && (
+                            <span className="inline-flex shrink-0 items-center">
+                                {rightAction}
+                            </span>
+                        )}
                     </div>
 
                     {filteredOptions.length > 0 && (

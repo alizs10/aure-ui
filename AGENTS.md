@@ -89,11 +89,11 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/collapsible` | `Collapsible`, `CollapsibleTrigger`, `CollapsiblePanel`, `CollapsibleProps`, `CollapsibleTriggerProps`, `CollapsiblePanelProps` |
 | `@aure/ui/color-picker` | `ColorPicker`, `ColorPickerProps`, `ColorOption` |
 | `@aure/ui/dialog` | `ConfirmDialog`, `ConfirmDialogProps` |
-| `@aure/ui/dropdown` | `Dropdown`, `DropdownProps`, `DropdownOption`, `DropdownValue` |
+| `@aure/ui/dropdown` | `Dropdown`, `DropdownProps`, `DropdownOption`, `DropdownValue`, `DropdownSize` |
 | `@aure/ui/file-upload` | `FileUpload`, `FileUploadProps`, `ExistingFile`, `FilePreviewKind` |
 | `@aure/ui/form-field` | `FormField`, `FormFieldProps` |
 | `@aure/ui/item-tooltip` | `ItemTooltip`, `ItemTooltipProps` |
-| `@aure/ui/label-input` | `LabelInput`, `LabelInputProps` |
+| `@aure/ui/label-input` | `LabelInput`, `LabelInputProps`, `LabelInputSize` |
 | `@aure/ui/modal` | `Modal`, `ModalWrapper`, `ModalHeader`, `ModalProps`, `ModalSize`, `ModalHeaderProps` |
 | `@aure/ui/pagination` | `Pagination`, `getPaginationItems`, `PaginationProps`, `PaginationSize`, `PaginationVariant`, `PaginationItem` |
 | `@aure/ui/password-input` | `PasswordInput`, `PasswordInputProps` |
@@ -106,7 +106,7 @@ Always prefer named imports (works identically from `@aure/ui` and every subpath
 | `@aure/ui/table` | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableEmpty`, `TableLoading`, `TableToolbar`, `TablePagination`, `DataTable`, and all table/data-table TypeScript types |
 | `@aure/ui/tabs` | `Tabs`, `TabsList`, `TabsTab`, `TabsPanel`, `TabsProps`, `TabsListProps`, `TabsTabProps`, `TabsPanelProps`, `TabsSize`, `TabsOrientation` |
 | `@aure/ui/text-area` | `TextArea`, `TextAreaProps` |
-| `@aure/ui/text-input` | `TextInput`, `TextInputProps` |
+| `@aure/ui/text-input` | `TextInput`, `TextInputProps`, `TextInputSize` |
 | `@aure/ui/toast` | `toast`, `useToasts`, `addToast`, `exitToast`, `Toast`, `ToastAction`, `ToastOptions`, `ToastStatus` |
 | `@aure/ui/toaster` | `Toaster`, `ToasterProps` |
 | `@aure/ui/toggle` | `Toggle`, `ToggleProps`, `ToggleSize` |
@@ -320,11 +320,14 @@ Rounded status/tag pill using `glass-sm` (except `"ghost"`) and `Typography`.
 
 Single-line input wrapped in `@base-ui/react/field` (`Field.Root`) and `@base-ui/react/input`, with `glass-sm` container and error display.
 
-- **Props (`TextInputProps`, extends `InputHTMLAttributes<HTMLInputElement>`)**:
+- **Props (`TextInputProps`, extends `Omit<InputHTMLAttributes<HTMLInputElement>, "size">`)**:
+  - `size?: TextInputSize` (`"xs" | "sm" | "md" | "lg"`, default `"md"` — `24px`, `32px`, `40px`, `48px` heights matching `Button`)
+  - `leftIcon?: ReactNode`, `rightIcon?: ReactNode` — Non-interactive leading/trailing icon slots.
+  - `leftAction?: ReactNode`, `rightAction?: ReactNode` — Interactive leading/trailing action slots (e.g., `Button`).
   - `error?: string` — Marks field invalid (`data-invalid:text-destructive`) and renders an error `Typography` below.
   - `errorClassName?: string` — Custom classes for the error `Typography` (e.g., `text-center`, `text-warning`).
   - `wrapperClassName?: string` — Classes for the `glass-sm` input container.
-  - `children?: ReactNode` — Rendered inside the `glass-sm` wrapper after `<BaseInput>` (useful for trailing icons/actions).
+  - `children?: ReactNode` — Rendered inside the `glass-sm` wrapper after `rightAction`.
   - Forwards `ref` to `<input>`.
 
 ---
@@ -389,10 +392,12 @@ Multi-line textarea wrapped in `@base-ui/react/field` with `glass bg-(--aure-ins
 
 Autocomplete / combobox text input built on `@base-ui/react/combobox` and `@base-ui/react/field`. Filters `options` case-insensitively by substring while allowing free-text values.
 
-- **Props (`LabelInputProps`, extends `Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value">`)**:
+- **Props (`LabelInputProps`, extends `Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value" | "size">`)**:
   - `value: string` (required)
   - `onChange: (value: string) => void` (required — **receives `string`, not `ChangeEvent`**)
   - `options: string[]` (required)
+  - `size?: LabelInputSize` (`"xs" | "sm" | "md" | "lg"`, default `"md"`)
+  - `leftIcon?: ReactNode`, `rightIcon?: ReactNode`, `leftAction?: ReactNode`, `rightAction?: ReactNode`
   - `error?: string`
   - `errorClassName?: string`
   - `wrapperClassName?: string`

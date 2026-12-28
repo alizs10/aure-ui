@@ -2,6 +2,7 @@ import { type HTMLAttributes, type ReactNode } from "react";
 import type { UIStyle } from "../../tokens";
 import { type DropdownValue } from "../Dropdown";
 export type TableToolbarVariant = "glass" | "ghost";
+export type TableToolbarSize = "xs" | "sm" | "md" | "lg";
 export type TableFilterValue = DropdownValue;
 export interface TableFilterOption {
     label: string;
@@ -78,6 +79,8 @@ export interface TableToolbarProps extends HTMLAttributes<HTMLDivElement> {
     rightContent?: ReactNode;
     /** `"glass"` wraps the toolbar in a `rounded-3xl` glass surface; `"ghost"` omits the outer surface. */
     variant?: TableToolbarVariant;
+    /** Control height and typography preset (`"xs" | "sm" | "md" | "lg"`), shared across search, filters, sort, and reset. */
+    size?: TableToolbarSize;
     /** Optional per-component surface style override ("glass" | "solid"). */
     surfaceStyle?: UIStyle;
 }

@@ -25,6 +25,7 @@ import { Dropdown, type DropdownValue } from "../Dropdown";
 import { TextInput } from "../TextInput";
 
 export type TableToolbarVariant = "glass" | "ghost";
+export type TableToolbarSize = "xs" | "sm" | "md" | "lg";
 export type TableFilterValue = DropdownValue;
 
 export interface TableFilterOption {
@@ -107,6 +108,8 @@ export interface TableToolbarProps extends HTMLAttributes<HTMLDivElement> {
     rightContent?: ReactNode;
     /** `"glass"` wraps the toolbar in a `rounded-3xl` glass surface; `"ghost"` omits the outer surface. */
     variant?: TableToolbarVariant;
+    /** Control height and typography preset (`"xs" | "sm" | "md" | "lg"`), shared across search, filters, sort, and reset. */
+    size?: TableToolbarSize;
     /** Optional per-component surface style override ("glass" | "solid"). */
     surfaceStyle?: UIStyle;
 }
@@ -142,6 +145,7 @@ export const TableToolbar = forwardRef<HTMLDivElement, TableToolbarProps>(
             leftContent,
             rightContent,
             variant = "ghost",
+            size = "sm",
             surfaceStyle,
             className,
             children,
@@ -284,6 +288,7 @@ export const TableToolbar = forwardRef<HTMLDivElement, TableToolbarProps>(
                         {hasSearch && (
                             <div className="w-full sm:w-64 max-w-full">
                                 <TextInput
+                                    size={size}
                                     value={localSearch}
                                     onChange={(e) =>
                                         handleSearchInput(e.target.value)
@@ -291,29 +296,26 @@ export const TableToolbar = forwardRef<HTMLDivElement, TableToolbarProps>(
                                     placeholder={searchPlaceholder}
                                     surfaceStyle={surfaceStyle}
                                     aria-label={searchPlaceholder}
-                                    className="ps-9 pe-9 py-1.5 md:py-2 text-xs md:text-sm"
-                                >
-                                    <Search
-                                        aria-hidden="true"
-                                        className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground"
-                                    />
-                                    {localSearch.length > 0 && onSearchChange && (
-                                        <Button
-                                            type="button"
-                                            variant="ghost"
-                                            size="icon-xs"
-                                            surfaceStyle={surfaceStyle}
-                                            aria-label="Clear search"
-                                            onClick={() => {
-                                                setLocalSearch("");
-                                                emitSearchImmediate("");
-                                            }}
-                                            className="absolute end-1.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                                        >
-                                            <X className="size-3.5" />
-                                        </Button>
-                                    )}
-                                </TextInput>
+                                    leftIcon={<Search />}
+                                    rightAction={
+                                        localSearch.length > 0 && onSearchChange ? (
+                                            <Button
+                                                type="button"
+                                                variant="ghost"
+                                                size="icon-xs"
+                                                surfaceStyle={surfaceStyle}
+                                                aria-label="Clear search"
+                                                onClick={() => {
+                                                    setLocalSearch("");
+                                                    emitSearchImmediate("");
+                                                }}
+                                                className="text-muted-foreground hover:text-foreground"
+                                            >
+                                                <X className="size-3.5" />
+                                            </Button>
+                                        ) : undefined
+                                    }
+                                />
                             </div>
                         )}
 
@@ -321,6 +323,7 @@ export const TableToolbar = forwardRef<HTMLDivElement, TableToolbarProps>(
                             filters!.map((filter) => (
                                 <Dropdown
                                     key={filter.key}
+                                    size={size}
                                     value={filterValues?.[filter.key]}
                                     options={filter.options}
                                     placeholder={
@@ -348,6 +351,7 @@ export const TableToolbar = forwardRef<HTMLDivElement, TableToolbarProps>(
                         {hasSortFields && (
                             <div className="flex flex-wrap items-center gap-2">
                                 <Dropdown
+                                    size={size}
                                     value={sortBy}
                                     options={sortFields!}
                                     placeholder={sortPlaceholder}
@@ -363,6 +367,7 @@ export const TableToolbar = forwardRef<HTMLDivElement, TableToolbarProps>(
                                     }}
                                 />
                                 <Dropdown<"asc" | "desc">
+                                    size={size}
                                     value={activeDirection}
                                     options={directionOptions}
                                     leftIcon={
@@ -390,7 +395,7 @@ export const TableToolbar = forwardRef<HTMLDivElement, TableToolbarProps>(
                             <Button
                                 type="button"
                                 variant="destructive"
-                                size="sm"
+                                size={size}
                                 surfaceStyle={surfaceStyle}
                                 leftIcon={<RotateCcw className="size-3.5" />}
                                 onClick={handleReset}

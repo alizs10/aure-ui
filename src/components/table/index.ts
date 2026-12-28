@@ -28,6 +28,7 @@ export {
     TableToolbar,
     type TableToolbarProps,
     type TableToolbarVariant,
+    type TableToolbarSize,
     type TableFilter,
     type TableFilterOption,
     type TableFilterValue,

@@ -1,6 +1,12 @@
 import React, { type InputHTMLAttributes } from "react";
 import type { UIStyle } from "../tokens";
-export interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
+export type TextInputSize = "xs" | "sm" | "md" | "lg";
+export interface TextInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+    size?: TextInputSize;
+    leftIcon?: React.ReactNode;
+    rightIcon?: React.ReactNode;
+    leftAction?: React.ReactNode;
+    rightAction?: React.ReactNode;
     error?: string;
     errorClassName?: string;
     wrapperClassName?: string;
