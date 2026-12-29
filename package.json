@@ -1,8 +1,25 @@
 {
   "name": "@aure/ui",
   "version": "0.1.0",
-  "description": "Glass UI component library for React, Next.js, and TypeScript (Tailwind CSS v4 + Base UI).",
+  "description": "Glass & Solid UI component library for React, Next.js, and TypeScript (Tailwind CSS v4 + Base UI).",
   "license": "MIT",
+  "author": "alizs10",
+  "keywords": [
+    "react",
+    "nextjs",
+    "ui",
+    "components",
+    "glassmorphism",
+    "glass-ui",
+    "tailwind",
+    "tailwindcss",
+    "base-ui",
+    "typescript",
+    "design-system"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alizs10/aure-ui.git"
@@ -17,7 +34,9 @@
   ],
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "USAGE.md",
+    "LICENSE"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",

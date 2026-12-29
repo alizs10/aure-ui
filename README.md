@@ -1,26 +1,42 @@
 # `@aure/ui`
 
-Glass UI component library for **React**, **Next.js (App Router & Pages)**, and **TypeScript**, powered by **Tailwind CSS v4** and **`@base-ui/react`**.
+Glass & Solid UI component library for **React (`^18 || ^19`)**, **Next.js (App Router & Pages)**, and **TypeScript**, powered by **Tailwind CSS v4** and **`@base-ui/react`**.
 
-- No theme-switching logic or Zustand dependency
-- Host-inherited fonts (no bundled fonts)
+- Dual **Glass** (translucent blur + gradient rim) and **Solid** surface modes
+- Zero theme-provider JS or Zustand dependency (CSS classes, `data-style`, and `data-accent`)
+- Host-inherited fonts (no bundled fonts) & full **RTL / LTR** support
 - SSR-safe portals & `"use client"` module boundaries
 - Tree-shakeable ESM + `.d.ts` + subpath imports (`@aure/ui/button`, `@aure/ui/typography`, etc.)
+
+**Repository:** [github.com/alizs10/aure-ui](https://github.com/alizs10/aure-ui) · **Issues:** [Report a bug](https://github.com/alizs10/aure-ui/issues) · **License:** [MIT](./LICENSE)
 
 ---
 
 ## Installation
 
-Install from a local path, Git repo, or registry:
+Install directly from GitHub:
 
 ```bash
-# Local development / monorepo sibling
+bun add github:alizs10/aure-ui
+# or
+npm install github:alizs10/aure-ui
+# or
+pnpm add github:alizs10/aure-ui
+```
+
+<details>
+<summary>Local development / monorepo linking</summary>
+
+```bash
+# Local path
 bun add ../aure-ui
 
 # Or link globally
 cd ../aure-ui && bun link
 cd your-app && bun link @aure/ui
 ```
+
+</details>
 
 ### 1. Import Styles in Your App's CSS (Tailwind CSS v4)
 
